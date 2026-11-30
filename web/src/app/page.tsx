@@ -6,7 +6,7 @@ import { TNPSCWizardGameInterface } from "../components/game/TNPSCWizardGameInte
 export default function TNPSCWizardEntry() {
   return (
     <main
-      className="relative w-full min-h-screen lg:h-screen overflow-x-hidden lg:overflow-hidden bg-[#0F0320] text-[#FFF8DC] select-none"
+      className="fixed inset-0 w-screen h-screen overflow-hidden bg-[#0F0320] text-[#FFF8DC] select-none"
       role="main"
     >
       <TNPSCWizardGameInterface />

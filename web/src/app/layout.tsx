@@ -1,10 +1,32 @@
 import type { Metadata, Viewport } from "next";
+import { Cinzel, Inter, Noto_Sans_Tamil } from "next/font/google";
 import "./globals.css";
 import { LearningProvider } from "../context/LearningContext";
 import { LanguageProvider } from "../context/LanguageContext";
 import { PwaManager } from "../components/pwa/PwaManager";
 import { FrictionReporter } from "../components/feedback/FrictionReporter";
 import { CleanSlateReset } from "../components/debug/CleanSlateReset";
+
+const cinzel = Cinzel({
+  weight: ["600", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-cinzel",
+});
+
+const inter = Inter({
+  weight: ["400", "500", "600", "700", "800"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jakarta",
+});
+
+const notoTamil = Noto_Sans_Tamil({
+  weight: ["400", "600", "700"],
+  subsets: ["tamil", "latin"],
+  display: "swap",
+  variable: "--font-tamil",
+});
 
 export const metadata: Metadata = {
   title: "TNPSC Wizard — High-Fantasy Educational RPG",
@@ -36,7 +58,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="h-full"
+      className={`${cinzel.variable} ${inter.variable} ${notoTamil.variable} h-full`}
     >
       <head>
         <meta name="apple-mobile-web-app-capable" content="yes" />

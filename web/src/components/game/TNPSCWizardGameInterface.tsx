@@ -849,7 +849,7 @@ export const TNPSCWizardGameInterface: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full max-w-full min-h-screen lg:h-screen overflow-x-hidden lg:overflow-hidden bg-[#0F0320] text-[#FFF8DC] flex flex-col font-game-body select-none">
+    <div className="relative w-full max-w-full h-screen overflow-hidden bg-[#0F0320] text-[#FFF8DC] flex flex-col font-game-body select-none">
       {/* Zero-CLS Preloader Overlay (Game layout mounts underneath instantly) */}
       {!isAppLoaded && (
         <div
@@ -1019,6 +1019,18 @@ export const TNPSCWizardGameInterface: React.FC = () => {
 
         {/* Right: Currency Pouch, Streak, Codex, Language & Tablet Quest Log */}
         <div className="order-2 sm:order-3 flex items-center gap-1.5 sm:gap-3 shrink-0">
+          {/* Dedicated 12 Subjects Hub Button */}
+          <button
+            type="button"
+            onClick={() => setShowSubjectGrid(true)}
+            data-testid="open-subject-practice-hub-btn"
+            className="px-2 sm:px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-500 via-[#FFD700] to-amber-400 text-[#140428] font-black text-xs flex items-center gap-1 shadow-md hover:brightness-110 active:scale-95 transition-all border border-[#FFD700]/70 cursor-pointer shrink-0"
+            title="Browse all 12 TNPSC subjects"
+          >
+            <span className="text-xs sm:text-sm">📚</span>
+            <span className="hidden sm:inline">12 Subjects</span>
+          </button>
+
           {/* Gold Coin Pouch */}
           <div className="px-2.5 py-1 rounded-full bg-[#0F0320] border-2 border-[#FFD700] flex items-center gap-1 shadow-md shadow-[#FFD700]/20">
             <span className="text-sm">🪙</span>
@@ -1102,39 +1114,100 @@ export const TNPSCWizardGameInterface: React.FC = () => {
             <div className="absolute top-1/2 right-1/4 w-60 h-60 bg-[#FFD700]/15 rounded-full blur-3xl animate-pulse" />
           </div>
 
-          {/* 2. Top Character Arena & Speech Bubble (Unobstructed side-by-side companion + prompt layout) */}
-          <div className="relative z-10 px-2 py-2 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row items-center gap-2 sm:gap-3.5 max-w-2xl mx-auto w-full shrink-0">
-            {/* 3D Characters (Lalitha Hero + Velan Parrot Companion — positioned clear of bubble & hat visible) */}
-            <div className="relative w-32 sm:w-36 h-20 sm:h-28 flex items-end justify-center shrink-0">
+          {/* 2. Top Character Arena & Speech Bubble */}
+          <div className="relative z-10 p-2 sm:p-4 flex flex-col items-center shrink-0">
+            {/* Comic-Book Style Speech Bubble */}
+            <div className="w-full max-w-xl mb-1 sm:mb-2 comic-speech-bubble-rpg flex flex-col min-h-[96px] sm:min-h-[104px]">
+              <div className="flex items-center justify-between border-b-2 border-[#200438]/20 pb-1.5 mb-1.5 shrink-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-base">{speaker === "VELAN" ? "🦜" : "✨"}</span>
+                  <span className="font-fantasy-header-dark text-sm font-extrabold text-[#2E1503]">
+                    {speaker === "VELAN" ? "Velan the Wise Mentor" : "Lalitha the Hero"}
+                  </span>
+                </div>
+                {/* Audio Narration Buttons (Auto-language + Direct Tamil) */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    onClick={() => handleToggleAudio()}
+                    aria-label={isSpeakingAudio ? "Stop Velan audio narration" : "Listen to Velan audio narration"}
+                    className="px-2.5 py-1 rounded-full bg-[#6A0DAD] text-[#FFF8DC] text-xs font-bold flex items-center gap-1 hover:brightness-110 active:scale-95 transition-all shadow cursor-pointer"
+                  >
+                    {isSpeakingAudio ? (
+                      <>
+                        <VolumeX className="w-3.5 h-3.5 text-[#FFD700]" />
+                        <span>{isTamil ? "நிறுத்து" : "Stop"}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="w-3.5 h-3.5 text-[#FFD700]" />
+                        <span>{isTamil ? "கேட்க" : "Listen"}</span>
+                      </>
+                    )}
+                  </button>
+                  {!isTamil && dialogueTextTa && (
+                    <button
+                      onClick={() => handleToggleAudio(true)}
+                      aria-label="Listen to Velan in Tamil"
+                      title="தமிழில் கேட்க (Listen in Tamil)"
+                      className="px-2 py-1 rounded-full bg-emerald-900/90 border border-emerald-400/60 text-emerald-200 text-xs font-bold flex items-center gap-1 hover:brightness-110 active:scale-95 transition-all shadow cursor-pointer"
+                    >
+                      <Volume2 className="w-3 h-3 text-emerald-300" />
+                      <span>தமிழ்</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Dialogue Text with Typewriter & On-Demand Tamil Translation */}
+              <div className="min-h-[46px] sm:min-h-[52px] flex flex-col justify-start">
+                {isTamil ? (
+                  <p className="text-base text-[#1A082E] leading-relaxed font-tamil font-semibold">
+                    &ldquo;{displayedText}&rdquo;
+                    {isTyping && <span className="inline-block w-1.5 h-3.5 bg-[#6A0DAD] ml-0.5 animate-pulse" />}
+                  </p>
+                ) : (
+                  <TranslationToggle
+                    englishText={`"${displayedText}"`}
+                    tamilText={!isTyping ? dialogueTextTa : undefined}
+                    variant="light"
+                    compact
+                    className="text-[15px] sm:text-base text-[#1A082E] leading-relaxed font-body font-semibold"
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* 3D Characters (Lalitha Hero + Velan Parrot Companion) */}
+            <div className="relative w-full max-w-md h-24 sm:h-36 flex items-end justify-center shrink-0">
               {/* Velan Parrot */}
               <div
                 role="button"
                 tabIndex={0}
                 aria-label="Interact with Velan the Wise Mentor parrot"
-                  onClick={() => {
+                onClick={() => {
+                  playButtonClick();
+                  triggerRewardParticles({ type: "COIN", originX: window.innerWidth * 0.25, originY: window.innerHeight * 0.3, count: 10 });
+                  setSpeaker("VELAN");
+                  setDialogueText("70% of questions in TNPSC exams test core state board and Constitution concepts! Authentic practice is your key to Rank 1!");
+                  setDialogueTextTa("TNPSC தேர்வுகளில் 70% வினாக்கள் மாநிலப் பாடத்திட்டம் மற்றும் அரசியலமைப்பு அடிப்படைகளைச் சோதிக்கின்றன! முறையான பயிற்சியே முதல் தரவரிசைக்கான திறவுகோல்!");
+                  setActiveDialogueClipKey("velan_easter_egg");
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
                     playButtonClick();
                     triggerRewardParticles({ type: "COIN", originX: window.innerWidth * 0.25, originY: window.innerHeight * 0.3, count: 10 });
                     setSpeaker("VELAN");
                     setDialogueText("70% of questions in TNPSC exams test core state board and Constitution concepts! Authentic practice is your key to Rank 1!");
                     setDialogueTextTa("TNPSC தேர்வுகளில் 70% வினாக்கள் மாநிலப் பாடத்திட்டம் மற்றும் அரசியலமைப்பு அடிப்படைகளைச் சோதிக்கின்றன! முறையான பயிற்சியே முதல் தரவரிசைக்கான திறவுகோல்!");
                     setActiveDialogueClipKey("velan_easter_egg");
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      playButtonClick();
-                      triggerRewardParticles({ type: "COIN", originX: window.innerWidth * 0.25, originY: window.innerHeight * 0.3, count: 10 });
-                      setSpeaker("VELAN");
-                      setDialogueText("70% of questions in TNPSC exams test core state board and Constitution concepts! Authentic practice is your key to Rank 1!");
-                      setDialogueTextTa("TNPSC தேர்வுகளில் 70% வினாக்கள் மாநிலப் பாடத்திட்டம் மற்றும் அரசியலமைப்பு அடிப்படைகளைச் சோதிக்கின்றன! முறையான பயிற்சியே முதல் தரவரிசைக்கான திறவுகோல்!");
-                      setActiveDialogueClipKey("velan_easter_egg");
-                    }
-                  }}
-                className="relative -mr-3 mb-2 z-20 cursor-pointer group transition-transform hover:scale-110 active:scale-95 animate-bounce focus:outline-none focus:ring-2 focus:ring-[#FFD700] rounded-full shrink-0"
+                  }
+                }}
+                className="absolute left-10 sm:left-16 top-1 sm:top-2 z-20 cursor-pointer group transition-transform hover:scale-110 active:scale-95 animate-bounce focus:outline-none focus:ring-2 focus:ring-[#FFD700] rounded-full"
                 style={{ animationDuration: "2.8s" }}
                 title="Velan the Parrot Companion (Click or press Enter to interact!)"
               >
-                <div className="relative w-11 h-11 sm:w-14 sm:h-14 filter drop-shadow-[0_0_12px_rgba(46,204,113,0.7)]">
+                <div className="relative w-14 h-14 sm:w-20 sm:h-20 filter drop-shadow-[0_0_12px_rgba(46,204,113,0.7)]">
                   <img
                     src="/assets/velan_wizard_companion.webp"
                     alt="Velan the companion parrot"
@@ -1172,10 +1245,10 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                     setActiveDialogueClipKey("lalitha_easter_egg");
                   }
                 }}
-                className="relative z-10 cursor-pointer group transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#FFD700] rounded-full shrink-0"
+                className="relative z-10 cursor-pointer group transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#FFD700] rounded-full"
                 title="Lalitha the Hero Wizard (Click or press Enter to interact!)"
               >
-                <div className="w-20 h-20 sm:w-28 sm:h-28 filter drop-shadow-[0_0_20px_rgba(106,13,173,0.8)]">
+                <div className="w-24 h-24 sm:w-40 sm:h-40 filter drop-shadow-[0_0_20px_rgba(106,13,173,0.8)]">
                   <img
                     src="/assets/lalitha_wizard_hero.webp"
                     alt="Lalitha Hero Wizard"
@@ -1187,182 +1260,13 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                     }}
                   />
                 </div>
-                <div className="w-16 sm:w-24 h-2.5 bg-black/60 rounded-full blur-xs mx-auto -mt-1" />
-              </div>
-            </div>
-
-            {/* Comic-Book Style Speech Bubble */}
-            <div className="flex-1 w-full comic-speech-bubble-rpg flex flex-col min-h-[82px] sm:min-h-[92px]">
-              <div className="flex items-center justify-between border-b-2 border-[#200438]/20 pb-1 mb-1 shrink-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-sm sm:text-base">{speaker === "VELAN" ? "🦜" : "✨"}</span>
-                  <span className="font-fantasy-header-dark text-xs sm:text-sm font-extrabold text-[#2E1503]">
-                    {speaker === "VELAN" ? "Velan the Wise Mentor" : "Lalitha the Hero"}
-                  </span>
-                </div>
-                {/* Audio Narration Buttons (Auto-language + Direct Tamil) */}
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    onClick={() => handleToggleAudio()}
-                    aria-label={isSpeakingAudio ? "Stop Velan audio narration" : "Listen to Velan audio narration"}
-                    className="px-2.5 py-0.5 sm:py-1 rounded-full bg-[#6A0DAD] text-[#FFF8DC] text-xs font-bold flex items-center gap-1 hover:brightness-110 active:scale-95 transition-all shadow cursor-pointer"
-                  >
-                    {isSpeakingAudio ? (
-                      <>
-                        <VolumeX className="w-3.5 h-3.5 text-[#FFD700]" />
-                        <span>{isTamil ? "நிறுத்து" : "Stop"}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 className="w-3.5 h-3.5 text-[#FFD700]" />
-                        <span>{isTamil ? "கேட்க" : "Listen"}</span>
-                      </>
-                    )}
-                  </button>
-                  {!isTamil && dialogueTextTa && (
-                    <button
-                      onClick={() => handleToggleAudio(true)}
-                      aria-label="Listen to Velan in Tamil"
-                      title="தமிழில் கேட்க (Listen in Tamil)"
-                      className="px-2 py-0.5 sm:py-1 rounded-full bg-emerald-900/90 border border-emerald-400/60 text-emerald-200 text-xs font-bold flex items-center gap-1 hover:brightness-110 active:scale-95 transition-all shadow cursor-pointer"
-                    >
-                      <Volume2 className="w-3 h-3 text-emerald-300" />
-                      <span>தமிழ்</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Dialogue Text with Typewriter & On-Demand Tamil Translation */}
-              <div className="min-h-[40px] flex flex-col justify-start">
-                {isTamil ? (
-                  <p className="text-sm sm:text-[15px] text-[#1A082E] leading-snug font-tamil font-semibold">
-                    &ldquo;{displayedText}&rdquo;
-                    {isTyping && <span className="inline-block w-1.5 h-3.5 bg-[#6A0DAD] ml-0.5 animate-pulse" />}
-                  </p>
-                ) : (
-                  <TranslationToggle
-                    englishText={`"${displayedText}"`}
-                    tamilText={!isTyping ? dialogueTextTa : undefined}
-                    variant="light"
-                    compact
-                    className="text-sm sm:text-[15px] text-[#1A082E] leading-snug font-body font-semibold"
-                  />
-                )}
+                <div className="w-24 sm:w-32 h-3 bg-black/60 rounded-full blur-xs mx-auto -mt-1.5" />
               </div>
             </div>
           </div>
 
-          {/* 3. Subject/Topic Filter Strip + Bottom Question Card in Ornate Purple Frame */}
-          <div className="relative z-20 px-3 sm:px-6 pb-2 sm:pb-3 flex-1 flex flex-col justify-end gap-2">
-            {/* Compact Open-Exploration Subject, Topic & Mode Selector */}
-            <div
-              data-testid="practice-filter-bar"
-              className="max-w-2xl mx-auto w-full flex flex-wrap items-center gap-1.5 bg-[#1C053A]/90 border border-[#FFD700]/40 rounded-2xl px-2.5 py-1.5 text-[11px]"
-            >
-              <select
-                value={selectedSubjectId}
-                onChange={(e) => {
-                  setSelectedSubjectId(e.target.value);
-                  setSelectedTopicId("ALL");
-                  setAllowRevisit(false);
-                  const mappedRealm = SUBJECT_TO_REALM_MAP[e.target.value]?.realmId;
-                  if (mappedRealm) setCurrentRealmId(mappedRealm);
-                }}
-                aria-label="Select Subject"
-                className="bg-[#0F0320] text-[#FFD700] border border-[#FFD700]/40 rounded-lg px-2 py-1 font-bold max-w-[175px] truncate"
-              >
-                <option value="ALL">All 12 Subjects ({rawQuestionItems.length})</option>
-                {(masterDb?.subjects || []).map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name} ({s.topics.reduce((acc, t) => acc + t.questions.length, 0)})
-                  </option>
-                ))}
-              </select>
-
-              {selectedSubjectId !== "ALL" && (
-                <select
-                  value={selectedTopicId}
-                  onChange={(e) => {
-                    setSelectedTopicId(e.target.value);
-                    setAllowRevisit(false);
-                  }}
-                  aria-label="Select Topic"
-                  className="bg-[#0F0320] text-[#FFF8DC] border border-[#FFD700]/30 rounded-lg px-2 py-1 font-semibold max-w-[165px] truncate"
-                >
-                  <option value="ALL">All Topics</option>
-                  {(masterDb?.subjects.find((s) => s.id === selectedSubjectId)?.topics || []).map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.name} ({t.questions.length})
-                    </option>
-                  ))}
-                </select>
-              )}
-
-              <select
-                value={practiceMode}
-                onChange={(e) => {
-                  const next = e.target.value as PracticeMode;
-                  setPracticeMode(next);
-                  setActiveTab(next === "DUE_REVISION" ? "GRIND" : "QUEST");
-                  setAllowRevisit(false);
-                }}
-                aria-label="Practice Mode"
-                className="bg-[#0F0320] text-[#2ECC71] border border-[#2ECC71]/40 rounded-lg px-2 py-1 font-bold"
-              >
-                <option value="FRESH">Fresh (Unseen First)</option>
-                <option value="UNANSWERED_ONLY">Unanswered Only</option>
-                <option value="WEAK_TOPICS">Weak Topics</option>
-                <option value="PYQ_ONLY">Verified PYQs Only</option>
-                <option value="DUE_REVISION">Revision Due (SRS)</option>
-                <option value="RANDOM">Random Mix</option>
-              </select>
-
-              <select
-                value={selectedExamGroup}
-                onChange={(e) => {
-                  setSelectedExamGroup(e.target.value as ExamGroup | "ALL");
-                  setAllowRevisit(false);
-                }}
-                aria-label="Exam Filter"
-                className="bg-[#0F0320] text-amber-200 border border-[#FFD700]/30 rounded-lg px-2 py-1 font-semibold"
-              >
-                <option value="ALL">All Exams</option>
-                <option value="GROUP_4_VAO">Group 4 / VAO</option>
-                <option value="GROUP_2_2A">Group 2 / 2A</option>
-                <option value="GROUP_1">Group 1</option>
-                <option value="CTSE">CTSE</option>
-              </select>
-
-              <select
-                value={selectedDifficulty}
-                onChange={(e) => {
-                  setSelectedDifficulty(e.target.value as "ALL" | "G4" | "G2" | "G1");
-                  setAllowRevisit(false);
-                }}
-                aria-label="Difficulty Filter"
-                className="bg-[#0F0320] text-purple-200 border border-purple-400/30 rounded-lg px-2 py-1 font-semibold"
-              >
-                <option value="ALL">All Tiers</option>
-                <option value="G4">G4 Standard</option>
-                <option value="G2">G2 Analytical</option>
-                <option value="G1">G1 Degree</option>
-              </select>
-
-              <button
-                type="button"
-                onClick={() => setShowSubjectGrid(true)}
-                data-testid="open-subject-practice-hub-btn"
-                className="px-2.5 py-1 rounded-lg bg-[#FFD700] text-[#1C053A] font-extrabold hover:brightness-110 transition-all shadow-sm flex items-center gap-1 cursor-pointer"
-              >
-                <span>📚 All 12 Subjects &amp; Custom Test</span>
-              </button>
-
-              <span className="ml-auto text-[10px] font-bold text-amber-300/90 tabular-nums px-1.5">
-                Unseen: {poolMeta.unseenRemaining}/{poolMeta.totalMatchingPool}
-              </span>
-            </div>
-
+          {/* 3. Bottom Question Card in Ornate Purple Frame */}
+          <div className="relative z-20 px-3 sm:px-6 pb-2 sm:pb-3 flex-1 flex flex-col justify-end">
             {questionPool.length === 0 ? (
               <div
                 data-testid="empty-trials-state"
@@ -1399,29 +1303,10 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                     </button>
                   )}
                   <button
-                    onClick={() => {
-                      setPracticeMode("DUE_REVISION");
-                      setActiveTab("GRIND");
-                      setAllowRevisit(false);
-                    }}
-                    className="magic-button magic-button-purple px-3.5 py-2 text-xs font-ui"
-                  >
-                    Due Revision ({poolMeta.dueRevisionCount})
-                  </button>
-                  <button
-                    onClick={() => {
-                      sessionServedIdsRef.current.clear();
-                      setSelectedSubjectId("ALL");
-                      setSelectedTopicId("ALL");
-                      setSelectedDifficulty("ALL");
-                      setSelectedExamGroup("ALL");
-                      setPracticeMode("FRESH");
-                      setActiveTab("QUEST");
-                      setAllowRevisit(false);
-                    }}
+                    onClick={() => setShowSubjectGrid(true)}
                     className="magic-button magic-button-gold px-3.5 py-2 text-xs font-ui"
                   >
-                    Explore All 12 Subjects
+                    Select Another Subject (12 Available)
                   </button>
                 </div>
               </div>
@@ -1448,8 +1333,11 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                       <Sparkles className="w-4 h-4 text-[#FFD700]" />
                       TRIAL #{currentQIndex + 1}
                     </span>
-                    {/* Source Citation Badge (Sanitized for Student Display) */}
-                    <span className="px-2.5 py-0.5 rounded-md bg-[#FFD700]/15 border border-[#FFD700]/70 text-[#FFD700] text-xs font-ui font-bold flex items-center gap-1">
+                    {/* Clean Student Citation Badge (strips internal parquet/ingestion filenames) */}
+                    <span
+                      title={activeQuestion.source ? `Source citation: ${activeQuestion.source}` : undefined}
+                      className="px-2.5 py-0.5 rounded-md bg-[#FFD700]/15 border border-[#FFD700]/70 text-[#FFD700] text-xs font-ui font-bold flex items-center gap-1"
+                    >
                       <ScrollIcon className="w-3.5 h-3.5" />
                       <span>
                         {formatStudentSourceLabel(
@@ -1460,15 +1348,6 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                         )}
                       </span>
                     </span>
-                    {!hasTamilScript(activeQuestion.questionTa) && (
-                      <span
-                        data-testid="en-only-badge"
-                        className="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-600/60 text-slate-300 text-[10px] font-bold"
-                        title="Tamil translation not yet available for this question"
-                      >
-                        EN only
-                      </span>
-                    )}
                     {/* Focus Mode Pill Status */}
                     <span
                       onClick={(e) => {
@@ -1524,7 +1403,7 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                   />
                 </div>
 
-                {/* On-demand Option Translation Pill (Only in EN mode when optionsTa exists) */}
+                {/* On-demand Option Translation Pill */}
                 {!isTamil && activeQuestion.options.some((o) => Boolean(o.textTa)) && (
                   <div className="flex justify-end mb-2">
                     <button
@@ -1546,7 +1425,7 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                   </div>
                 )}
 
-                {/* Clickable Option Tiles */}
+                {/* Clickable Option Tiles in 2-Column Responsive Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
                   {activeQuestion.options.map((opt) => {
                     const isSelected = selectedOption === opt.id;
@@ -1605,7 +1484,6 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                     );
                   })}
                 </div>
-
                 {/* Navigation Controls */}
                 <div className="flex items-center justify-between pt-1 border-t border-[#FFD700]/30">
                   <button
@@ -1729,26 +1607,38 @@ export const TNPSCWizardGameInterface: React.FC = () => {
             </div>
 
             <div className="p-3 sm:p-4 flex-1 overflow-y-auto space-y-3.5">
-              {/* 0. Direct Navigation Strip to All TNPSC Quest Modes */}
-              <div className="flex flex-wrap gap-1.5" onClick={(e) => e.stopPropagation()}>
-                <Link href="/practice" className="px-2.5 py-1 rounded-lg bg-[#6A0DAD] text-[#FFD700] text-[10px] font-extrabold hover:brightness-125 border border-[#FFD700]/40">
-                  📚 12 Subjects & Custom Test
-                </Link>
-                <Link href="/realms" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-[#FFD700] text-[10px] font-bold hover:brightness-125">
-                  🗺️ 10 Realms
-                </Link>
-                <Link href="/pyq" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-amber-200 text-[10px] font-bold hover:brightness-125">
-                  📜 PYQ Vault
-                </Link>
-                <Link href="/exam" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-emerald-300 text-[10px] font-bold hover:brightness-125">
-                  🏛️ Mock Exam
-                </Link>
-                <Link href="/revision" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-sky-300 text-[10px] font-bold hover:brightness-125">
-                  🧠 Revision
-                </Link>
-                <Link href="/progress" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-purple-200 text-[10px] font-bold hover:brightness-125">
-                  📊 Readiness
-                </Link>
+              {/* 0. Direct Navigation to All 12 Subjects Modal & Modes */}
+              <div className="space-y-1.5" onClick={(e) => e.stopPropagation()}>
+                <button
+                  type="button"
+                  onClick={() => setShowSubjectGrid(true)}
+                  className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-[#FFD700] to-amber-400 text-[#140428] font-extrabold text-xs shadow-md hover:brightness-110 active:scale-98 transition-all flex items-center justify-between border border-[#FFD700] cursor-pointer"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <span className="text-sm">📚</span>
+                    <span>All 12 Subjects &amp; Custom Test</span>
+                  </span>
+                  <span className="text-[10px] bg-[#140428] text-[#FFD700] font-black px-2 py-0.5 rounded-full">
+                    {rawQuestionItems.length} Qs
+                  </span>
+                </button>
+                <div className="flex flex-wrap gap-1.5">
+                  <Link href="/realms" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-[#FFD700] text-[10px] font-bold hover:brightness-125 border border-purple-900/60">
+                    🗺️ 10 Realms
+                  </Link>
+                  <Link href="/pyq" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-amber-200 text-[10px] font-bold hover:brightness-125 border border-purple-900/60">
+                    📜 PYQ Vault
+                  </Link>
+                  <Link href="/exam" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-emerald-300 text-[10px] font-bold hover:brightness-125 border border-purple-900/60">
+                    🏛️ Mock Exam
+                  </Link>
+                  <Link href="/revision" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-sky-300 text-[10px] font-bold hover:brightness-125 border border-purple-900/60">
+                    🧠 Revision
+                  </Link>
+                  <Link href="/progress" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-purple-200 text-[10px] font-bold hover:brightness-125 border border-purple-900/60">
+                    📊 Readiness
+                  </Link>
+                </div>
               </div>
 
               {/* 1. Question Bank Coverage Progress */}
