@@ -1,167 +1,62 @@
-# 🧙‍♂️ TNPSC WIZARD — High-Fantasy Educational RPG
-## Beta Release Candidate (Production Ready)
+# TNPSC Quest — Pilot Readiness Edition
 
-> **Live Local Network URL:** `http://192.168.0.4:3000`  
-> **Local Machine URL:** `http://localhost:3000`  
-> **Status:** **PHASE 6 PRODUCTION BUILD & BETA PWA LOCKED**  
-> **Target Audience:** Lalitha (Aspirant Scholar) & Velan (Wise Mentor Companion)  
-> **Pedagogical Standard:** 100% Syllabus-Mapped TNPSC Group 1, Group 2/2A, and Group 4/VAO  
-> **Architecture:** Next.js 16 (Turbopack), React 19, TypeScript, Tailwind CSS, Service Worker PWA, Web Audio API  
+TNPSC Quest is a bilingual web study companion for **TNPSC Group 1, Group 2/2A, Group 4 / VAO, and CTSE** preparation.
+
+## Current Content Baseline (Pilot Release)
+- **Active Question Bank:** 3,695 questions across 12 TNPSC syllabus subjects and 45 canonical topics
+- **Quarantined Items Preserved Separately:** 471 flagged/defective items moved out of active circulation into `data/quarantine_lalitha_remediation.json` (total preserved inventory: 4,166)
+- **Verified Official PYQs:** 8 citation-backed PYQs (`VERIFIED_PYQ`) — clearly separated from curriculum practice items
+- **Editorial Review Status:** 451 items explicitly verified; 3,244 curriculum practice items tagged `NEEDS_REVIEW` (`PRACTICE (UNREVIEWED)`) until full single-question editorial sign-off completes
+- **Bilingual Coverage:** Interface and explanations support English & Tamil; English-only items display an **`EN only`** badge
 
 ---
 
-## ⚡ Quick Start: Running the Production Test Server
+## Starting the Application (Operator Guide)
 
-### 1. From Windows Command Prompt (CMD)
-```cmd
-cd /d E:\TNPSC\web
+### Prerequisites
+- Node.js 20+ installed
+
+### Build & Start (Production Mode)
+Run inside `E:\TNPSC\web`:
+
+```bash
+npm install
 npm run build
 npm run test:local
 ```
 
-The production server starts instantly and binds to `0.0.0.0:3000`, making it accessible across your entire home Wi-Fi network.
+- **Local Access:** `http://localhost:3000`
+- **LAN / Mobile Phone Testing:** `npm run test:local` binds to `0.0.0.0:3000`. Find your machine's local IP (`ipconfig` on Windows) and open `http://<YOUR-LAN-IP>:3000` on phones connected to the same Wi-Fi (allowing Windows Firewall access if prompted).
+- **Standard Local-Only Start:** `npm start` also runs the production server locally (`http://localhost:3000`).
+- **Note on `deploy.bat`:** `E:\TNPSC\deploy.bat` is only for committing and pushing updates to a configured Git remote/Vercel deployment — do not run it to start the local app.
 
-### 2. Accessing on Mobile Phone (Same Wi-Fi)
-Open your phone's browser (Safari on iPhone or Chrome on Android) and enter:
-```
-http://192.168.0.4:3000
-```
-
-- **Android (Chrome):** Tap the glowing header prompt **"⚡ Install"** to add to your home screen.
-- **iOS (Safari):** Tap the **Share icon (⎋)** at the bottom, scroll down, and tap **"Add to Home Screen ⊞"**.
-- **Full Offline Support:** Launching from the home screen runs the app in full standalone mode with offline asset and question caching.
+> **Important Security Note:** The developer reset shortcut (`Ctrl+Shift+D`) and Dev Reset controls are disabled in production builds (`next start`) so learners cannot accidentally wipe study records.
 
 ---
 
-## 🛡️ Core Systems & Evolutionary Phases (1 – 6)
+## Learner Progress Backup & Restore (Browser LocalStorage)
 
-```mermaid
-flowchart TD
-    P1["Phase 1: G1 Purity & Focus Mode<br/>(Contextual UI Dimming)"] --> P2["Phase 2: Wizard's Oath FTUE<br/>(First 60s Zero-Manual Onboarding)"]
-    P2 --> PED["Pedagogical Engine Locked<br/>(Story Hooks, SRS Cursed Topics, Error Analysis)"]
-    PED --> P3["Phase 3: Sensory Audio & Haptics<br/>(D5→A5 Consolidation, 40Hz Drone, Solfeggio 528Hz)"]
-    P3 --> P4["Phase 4: Mastery Dashboard<br/>(Spell Power Staves & Velan's Daily Oracle)"]
-    P4 --> P5["Phase 5: Lalitha Beta PWA Lock<br/>(Service Worker, Sister Test, 390px Mobile Touch Targets)"]
-    P5 --> P6["Phase 6: Final Integration & Prod Build<br/>(0.0.0.0 Binding, Clean Slate Debug Tool)"]
-```
+All learner state is stored locally in the learner's browser (`localStorage`):
+- Primary state key: `tnpsc_quest_global_state_v1`
+- Supporting keys: `tnpsc_wizard_language_v1`, `beta_feedback_logs`, `tnpsc_wizard_pwa_dismissed`, `tnpsc_wizard_daily_oracle_v1`
 
----
+**To Back Up a Learner's Progress:**
+1. Open Browser DevTools (`F12`) -> **Application** (Chrome/Edge) -> **Local Storage** -> `http://localhost:3000`.
+2. Copy the JSON value under `tnpsc_quest_global_state_v1` and save it as a `.json` file.
 
-### Phase 1: 100% G1 Purity & Contextual Focus Mode
-- **Group 1 Purity Guarantee:** Boss Battles and Levels 21+ strictly contain Degree-Standard multi-statement assertion-reasoning questions.
-- **Contextual UI Dimming ("Focus Mode"):** When a question is active, the World Map and HUD fade to 35% opacity; only the Question Card, Lalitha, Velan, and Answer Tiles remain at 100% focus. Tapping "Atlas Map" shifts focus to the map view.
-
-### Phase 2: "The Wizard's Oath" Interactive FTUE Onboarding
-- **The 4-Step Narrative Onboarding:** Teaches the core game loop in $<60$ seconds without text manuals:
-  1. *The Welcome*: Velan unrolls the sacred Commission scroll.
-  2. *The First Lesson*: Interactive guided retrieval tile click (+10 XP & confetti).
-  3. *The Map Reveal*: Camera sweeps across Tamil Nadu's Adventure Atlas.
-  4. *The Oath Seal*: Lalitha seals the oath, unlocking the Sanctuary.
-
-### Pedagogical Patches (Pillars 1 – 5)
-- **Pillar 1: Narrative Encoding**: All 39 syllabus nodes injected with rich story hooks (e.g. Ashoka's remorse, Sangam assemblies) before fact retrieval.
-- **Pillar 2: Active Recall First**: Question presented before explanation to force synaptic retrieval.
-- **Pillar 3: Spaced Repetition (SRS Store)**: Incorrect answers marked as `isCursed: true`. Dispelled only upon 2 consecutive correct recalls in **Grind Mode**.
-- **Pillar 4: Distractor Error Analysis**: 1,203 unique, expert distractor explanations across all 401 questions. Zero generic "Try again!" messages.
-- **Pillar 5: Pedagogical Dialogue Engine**: Velan and Lalitha speak dynamic, cognitively grounded dialogue. Post-Mortem modal activates upon distractors.
-
-### Phase 3: Sensory Audio & Haptic Feedback Engine
-- **Engine Setup** (`web/src/lib/audioEngine.ts`): Built with Howler.js + custom Web Audio synthesis fallback.
-- **Cognitive Audio Mapping**:
-  - *Retrieval Attempt*: 40Hz focus binaural drone.
-  - *Correct Recall*: Ascending D5 $\to$ A5 major 5th interval (memory consolidation).
-  - *Distractor Trap*: Minor 2nd $\to$ Minor 3rd resolving dissonance chord (293.66Hz + 311.13Hz $\to$ 349.23Hz).
-  - *Curse Dispelled*: 528Hz Solfeggio harmonious bell chime.
-  - *Boss Matrix Step*: 800Hz precision metronome tick (forces deliberate reading).
-  - *Streak Momentum (x3+)*: 120Hz $\to$ 65Hz timpani roll + brass chord swell.
-- **Mobile Haptics**: Native vibration pulses (`[30]`, `[50, 40, 50]`, `[80]`, `[15]`).
-- **Volume Ducking**: Automatic music ducking to 20% volume during spoken narration.
-
-### Phase 4: Mastery Dashboard (Wizard Stats & Daily Oracle)
-- **Core Principle**: *"Every stat must map to a game metaphor AND a learning outcome. If it's just a number, DELETE IT."*
-- **The 5 Gamified Mastery Metrics**:
-  1. **Subject Accuracy % $\to$ Spell Power**: 5-Tier Crystal Staff (`⚡⚡⚡⚡⚡`) representing unit mastery depth (Novice, Adept, Master, Archmage, Apex Transcendent).
-  2. **Weak Topics $\to$ Cursed Scrolls**: Glowing Skull badge (`💀`) showing active misconceptions scheduled for SRS review.
-  3. **Streak Days $\to$ Mana Reserves**: Animated glass potion flask with fluid wave physics representing cognitive endurance.
-  4. **Boss Battles Won $\to$ Realm Conquests**: Golden crown badges (`👑`) verifying G1-level multi-statement proficiency.
-  5. **PYQ Coverage $\to$ Ancient Knowledge**: Scroll progress bar (`📜`) tracking 10-year TNPSC Commission past-year question archive completion.
-- **Velan's Daily Oracle** (`web/src/lib/dailyOracle.ts`): Analyzes SRS forgetting curves and upcoming exam targets to deliver a daily prediction and 3-pillar breakdown (Schema Health, G1 Reasoning, Exam Horizon).
-
-### Phase 5: "Lalitha Beta" Polish & PWA Lock
-- **Installable PWA**: `manifest.json`, Service Worker (`sw.js`) precaching 401 questions and ComfyUI sprites, and floating install prompt banner.
-- **The "Sister Test" Friction Reporter** (`FrictionReporter.tsx`): Subtle glowing quill icon (`🪶`) in bottom-right corner opening a 3-chip modal (*Too Hard*, *Too Easy*, *Confusing UI*) that logs directly to `localStorage.beta_feedback_logs`.
-- **Mobile Touch Targets**: Audited on 390px iPhone viewport. All Answer Tiles and Map Nodes meet $\ge$ 48x48px clickable bounding boxes.
-- **FOUC Prevention Preloader**: Eliminates flash of unstyled content during asset load.
-- **Pinch-Zoom Lock**: `user-scalable=no` locked in viewport metadata.
-
-### Phase 6: Final Integration, Production Build & Clean Slate
-- **Production Build**: Clean exit on `npm run build` with 0 TypeScript/prerender errors.
-- **Network Server**: `"test:local": "next start -H 0.0.0.0 -p 3000"` bound to `0.0.0.0` for local Wi-Fi testing at `http://192.168.0.4:3000`.
-- **The "Clean Slate" Debug Tool** (`CleanSlateReset.tsx`): Bottom-left button (`Ctrl + Shift + D`) that wipes all `localStorage`, caches, and logs to test Day 1 FTUE on demand.
+**To Restore Progress:**
+1. Paste the backed-up JSON back into `tnpsc_quest_global_state_v1` in DevTools Local Storage and reload the page.
 
 ---
 
-## 🧹 Developer & Debugging Tools
-
-| Tool / Shortcut | Location | Function |
-| :--- | :--- | :--- |
-| **Clean Slate Reset** | Bottom-Left Corner or `Ctrl+Shift+D` | Completely wipes `localStorage`, caches, and friction logs; restarts at Day 1 Apprentice. |
-| **Sister Test Feedback** | Bottom-Right Corner (`🪶` Quill) | Logs friction, UX confusion, and device viewport to `localStorage.beta_feedback_logs`. |
-| **Inspect Feedback Logs** | Browser DevTools Console | Run `console.table(JSON.parse(localStorage.getItem('beta_feedback_logs')))` |
-| **Inspect SRS Cursed Items**| Browser DevTools Console | Run `console.table(JSON.parse(localStorage.getItem('tnpsc_quest_global_state_v1')).questionSrs)` |
+## Offline Behavior & Limitations
+- The service worker (`web/public/sw.js`, cache `tnpsc-wizard-pilot-v1.1.0`) caches the core app shell, icons, and local JSON question banks once visited online.
+- Browsing previously cached pages and practicing from the loaded bank works offline.
+- Text-to-Speech narration (`Web Speech API`) depends on the user's browser/OS voice support and may require online connectivity on some devices.
 
 ---
 
-## 📁 Key File Inventory
-
-```
-TNPSC/
-├── web/
-│   ├── public/
-│   │   ├── manifest.json              # PWA Web App Manifest (Standalone)
-│   │   ├── sw.js                      # Service Worker with Offline Precaching
-│   │   ├── icons/                     # 192, 512, maskable, and apple-touch icons
-│   │   ├── assets/                    # ComfyUI character renders, backgrounds, relics
-│   │   └── data/
-│   │       ├── tnpsc_questions.json   # 401 verified questions with error_analysis
-│   │       └── syllabus_mapping.json  # 39 syllabus nodes with story hooks
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── layout.tsx             # Root Layout with PWA, Friction & Clean Slate
-│   │   │   ├── page.tsx               # Entry to TNPSCWizardGameInterface
-│   │   │   ├── progress/page.tsx      # Mastery Reliquary & Daily Oracle Route
-│   │   │   └── game-ui.css            # Fantasy RPG visual CSS framework
-│   │   ├── components/
-│   │   │   ├── game/TNPSCWizardGameInterface.tsx # Main Dual-Panel RPG Stage
-│   │   │   ├── dashboard/WizardStats.tsx         # 5 Gamified Mastery Metrics & Staves
-│   │   │   ├── feedback/FrictionReporter.tsx     # Sister Test Quill Modal
-│   │   │   ├── debug/CleanSlateReset.tsx         # Bottom-Left Dev Memory Wipe Tool
-│   │   │   └── pwa/PwaManager.tsx                # Service Worker & Install Banners
-│   │   ├── lib/
-│   │   │   ├── audioEngine.ts         # Howler.js + Web Audio synthesizer
-│   │   │   └── dailyOracle.ts         # Algorithmic prophecy generation
-│   │   └── context/
-│   │       └── LearningContext.tsx    # Spaced Repetition (SRS) state store
-│   ├── validate_build_assets.js       # Automated asset and data integrity validator
-│   └── package.json                   # Scripts: dev, build, start, test:local
-├── audit_phase5_beta_pwa.py           # 390px mobile Selenium audit
-├── test_oracle_30day_simulation.py    # 30-day algorithmic Oracle simulation
-└── verify_local_prod_network.py       # Production network & Clean Slate test
-```
-
----
-
-## ✅ Quality Gate Audit Verification Matrix
-
-| Quality Gate | Requirement | Actual Result | Status |
-| :--- | :--- | :--- | :--- |
-| **Build Integrity** | 100% clean production build | `npm run build` passed in 551ms, 0 errors | **LOCKED** |
-| **Questions Integrity** | 401 verified questions with distractors | 401/401 questions, 1,203 error analyses | **LOCKED** |
-| **Story Hooks** | Every syllabus node has a story hook | 39/39 nodes with verified narrative hooks | **LOCKED** |
-| **Local Network Access** | Bind to 0.0.0.0 and serve over local Wi-Fi | Accessible at `http://192.168.0.4:3000` | **LOCKED** |
-| **PWA Installation** | Standalone manifest & service worker | Verified via Chrome and Safari emulation | **LOCKED** |
-| **Mobile Touch Targets** | Minimum 48x48px on 390px viewport | Tiles: 336x48px, Nodes: 48x48px | **LOCKED** |
-| **Zero Horizontal Scroll** | No horizontal overflow on 390px | `document.body.scrollWidth == 390px` | **LOCKED** |
-| **Audio Latency** | $<50$ ms low latency playback | Measured at **9.80 ms** | **LOCKED** |
-| **Oracle Performance** | $<200$ ms with 401 SRS questions | Measured at **0.040 ms** (4,961x faster) | **LOCKED** |
-| **Clean Slate Debug** | Wipe all local storage on demand | Completely wipes and reloads to Day 1 | **LOCKED** |
+## Troubleshooting
+- **Blank screen or stale UI after an update:** Unregister the Service Worker in DevTools (`Application -> Service Workers -> Unregister`) and hard-reload (`Ctrl+Shift+R`).
+- **Port 3000 already in use:** Stop existing `node` server processes or launch with `npx next start -p 3001`.
+- **Progress appears reset:** Confirm the browser is opening the exact same origin (`localhost` vs `127.0.0.1` vs LAN IP), as `localStorage` is isolated per origin.

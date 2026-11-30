@@ -1,0 +1,1345 @@
+{
+  "id": "tamil_nadu_development_admin",
+  "name": "Development Administration in Tamil Nadu",
+  "syllabus_unit": "UNIT_IX",
+  "topics": [
+    {
+      "id": "tn_hdi_social_justice",
+      "name": "HDI Indicators, Reservation & Social Justice",
+      "questions": [
+        {
+          "id": "prac_adm_01",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_hdi_social_justice",
+          "topicName": "HDI Indicators, Reservation & Social Justice",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Which Constitutional Amendment placed Tamil Nadu's 69% Reservation Act (Act 45 of 1994) into the Ninth Schedule?",
+          "questionTa": "தமிழ்நாட்டின் 69% இடஒதுக்கீட்டுச் சட்டத்தை அரசியலமைப்பின் 9-வது அட்டவணையில் சேர்த்த திருத்தச் சட்டம் எது?",
+          "options": [
+            "73rd Amendment Act",
+            "76th Amendment Act (1994)",
+            "86th Amendment Act",
+            "91st Amendment Act"
+          ],
+          "optionsTa": [
+            "73-வது திருத்தச் சட்டம்",
+            "76-வது திருத்தச் சட்டம் (1994)",
+            "86-வது திருத்தச் சட்டம்",
+            "91-வது திருத்தச் சட்டம்"
+          ],
+          "correct_answer": 1,
+          "explanation": "The 76th Constitutional Amendment Act, 1994 inserted Tamil Nadu Act 45 of 1994 into the Ninth Schedule (Entry 257A).",
+          "explanationTa": "1994-ஆம் ஆண்டு 76-வது அரசியலமைப்புத் திருத்தச் சட்டம் 69% இடஒதுக்கீட்டை 9-வது அட்டவணையில் பாதுகாத்தது.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option '73rd Amendment Act' does not satisfy the concept tested here. The 76th Constitutional Amendment Act, 1994 inserted Tamil Nadu Act 45 of 1994 into the Ninth Schedule (Entry 257A).",
+            "2": "Option '86th Amendment Act' does not satisfy the concept tested here. The 76th Constitutional Amendment Act, 1994 inserted Tamil Nadu Act 45 of 1994 into the Ninth Schedule (Entry 257A).",
+            "3": "Option '91st Amendment Act' does not satisfy the concept tested here. The 76th Constitutional Amendment Act, 1994 inserted Tamil Nadu Act 45 of 1994 into the Ninth Schedule (Entry 257A)."
+          }
+        },
+        {
+          "id": "prac_adm_02",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_hdi_social_justice",
+          "topicName": "HDI Indicators, Reservation & Social Justice",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Which category is allocated the 20% Most Backward Classes (MBC) and Denotified Communities quota within Tamil Nadu's 69% reservation structure?",
+          "questionTa": "தமிழ்நாட்டின் 69% இடஒதுக்கீட்டில் உள்ள பிரிவு வாரியான ஒதுக்கீடு எது?",
+          "options": [
+            "30% BC, 20% MBC/DNC, 18% SC, 1% ST",
+            "26.5% BC, 20% MBC, 15% SC, 7.5% ST",
+            "30% BC, 15% MBC, 20% SC, 4% ST",
+            "27% BC, 20% MBC, 18% SC, 4% ST"
+          ],
+          "optionsTa": [
+            "30% BC, 20% MBC/DNC, 18% SC, 1% ST",
+            "26.5% BC, 20% MBC, 15% SC, 7.5% ST",
+            "30% BC, 15% MBC, 20% SC, 4% ST",
+            "27% BC, 20% MBC, 18% SC, 4% ST"
+          ],
+          "correct_answer": 0,
+          "explanation": "Tamil Nadu's 69% reservation comprises 30% Backward Classes (incl. 3.5% BCM), 20% MBC/DNC, 18% SC (incl. 3% SCA), and 1% ST.",
+          "explanationTa": "தமிழ்நாட்டில் BC 30%, MBC/DNC 20%, SC 18%, ST 1% என மொத்தம் 69% இடஒதுக்கீடு பின்பற்றப்படுகிறது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "1": "Option '26.5% BC, 20% MBC, 15% SC, 7.5% ST' does not satisfy the concept tested here. Tamil Nadu's 69% reservation comprises 30% Backward Classes (incl. 3.5% BCM), 20% MBC/DNC, 18% SC (incl. 3% SCA), and 1% ST.",
+            "2": "Option '30% BC, 15% MBC, 20% SC, 4% ST' does not satisfy the concept tested here. Tamil Nadu's 69% reservation comprises 30% Backward Classes (incl. 3.5% BCM), 20% MBC/DNC, 18% SC (incl. 3% SCA), and 1% ST.",
+            "3": "Option '27% BC, 20% MBC, 18% SC, 4% ST' does not satisfy the concept tested here. Tamil Nadu's 69% reservation comprises 30% Backward Classes (incl. 3.5% BCM), 20% MBC/DNC, 18% SC (incl. 3% SCA), and 1% ST."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tn_welfare_schemes",
+      "name": "Tamil Nadu Flagship Welfare Schemes",
+      "questions": [
+        {
+          "id": "pyq_g2_2024_vidiyal",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_2_2A"
+          ],
+          "year": 2024,
+          "group": "Group 2",
+          "questionNumber": 89,
+          "question": "What is the official brand name of the free bus travel scheme for women introduced by the Government of Tamil Nadu?",
+          "questionTa": "தமிழ்நாடு அரசால் பெண்களுக்கு அறிமுகப்படுத்தப்பட்ட கட்டணமில்லாப் பேருந்துப் பயணத் திட்டத்தின் அதிகாரப்பூர்வப் பெயர் என்ன?",
+          "options": [
+            "Vidiyal Payanam",
+            "Magalir Payanam",
+            "Thaai Tamil Payanam",
+            "Amma Free Ride"
+          ],
+          "optionsTa": [
+            "விடியல் பயணம்",
+            "மகளிர் பயணம்",
+            "தாய் தமிழ் பயணம்",
+            "அம்மா இலவசப் பயணம்"
+          ],
+          "correct_answer": 0,
+          "explanation": "The Government of Tamil Nadu officially designated the fare-free public bus transit scheme for women as 'Vidiyal Payanam'.",
+          "explanationTa": "மகளிருக்கான கட்டணமில்லாப் பேருந்துப் பயணத் திட்டம் 'விடியல் பயணம்' என அதிகாரப்பூர்வமாகப் பெயரிடப்பட்டுள்ளது.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "VERIFIED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "TNPSC Group 2/2A 2024 • Q89",
+          "is_pyq": true,
+          "error_analysis": {
+            "1": "Option 'Magalir Payanam' is incorrect. The Government of Tamil Nadu officially designated the fare-free public bus transit scheme for women as 'Vidiyal Payanam'.",
+            "2": "Option 'Thaai Tamil Payanam' is incorrect. The Government of Tamil Nadu officially designated the fare-free public bus transit scheme for women as 'Vidiyal Payanam'.",
+            "3": "Option 'Amma Free Ride' is incorrect. The Government of Tamil Nadu officially designated the fare-free public bus transit scheme for women as 'Vidiyal Payanam'."
+          }
+        },
+        {
+          "id": "prac_adm_03",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "What is the primary objective of Tamil Nadu's 'Pudhumai Penn' (Moovalur Ramamirtham Ammaiyar Higher Education Assurance) Scheme?",
+          "questionTa": "தமிழ்நாடு அரசின் 'புதுமைப் பெண்' திட்டத்தின் முதன்மை நோக்கம் என்ன?",
+          "options": [
+            "Free laptops for engineering students",
+            "Rs. 1,000 monthly financial assistance to girl students from govt schools pursuing higher education",
+            "Interest-free crop loans for women farmers",
+            "Subsidized solar pumps for rural households"
+          ],
+          "optionsTa": [
+            "பொறியியல் மாணவர்களுக்கு இலவச மடிக்கணினி",
+            "அரசுப் பள்ளியில் பயின்று உயர்கல்வி சேரும் மாணவிகளுக்கு மாதம் ரூ.1,000 உதவித்தொகை",
+            "பெண் விவசாயிகளுக்கு வட்டியில்லா கடன்",
+            "சூரிய மின்சக்தி மானியம்"
+          ],
+          "correct_answer": 1,
+          "explanation": "Pudhumai Penn provides Rs. 1,000/month directly to girl students who studied Classes 6–12 in government schools and pursue college/diploma courses.",
+          "explanationTa": "அரசுப் பள்ளிகளில் 6 முதல் 12-ஆம் வகுப்பு வரை பயின்று உயர்கல்வி பயிலும் மாணவிகளுக்கு மாதம் ரூ.1,000 வழங்கப்படுகிறது.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'Free laptops for engineering students' does not satisfy the concept tested here. Pudhumai Penn provides Rs. 1,000/month directly to girl students who studied Classes 6–12 in government schools and pursue college/diploma courses.",
+            "2": "Option 'Interest-free crop loans for women farmers' does not satisfy the concept tested here. Pudhumai Penn provides Rs. 1,000/month directly to girl students who studied Classes 6–12 in government schools and pursue college/diploma courses.",
+            "3": "Option 'Subsidized solar pumps for rural households' does not satisfy the concept tested here. Pudhumai Penn provides Rs. 1,000/month directly to girl students who studied Classes 6–12 in government schools and pursue college/diploma courses."
+          }
+        },
+        {
+          "id": "prac_adm_04",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Who first introduced the Mid-Day Meal Scheme in Madras Corporation schools in 1920, laying the historical foundation for TN's nutrition programs?",
+          "questionTa": "1920-இல் சென்னை மாநகராட்சிப் பள்ளிகளில் மதிய உணவுத் திட்டத்தை முதன்முதலில் தொடங்கியவர் யார்?",
+          "options": [
+            "K. Kamaraj",
+            "P. Theagaraya Chetty (Justice Party)",
+            "M.G. Ramachandran",
+            "C.N. Annadurai"
+          ],
+          "optionsTa": [
+            "காமராஜர்",
+            "சர் பிட்டி தியாகராயர் (நீதிக்கட்சி)",
+            "எம்.ஜி.ஆர்.",
+            "அறிஞர் அண்ணா"
+          ],
+          "correct_answer": 1,
+          "explanation": "Sir P. Theagaraya Chetty of the Justice Party introduced the Mid-Day Meal scheme at a Corporation school in Thousand Lights, Chennai in 1920, later expanded statewide by K. Kamaraj (1956) and MGR (1982).",
+          "explanationTa": "1920-இல் நீதிக்கட்சியின் சர் பிட்டி தியாகராயர் சென்னை ஆயிரம் விளக்குப் பள்ளியில் மதிய உணவுத் திட்டத்தைத் தொடங்கினார்.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'K. Kamaraj' does not satisfy the concept tested here. Sir P. Theagaraya Chetty of the Justice Party introduced the Mid-Day Meal scheme at a Corporation school in Thousand Lights, Chennai in 1920, later expanded statewide by K. Kamaraj (1956) and MGR (1982).",
+            "2": "Option 'M.G. Ramachandran' does not satisfy the concept tested here. Sir P. Theagaraya Chetty of the Justice Party introduced the Mid-Day Meal scheme at a Corporation school in Thousand Lights, Chennai in 1920, later expanded statewide by K. Kamaraj (1956) and MGR (1982).",
+            "3": "Option 'C.N. Annadurai' does not satisfy the concept tested here. Sir P. Theagaraya Chetty of the Justice Party introduced the Mid-Day Meal scheme at a Corporation school in Thousand Lights, Chennai in 1920, later expanded statewide by K. Kamaraj (1956) and MGR (1982)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1049",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "The centres through which the Integrated Child Development Services (ICDS) scheme is implemented in Tamil Nadu are generally called",
+          "questionTa": "தமிழ்நாட்டில் ஒருங்கிணைந்த குழந்தை வளர்ச்சித் திட்டம் (ICDS) செயல்படுத்தப்படும் மையங்கள் பொதுவாக எவ்வாறு அழைக்கப்படுகின்றன?",
+          "options": [
+            "Uzhavar Sandhais",
+            "Anganwadi centres",
+            "Fair price shops",
+            "Primary health centres"
+          ],
+          "optionsTa": [
+            "உழவர் சந்தைகள்",
+            "அங்கன்வாடி மையங்கள்",
+            "நியாய விலைக் கடைகள்",
+            "ஆரம்ப சுகாதார நிலையங்கள்"
+          ],
+          "correct_answer": 1,
+          "explanation": "The ICDS scheme provides nutrition, pre-school education and other services to children under 6 and to pregnant and nursing mothers through Anganwadi centres (and mini-Anganwadi centres); it is one of the largest such programmes in the world.",
+          "explanationTa": "ICDS திட்டம் அங்கன்வாடி மையங்கள் (மற்றும் சிறு அங்கன்வாடி மையங்கள்) மூலம் 6 வயதுக்குட்பட்ட குழந்தைகள், கர்ப்பிணி-பாலூட்டும் தாய்மார்களுக்கு ஊட்டச்சத்து, முன்பருவக் கல்வி போன்ற சேவைகளை வழங்குகிறது; உலகின் மிகப்பெரிய இத்தகைய திட்டங்களுள் ஒன்று.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U5-211)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1058",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "Which system was started in Tamil Nadu in 1999 so that farmers can sell their produce directly to consumers without middlemen?",
+          "questionTa": "விவசாயிகள் இடைத்தரகர் இன்றித் தம் விளைபொருட்களை நுகர்வோருக்கு நேரடியாக விற்க 1999-இல் தமிழ்நாட்டில் தொடங்கப்பட்ட அமைப்பு",
+          "options": [
+            "Fair price shops",
+            "Uzhavar Sandhai",
+            "Amma Unavagam",
+            "Cooperative stores"
+          ],
+          "optionsTa": [
+            "நியாய விலைக் கடைகள்",
+            "உழவர் சந்தை",
+            "அம்மா உணவகம்",
+            "கூட்டுறவுப் பண்டகசாலை"
+          ],
+          "correct_answer": 1,
+          "explanation": "The 'Uzhavar Sandhai' (farmers' market), started at Madurai in 1999, lets farmers sell vegetables and fruits directly to consumers without middlemen. Fair price shops are part of the public distribution system.",
+          "explanationTa": "1999-இல் மதுரையில் தொடங்கப்பட்ட 'உழவர் சந்தை' விவசாயிகள் இடைத்தரகர் இன்றி நேரடியாக நுகர்வோருக்குக் காய்கறி, பழங்களை விற்க வழிவகுக்கிறது. நியாய விலைக் கடைகள் பொது விநியோகத் திட்டத்தின் பகுதி.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U5-220)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1195",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "The Tamil Nadu Government scheme launched in 2022 that provides breakfast to Class 1–5 students in government schools is",
+          "questionTa": "2022-இல் தொடங்கப்பட்ட, அரசுப் பள்ளிகளில் 1 முதல் 5 ஆம் வகுப்பு மாணவர்களுக்குக் காலை உணவு வழங்கும் தமிழ்நாடு அரசுத் திட்டம்",
+          "options": [
+            "Pudhumai Penn scheme",
+            "Chief Minister's Breakfast Scheme",
+            "Illam Thedi Kalvi",
+            "Naan Mudhalvan"
+          ],
+          "optionsTa": [
+            "புதுமைப் பெண் திட்டம்",
+            "முதலமைச்சரின் காலை உணவுத் திட்டம்",
+            "இல்லம் தேடிக் கல்வி",
+            "நான் முதல்வன்"
+          ],
+          "correct_answer": 1,
+          "explanation": "The Chief Minister's Breakfast Scheme, launched on 15 September 2022, provides breakfast to primary students in government schools. Pudhumai Penn – ₹1,000 a month to girls from government schools who go on to higher education; Naan Mudhalvan – skill development.",
+          "explanationTa": "2022 செப்டம்பர் 15 அன்று தொடங்கப்பட்ட முதலமைச்சரின் காலை உணவுத் திட்டம் அரசுப் பள்ளி தொடக்கநிலை மாணவர்களுக்குக் காலை உணவு வழங்குகிறது. புதுமைப் பெண் – அரசுப் பள்ளியில் பயின்று உயர்கல்வி பெறும் மாணவிகளுக்கு மாதம் ₹1,000; நான் முதல்வன் – திறன் மேம்பாடு.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U5-1119)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1196",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "The Tamil Nadu Government scheme launched in 2022 that gives ₹1,000 a month to girls who studied Classes 6–12 in government schools and join higher education is",
+          "questionTa": "2022-இல் தொடங்கப்பட்ட, அரசுப் பள்ளியில் 6–12 வகுப்பு பயின்று உயர்கல்வியில் சேரும் மாணவிகளுக்கு மாதம் ₹1,000 வழங்கும் தமிழ்நாடு அரசுத் திட்டம்",
+          "options": [
+            "Pudhumai Penn scheme",
+            "Moovalur Ramamirtham Marriage Assistance Scheme",
+            "Kanavu Illam scheme",
+            "Makkalai Thedi Maruthuvam"
+          ],
+          "optionsTa": [
+            "புதுமைப் பெண் திட்டம்",
+            "மூவலூர் இராமாமிர்தம் திருமண உதவித் திட்டம்",
+            "கனவு இல்லம் திட்டம்",
+            "மக்களைத் தேடி மருத்துவம்"
+          ],
+          "correct_answer": 0,
+          "explanation": "The 'Pudhumai Penn' scheme (2022), also called the 'Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme', gives girls ₹1,000 a month until they complete higher education. 'Makkalai Thedi Maruthuvam' – medical care at the doorstep.",
+          "explanationTa": "'மூவலூர் இராமாமிர்தம் அம்மையார் உயர்கல்வி உறுதித் திட்டம்' எனப்படும் 'புதுமைப் பெண்' திட்டம் (2022) மாணவிகளுக்கு உயர்கல்வி முடியும் வரை மாதம் ₹1,000 வழங்குகிறது. 'மக்களைத் தேடி மருத்துவம்' – வீடு தேடி மருத்துவ சேவை.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U5-1120)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1197",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "The Tamil Nadu Government scheme (2021) that delivers medical care for non-communicable diseases at people's homes is",
+          "questionTa": "வீடுகளுக்கே சென்று தொற்றா நோய்களுக்கு மருத்துவச் சேவை வழங்கும் தமிழ்நாடு அரசின் திட்டம் (2021)",
+          "options": [
+            "Varumun Kaappom",
+            "Makkalai Thedi Maruthuvam",
+            "Innuyir Kaappom – Nammai Kaakkum 48",
+            "Chief Minister's Comprehensive Health Insurance"
+          ],
+          "optionsTa": [
+            "வருமுன் காப்போம்",
+            "மக்களைத் தேடி மருத்துவம்",
+            "இன்னுயிர் காப்போம் – நம்மைக் காக்கும் 48",
+            "முதலமைச்சரின் விரிவான மருத்துவக் காப்பீடு"
+          ],
+          "correct_answer": 1,
+          "explanation": "'Makkalai Thedi Maruthuvam', launched in August 2021, gives patients with diabetes, high blood pressure and similar conditions medicines and tests at home. 'Nammai Kaakkum 48' – free treatment in the first 48 hours after a road accident.",
+          "explanationTa": "2021 ஆகஸ்டில் தொடங்கப்பட்ட 'மக்களைத் தேடி மருத்துவம்' நீரிழிவு, உயர் இரத்த அழுத்தம் போன்ற நோயாளிகளுக்கு வீட்டிலேயே மருந்து, பரிசோதனை வழங்குகிறது. 'நம்மைக் காக்கும் 48' – சாலை விபத்தில் முதல் 48 மணி நேர இலவச சிகிச்சை.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U5-1121)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1278",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "Match (Tamil Nadu Government scheme – Aim): (a) Pudhumai Penn – 1. Skill training for youth (b) Naan Mudhalvan – 2. Breakfast for government school students (c) Chief Minister's Breakfast Scheme – 3. Medical care at the doorstep (d) Makkalai Thedi Maruthuvam – 4. ₹1000 a month for higher education to girls who studied in government schools",
+          "questionTa": "பொருத்துக (தமிழ்நாடு அரசுத் திட்டம் – நோக்கம்): (a) புதுமைப் பெண் – 1. இளைஞர்களுக்குத் திறன் மேம்பாட்டுப் பயிற்சி (b) நான் முதல்வன் – 2. அரசுப் பள்ளி மாணவர்களுக்குக் காலை உணவு (c) முதலமைச்சரின் காலை உணவுத் திட்டம் – 3. வீடு தேடி மருத்துவ சேவை (d) மக்களைத் தேடி மருத்துவம் – 4. அரசுப் பள்ளியில் படித்த மாணவிகளுக்கு உயர்கல்விக்காக மாதம் ₹1000",
+          "options": [
+            "(a)-4, (b)-1, (c)-2, (d)-3",
+            "(a)-1, (b)-4, (c)-2, (d)-3",
+            "(a)-4, (b)-2, (c)-1, (d)-3",
+            "(a)-4, (b)-1, (c)-3, (d)-2"
+          ],
+          "optionsTa": [
+            "(a)-4, (b)-1, (c)-2, (d)-3",
+            "(a)-1, (b)-4, (c)-2, (d)-3",
+            "(a)-4, (b)-2, (c)-1, (d)-3",
+            "(a)-4, (b)-1, (c)-3, (d)-2"
+          ],
+          "correct_answer": 0,
+          "explanation": "Pudhumai Penn (2022) – ₹1000 a month to girls who studied Classes 6–12 in government schools and go on to higher education (4); Naan Mudhalvan (2022) – youth skill development (1); Chief Minister's Breakfast Scheme (15 September 2022, Madurai) – breakfast for government school students (2); Makkalai Thedi Maruthuvam (2021) – medical care at the doorstep (3). Hence 4, 1, 2, 3.",
+          "explanationTa": "புதுமைப் பெண் (2022) – அரசுப் பள்ளிகளில் 6–12 வகுப்பு படித்து உயர்கல்வி பயிலும் மாணவிகளுக்கு மாதம் ₹1000 (4); நான் முதல்வன் (2022) – இளைஞர் திறன் மேம்பாடு (1); முதலமைச்சரின் காலை உணவுத் திட்டம் (15 செப்டம்பர் 2022, மதுரை) – அரசுப் பள்ளி மாணவர்களுக்குக் காலை உணவு (2); மக்களைத் தேடி மருத்துவம் (2021) – வீடு தேடி மருத்துவ சேவை (3). எனவே 4, 1, 2, 3.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U5-1416)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1279",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "Arrange in chronological order (year the Tamil Nadu schemes were launched): 1. Amma Unavagam 2. Uzhavar Sandhai 3. Nutritious Noon Meal Scheme 4. Kalaignar Insurance Scheme",
+          "questionTa": "காலவரிசைப்படுத்துக (தமிழ்நாட்டுத் திட்டங்கள் தொடங்கப்பட்ட ஆண்டு): 1. அம்மா உணவகம் 2. உழவர் சந்தை 3. சத்துணவுத் திட்டம் 4. கலைஞர் காப்பீட்டுத் திட்டம்",
+          "options": [
+            "3, 2, 4, 1",
+            "2, 3, 4, 1",
+            "3, 4, 2, 1",
+            "3, 2, 1, 4"
+          ],
+          "optionsTa": [
+            "3, 2, 4, 1",
+            "2, 3, 4, 1",
+            "3, 4, 2, 1",
+            "3, 2, 1, 4"
+          ],
+          "correct_answer": 0,
+          "explanation": "Chief Minister MGR's Nutritious Noon Meal Scheme – 1982 → Uzhavar Sandhai (Madurai) – 1999 → Kalaignar Insurance Scheme – 2009 → Amma Unavagam – 2013. Hence 3, 2, 4, 1.",
+          "explanationTa": "முதலமைச்சர் எம்.ஜி.ஆரின் சத்துணவுத் திட்டம் – 1982 → உழவர் சந்தை (மதுரை) – 1999 → கலைஞர் காப்பீட்டுத் திட்டம் – 2009 → அம்மா உணவகம் – 2013. எனவே 3, 2, 4, 1.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U5-1417)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1280",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "Assertion [A]: Tamil Nadu is a pioneer for the whole country in the midday meal scheme for school students. Reason [R]: The midday meal scheme, expanded in Kamaraj's time, was upgraded by MGR into the Nutritious Meal Scheme in 1982.",
+          "questionTa": "கூற்று [A]: பள்ளி மாணவர்களுக்கான மதிய உணவுத் திட்டத்தில் தமிழ்நாடு நாட்டுக்கே முன்னோடி. காரணம் [R]: காமராசர் காலத்தில் விரிவுபடுத்தப்பட்ட மதிய உணவுத் திட்டம், 1982-இல் எம்.ஜி.ஆரால் சத்துணவுத் திட்டமாக மேம்படுத்தப்பட்டது.",
+          "options": [
+            "Both [A] and [R] are true; [R] is the correct explanation of [A]",
+            "Both [A] and [R] are true; but [R] is not the correct explanation of [A]",
+            "[A] is true; [R] is false",
+            "[A] is false; [R] is true"
+          ],
+          "optionsTa": [
+            "[A], [R] இரண்டும் சரி; [R], [A]-க்குச் சரியான விளக்கம்",
+            "[A], [R] இரண்டும் சரி; ஆனால் [R], [A]-க்குச் சரியான விளக்கம் அல்ல",
+            "[A] சரி; [R] தவறு",
+            "[A] தவறு; [R] சரி"
+          ],
+          "correct_answer": 0,
+          "explanation": "When Kamaraj was Chief Minister the midday meal scheme was extended across the state; in 1982 MGR turned it into the Nutritious Meal Scheme. This experience later became the model for the National Midday Meal Scheme (1995). The Reason explains the Assertion.",
+          "explanationTa": "காமராசர் முதலமைச்சராக இருந்தபோது மதிய உணவுத் திட்டம் மாநிலம் முழுவதும் விரிவுபடுத்தப்பட்டது; 1982-இல் எம்.ஜி.ஆர் அதைச் சத்துணவுத் திட்டமாக்கினார். இந்த அனுபவமே பின்னர் தேசிய மதிய உணவுத் திட்டத்துக்கு (1995) முன்மாதிரியானது. காரணம் கூற்றை விளக்குகிறது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U5-1418)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1292",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "Match (Tamil Nadu city – Title): (a) Coimbatore – 1. Little Japan (b) Sivakasi – 2. Manchester of South India (c) Tiruppur – 3. Detroit of Asia (d) Chennai – 4. Knitwear City",
+          "questionTa": "பொருத்துக (தமிழ்நாட்டு நகரம் – சிறப்புப் பெயர்): (a) கோயம்புத்தூர் – 1. குட்டி ஜப்பான் (b) சிவகாசி – 2. தென்னிந்தியாவின் மான்செஸ்டர் (c) திருப்பூர் – 3. ஆசியாவின் டெட்ராய்ட் (d) சென்னை – 4. பின்னலாடை நகரம்",
+          "options": [
+            "(a)-2, (b)-1, (c)-4, (d)-3",
+            "(a)-1, (b)-2, (c)-4, (d)-3",
+            "(a)-2, (b)-4, (c)-1, (d)-3",
+            "(a)-2, (b)-1, (c)-3, (d)-4"
+          ],
+          "optionsTa": [
+            "(a)-2, (b)-1, (c)-4, (d)-3",
+            "(a)-1, (b)-2, (c)-4, (d)-3",
+            "(a)-2, (b)-4, (c)-1, (d)-3",
+            "(a)-2, (b)-1, (c)-3, (d)-4"
+          ],
+          "correct_answer": 0,
+          "explanation": "Coimbatore – 'Manchester of South India' for its cotton mills (2); Sivakasi – 'Little Japan' for its fireworks, matches and printing industries (1); Tiruppur – 'Knitwear City' for knitwear exports (4); Chennai – 'Detroit of Asia' for its automobile industry (3). Hence 2, 1, 4, 3.",
+          "explanationTa": "கோயம்புத்தூர் – பருத்தி நூற்பாலைகளால் 'தென்னிந்தியாவின் மான்செஸ்டர்' (2); சிவகாசி – பட்டாசு, தீப்பெட்டி, அச்சுத் தொழில்களால் 'குட்டி ஜப்பான்' (1); திருப்பூர் – பின்னலாடை ஏற்றுமதியால் 'பின்னலாடை நகரம்' (4); சென்னை – வாகனத் தொழிலால் 'ஆசியாவின் டெட்ராய்ட்' (3). எனவே 2, 1, 4, 3.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U5-1430)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1494",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "Which organisation is NOT associated with Tamil Nadu's first Multi-Modal Logistics Park?",
+          "questionTa": "தமிழ்நாட்டின் முதலாவது பல்முனையம் சரக்குப் போக்குவரத்துப் பூங்காவில் (Multi-Modal Logistics Park) ________ அமைப்பிற்குத் தொடர்பு இல்லை.",
+          "options": [
+            "Chennai Port Authority",
+            "Tamil Nadu Industrial Development Corporation",
+            "National Highways Logistics Management Limited",
+            "Chennai Metropolitan Development Authority"
+          ],
+          "optionsTa": [
+            "சென்னைத் துறைமுகக் கழகம்",
+            "தமிழ்நாடு தொழில் வளர்ச்சி நிறுவனம்",
+            "நேஷனல் ஹைவேஸ் லாஜிஸ்டிக்ஸ் மேனேஜ்மென்ட் லிமிடெட்",
+            "சென்னை பெருநகர வளர்ச்சிக் குழுமம்"
+          ],
+          "correct_answer": 3,
+          "explanation": "Tamil Nadu's first Multi-Modal Logistics Park at Mappedu, Tiruvallur district, is a joint project of NHLML, the Chennai Port Authority and TIDCO among others; the Chennai Metropolitan Development Authority (CMDA) is not a partner (answer key).",
+          "explanationTa": "திருவள்ளூர் மாவட்டம் மப்பேட்டில் அமையும் தமிழ்நாட்டின் முதல் பல்முனையச் சரக்குப் போக்குவரத்துப் பூங்கா, NHLML, சென்னைத் துறைமுகக் கழகம், தமிழ்நாடு தொழில் வளர்ச்சி நிறுவனம் (TIDCO) உள்ளிட்ட அமைப்புகளின் கூட்டுத் திட்டம்; சென்னை பெருநகர வளர்ச்சிக் குழுமம் (CMDA) இதில் பங்குதாரர் அல்ல (விடைக்குறிப்பு).",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-152)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1535",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "When was the first National Policy on Education formulated?",
+          "questionTa": "முதல் தேசிய கல்விக் கொள்கை எப்போது உருவாக்கப்பட்டது?",
+          "options": [
+            "1964",
+            "1946",
+            "1968",
+            "1986"
+          ],
+          "optionsTa": [
+            "1964",
+            "1946",
+            "1968",
+            "1986"
+          ],
+          "correct_answer": 2,
+          "explanation": "Based on the recommendations of the Kothari Education Commission (1964–66), the first National Policy on Education was formulated in 1968 by the Indira Gandhi government. The second was in 1986 (Rajiv Gandhi) and the third in 2020.",
+          "explanationTa": "கோத்தாரி கல்விக் குழு (1964–66) பரிந்துரைகளின் அடிப்படையில் முதல் தேசியக் கல்விக் கொள்கை 1968-இல் இந்திரா காந்தி அரசால் உருவாக்கப்பட்டது. இரண்டாவது 1986 (ராஜீவ் காந்தி), மூன்றாவது 2020.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-195)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1638",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "The aim of the Samagra Shiksha Abhiyan scheme is (as per the answer key)",
+          "questionTa": "சமக்ரா சிக்ஷா அபியான் திட்டத்தின் நோக்கம் (விடைக்குறிப்பின்படி)",
+          "options": [
+            "Integrating vocational education with general education",
+            "Integrating higher education with technical education",
+            "Integrating teacher education with general education",
+            "Integrating non-formal education with formal education"
+          ],
+          "optionsTa": [
+            "பொதுக் கல்வியுடன் தொழிற்கல்வியை இணைப்பது",
+            "தொழில் நுட்பக் கல்வியுடன் உயர் கல்வியை இணைப்பது",
+            "பொதுக் கல்வியுடன் ஆசிரியர் கல்வியை இணைப்பது",
+            "முறைசார்ந்த கல்வியுடன் முறைசாராக் கல்வியை இணைப்பது"
+          ],
+          "correct_answer": 0,
+          "explanation": "Samagra Shiksha (an integrated school-education scheme from pre-school to Class 12, launched in 2018) has vocationalisation — integrating vocational education with general education — among its main aims; the exam answer key also gives this. Higher education is outside the scheme.",
+          "explanationTa": "2018-இல் தொடங்கப்பட்ட சமக்ரா சிக்ஷா (முன்பருவம் முதல் 12 ஆம் வகுப்பு வரை ஒருங்கிணைந்த பள்ளிக் கல்வித் திட்டம்) பள்ளிக் கல்வியில் தொழிற்கல்வியைப் பொதுக் கல்வியுடன் இணைப்பதை (vocationalisation) முக்கிய நோக்கங்களில் ஒன்றாகக் கொண்டுள்ளது; தேர்வு விடைக்குறிப்பும் இதையே விடையாகத் தருகிறது. உயர்கல்வி இத்திட்டத்தின் வரம்பில் இல்லை.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-106)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1652",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "Assertion [A]: The Union Ministry of Education (formerly the Ministry of Human Resource Development – MHRD) formulates and implements the country's education policies and programmes. Reason [R]: The Union Ministry of Education decides the budget for education.",
+          "questionTa": "கூற்று [A]: மத்தியக்கல்வி அமைச்சகம் (இதற்கு முன் மனிதவள மேம்பாட்டு அமைச்சகம்–MHRD) நம் நாட்டின் கல்விக் கொள்கைகளையும் திட்டங்களையும் வகுத்து நடைமுறைப்படுத்தி வருகிறது. காரணம் [R]: மத்தியக் கல்வி அமைச்சகம் கல்விக்கான வரவு செலவு திட்டத்தை முடிவு செய்கிறது.",
+          "options": [
+            "Both [A] and [R] are true, and [R] explains [A]",
+            "Both [A] and [R] are true, but [R] does not explain [A]",
+            "[A] is true and [R] is false",
+            "[A] is false and [R] is true"
+          ],
+          "optionsTa": [
+            "[A] மற்றும் [R] இரண்டும் சரியானது, மற்றும் [R], [A] வை விளக்குகிறது",
+            "[A] மற்றும் [R] இரண்டும் சரியானது, மற்றும் [R], [A] வை விளக்கவில்லை",
+            "[A] சரியானது மற்றும் [R] தவறானது",
+            "[A] தவறானது மற்றும் [R] சரியானது"
+          ],
+          "correct_answer": 0,
+          "explanation": "The Union Ministry of Education (MHRD until 2020) formulates the country's education policies and implements programmes; it also decides the funding (budget) for education. As per the exam answer key, both are true and the Reason explains the Assertion.",
+          "explanationTa": "மத்திய கல்வி அமைச்சகம் (2020 வரை MHRD) நாட்டின் கல்விக் கொள்கைகளை வகுத்துத் திட்டங்களைச் செயல்படுத்துகிறது; கல்விக்கான நிதி ஒதுக்கீட்டையும் (வரவு-செலவு) அதுவே தீர்மானிக்கிறது. தேர்வு விடைக்குறிப்பின்படி இரண்டும் சரி, காரணம் கூற்றை விளக்குகிறது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-120)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1663",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "In which year was the Anemia Mukt Bharat programme launched?",
+          "questionTa": "இரத்த சோகை முக்த் பாரத் (Anemia Mukt Bharat) திட்டம் எந்த ஆண்டு தொடங்கப்பட்டது?",
+          "options": [
+            "2010",
+            "2015",
+            "2018",
+            "2020"
+          ],
+          "optionsTa": [
+            "2010",
+            "2015",
+            "2018",
+            "2020"
+          ],
+          "correct_answer": 2,
+          "explanation": "The 'Anemia Mukt Bharat' programme to reduce anaemia was launched in 2018 under the National Nutrition Mission (POSHAN Abhiyaan) and implemented in Tamil Nadu too. It follows a '6×6×6' strategy.",
+          "explanationTa": "இரத்தசோகையைக் குறைக்கும் 'அனீமியா முக்த் பாரத்' திட்டம் 2018-இல் தேசிய ஊட்டச்சத்து இயக்கத்தின் (போஷன் அபியான்) கீழ் தொடங்கப்பட்டு தமிழ்நாட்டிலும் செயல்படுத்தப்பட்டது. இது '6×6×6' உத்தியைப் பின்பற்றுகிறது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-131)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1664",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "The implementation period of the Tamil Nadu Urban Health Care Project, funded by the Japan International Cooperation Agency (JICA), is ________ years.",
+          "questionTa": "ஜப்பான் பன்னாட்டு கூட்டுறவு முகமை (JICA) நிதி உதவியுடன் செயல்படும் தமிழ்நாடு நகர்ப்புற சுகாதாரத் திட்டத்தின் செயலாக்கக் காலம் ________ ஆண்டுகள்.",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "optionsTa": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "correct_answer": 2,
+          "explanation": "The Tamil Nadu Urban Health Care Project was implemented with a JICA loan from April 2016 to March 2023 — seven years (JICA project details). It improved the infrastructure and services of urban government hospitals.",
+          "explanationTa": "தமிழ்நாடு நகர்ப்புற சுகாதாரத் திட்டம் (Tamil Nadu Urban Health Care Project) JICA கடனுதவியுடன் ஏப்ரல் 2016 முதல் மார்ச் 2023 வரை — ஏழு ஆண்டுகள் — செயல்படுத்தப்பட்டது (JICA திட்ட விவரம்). இதன் மூலம் நகர்ப்புற அரசு மருத்துவமனைகளின் கட்டமைப்பும் சேவைகளும் மேம்படுத்தப்பட்டன.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-132)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1666",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "Assertion [A]: The Talent Search Examination scheme was launched in 2023. Reason [R]: It was created to encourage government school students to pursue higher education in premier institutions.",
+          "questionTa": "கூற்று [A]: 2023 ஆம் ஆண்டு திறனறித் தேர்வுத் திட்டம் தொடங்கப்பட்டது. காரணம் [R]: அரசுப் பள்ளி மாணவர்களை முதன்மை கல்வி நிறுவனத்தில் உயர்கல்வி பயில ஊக்குவிக்க உருவாக்கப்பட்டது.",
+          "options": [
+            "[A] is true, but [R] is false",
+            "Both [A] and [R] are true, and [R] is the correct explanation of [A]",
+            "[A] is false, [R] is true",
+            "Both [A] and [R] are true, but [R] is not the correct explanation of [A]"
+          ],
+          "optionsTa": [
+            "[A] சரி, ஆனால் [R] தவறு",
+            "[A] மற்றும் [R] இரண்டும் சரி, [R]-என்பது [A]-வின் சரியான விளக்கம்",
+            "[A] தவறு, [R] சரி",
+            "[A] மற்றும் [R] இரண்டும் சரி, ஆனால் [R]-என்பது [A]-வின் சரியான விளக்கம் இல்லை"
+          ],
+          "correct_answer": 1,
+          "explanation": "The Tamil Nadu Government launched the Chief Minister's Talent Search Examination for government school students in 2023; its aim is to give scholarships to those selected and encourage them to study in premier higher-education institutions. So both are true and the Reason explains the Assertion.",
+          "explanationTa": "தமிழ்நாடு அரசு 2023-இல் அரசுப் பள்ளி மாணவர்களுக்கான முதலமைச்சர் திறனறித் தேர்வுத் திட்டத்தைத் தொடங்கியது; தேர்வு பெறுவோருக்கு ஊக்கத்தொகை வழங்கி, அவர்களை முதன்மை உயர்கல்வி நிறுவனங்களில் பயில ஊக்குவிப்பதே அதன் நோக்கம். எனவே இரண்டும் சரி; காரணம் கூற்றை விளக்குகிறது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-134)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1667",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "In the 2023–24 budget estimates, ________ crore was allocated for various welfare schemes for the overall development of Adi Dravidar and tribal people.",
+          "questionTa": "ஆதிதிராவிடர் மற்றும் பழங்குடியின மக்களின் ஒட்டு மொத்த வளர்ச்சியை மேம்படுத்த பல்வேறு நலத்திட்டங்களுக்கு, 2023-2024ஆம் ஆண்டுக்கான வரவு செலவு மதிப்பீட்டில் ________ கோடிகள் ஒதுக்கீடு செய்யப்பட்டுள்ளது.",
+          "options": [
+            "₹3012.85",
+            "₹3212.85",
+            "₹3512.85",
+            "₹3552.85"
+          ],
+          "optionsTa": [
+            "ரூ. 3012.85",
+            "ரூ. 3212.85",
+            "ரூ. 3512.85",
+            "ரூ. 3552.85"
+          ],
+          "correct_answer": 2,
+          "explanation": "In the 2023–24 Tamil Nadu budget, about ₹3,512.85 crore (≈ ₹3,513 crore) was allocated to the Adi Dravidar and Tribal Welfare Department. The same budget announced the ₹1,000 crore 'Ayothidasa Pandithar Habitation Development Scheme' for Adi Dravidar habitations.",
+          "explanationTa": "2023-24 தமிழ்நாடு வரவு-செலவுத் திட்டத்தில் ஆதிதிராவிடர் மற்றும் பழங்குடியினர் நலத்துறைக்கு சுமார் ₹3,512.85 கோடி (≈ ₹3,513 கோடி) ஒதுக்கப்பட்டது. இதே பட்ஜெட்டில் ஆதிதிராவிடர் குடியிருப்புகளுக்கு ₹1,000 கோடி 'அயோத்திதாசப் பண்டிதர் குடியிருப்பு மேம்பாட்டுத் திட்டம்' அறிவிக்கப்பட்டது.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-135)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1714",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "The Tamil Nadu Government has declared ________ as Education Development Day.",
+          "questionTa": "தமிழக அரசு ________ ஆம் தேதியை கல்வி வளர்ச்சி நாளாக அறிவித்துள்ளது.",
+          "options": [
+            "15 February",
+            "15 June",
+            "15 July",
+            "15 November"
+          ],
+          "optionsTa": [
+            "15 பிப்ரவரி",
+            "15 ஜூன்",
+            "15 ஜூலை",
+            "15 நவம்பர்"
+          ],
+          "correct_answer": 2,
+          "explanation": "July 15, the birthday of Perunthalaivar Kamarajar, who opened the doors of education through free education and the midday meal scheme, is celebrated in Tamil Nadu as 'Education Development Day' (since 2006).",
+          "explanationTa": "இலவசக் கல்வி, மதிய உணவுத் திட்டம் மூலம் கல்விக்கண் திறந்த பெருந்தலைவர் காமராசரின் பிறந்தநாளான ஜூலை 15 தமிழ்நாட்டில் 'கல்வி வளர்ச்சி நாள்' ஆகக் கொண்டாடப்படுகிறது (2006 முதல்).",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-184)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1715",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "In 2022–2023, Tamil Nadu's Gross State Domestic Product (GSDP) grew by ________%, against India's GDP growth rate of 7.24% in the same period.",
+          "questionTa": "2022-2023 ஆம் ஆண்டிற்கான தமிழ்நாட்டின் மொத்த மாநில உள்நாட்டு உற்பத்தி (GSDP) அதே கால கட்டத்தில் இந்தியாவின் GDP வளர்ச்சி விகிதமாக 7.24%க்கு எதிராக ________% வளர்ச்சியடைந்தது.",
+          "options": [
+            "8.10",
+            "8.12",
+            "8.15",
+            "8.19"
+          ],
+          "optionsTa": [
+            "8.10",
+            "8.12",
+            "8.15",
+            "8.19"
+          ],
+          "correct_answer": 3,
+          "explanation": "In 2022–23 Tamil Nadu's GSDP (at constant prices) grew by 8.19%, higher than the national growth (7.24%) (exam answer key; Union Statistics Ministry estimate).",
+          "explanationTa": "2022-23 இல் தமிழ்நாட்டின் GSDP (நிலையான விலையில்) 8.19% வளர்ச்சி பெற்றது; இது தேசிய வளர்ச்சியை (7.24%) விட அதிகம் (தேர்வு விடைக்குறிப்பு; மத்திய புள்ளியியல் அமைச்சக மதிப்பீடு).",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-185)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1810",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Match correctly (Tamil Nadu child welfare schemes): (a) Financial assistance to dependent children – 1. Those between 18 and 21 years (b) Care of destitute and orphan girls – 2. Provided to destitute, abandoned and lone children (c) Foster care services scheme – 3. Children below 16 years (d) After-Care Home – 4. Children between 6 and 16 years",
+          "questionTa": "கீழ்காண்பவற்றை சரியாக பொருத்துக (தமிழ்நாடு குழந்தைகள் நலத் திட்டங்கள்): (a) சார்ந்திருக்கும் குழந்தைகளுக்கு நிதியுதவி – 1. 18 மற்றும் 21 வயதுக்கு இடைப்பட்டவர்கள் (b) ஆதரவற்ற மற்றும் அனாதை சிறுமிகளை பராமரித்தல் – 2. ஆதரவற்ற, கைவிடப்பட்ட மற்றும் தனியான சிறுவர்களுக்கு வழங்குதல் (c) வளர்ப்பு மற்றும் பராமரிப்பு சேவைகள் திட்டம் – 3. 16 வயதுக்கு உட்பட்ட சிறுவர்கள் (d) சிறுவர்களுக்கான பராமரிப்பு இல்லம் (After-Care Home) – 4. 6 மற்றும் 16 வயதுக்கு உட்பட்ட சிறுவர்கள்",
+          "options": [
+            "(a)-2, (b)-3, (c)-1, (d)-4",
+            "(a)-4, (b)-2, (c)-3, (d)-1",
+            "(a)-3, (b)-4, (c)-2, (d)-1",
+            "(a)-2, (b)-4, (c)-1, (d)-3"
+          ],
+          "optionsTa": [
+            "(a)-2, (b)-3, (c)-1, (d)-4",
+            "(a)-4, (b)-2, (c)-3, (d)-1",
+            "(a)-3, (b)-4, (c)-2, (d)-1",
+            "(a)-2, (b)-4, (c)-1, (d)-3"
+          ],
+          "correct_answer": 2,
+          "explanation": "Financial assistance to dependent children – below 16 years (3); care of destitute/orphan girls – 6 to 16 years (4); foster care – gives a family setting to destitute and abandoned children (2); After-Care Home – for 18–21-year-olds leaving homes (1). Hence 3, 4, 2, 1.",
+          "explanationTa": "சார்ந்திருக்கும் குழந்தைகளுக்கான நிதியுதவி – 16 வயதுக்கு உட்பட்டோர் (3); ஆதரவற்ற/அனாதைச் சிறுமிகள் பராமரிப்பு – 6 முதல் 16 வயது (4); வளர்ப்புப் பராமரிப்பு (Foster Care) – ஆதரவற்ற, கைவிடப்பட்ட குழந்தைகளுக்குக் குடும்பச் சூழலை வழங்குதல் (2); பராமரிப்புக்குப் பிந்தைய இல்லம் (After-Care Home) – இல்லங்களிலிருந்து வெளியேறும் 18–21 வயதினருக்கு (1). எனவே 3, 4, 2, 1.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-101)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1811",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Identify the incorrect statement(s) about the Tamil Nadu Health System Reform Programme (TNHSRP). (i) The programme is supported by the World Bank. (ii) The programme is funded by the Centre and State in the ratio 60 : 40. (iii) This results-based programme is implemented by the Tamil Nadu Health and Family Welfare Department. (iv) The programme aims to achieve SDG 9.",
+          "questionTa": "தமிழ்நாடு சுகாதார அமைப்பு சீர்திருத்தத் திட்டம் (TNHSRP) பற்றிய தவறான கூற்றினை கண்டறிக. (i) இத்திட்டத்திற்கு உலக வங்கி ஆதரவு அளிக்கின்றது. (ii) இந்த திட்டம் மத்திய மாநில அரசாங்கத்தால் 60 : 40 என்ற விகிதத்தில் பயன்பாட்டு நிதியுதவி வழங்கப்படுகிறது. (iii) இந்த முடிவு அடிப்படையில் அமைந்த திட்டத்தினை தமிழ்நாட்டின் சுகாதாரம் மற்றும் குடும்ப நலத்துறையால் செயல்படுத்தப்படுகிறது. (iv) இந்த திட்டம் SDG 9 ஐ இலக்காக அடைவதை நோக்கமாக கொண்டுள்ளது.",
+          "options": [
+            "(i) and (iii) only",
+            "(ii) and (iii) only",
+            "(ii) and (iv) only",
+            "(iii) only"
+          ],
+          "optionsTa": [
+            "(i) மற்றும் (iii) மட்டும்",
+            "(ii) மற்றும் (iii) மட்டும்",
+            "(ii) மற்றும் (iv) மட்டும்",
+            "(iii) மட்டும்"
+          ],
+          "correct_answer": 2,
+          "explanation": "TNHSRP is implemented with a World Bank loan (i correct) by the Tamil Nadu Health and Family Welfare Department as a 'Program for Results' (iii correct). It is not a Centre–State 60:40 funded scheme (ii wrong); it targets SDG 3 on health and well-being — not SDG 9 (industry, innovation, infrastructure) (iv wrong).",
+          "explanationTa": "TNHSRP உலக வங்கிக் கடனுதவியுடன் (i சரி), 'முடிவு அடிப்படையிலான திட்டம்' (Program for Results) முறையில் தமிழ்நாடு சுகாதார-குடும்பநலத் துறையால் செயல்படுத்தப்படுகிறது (iii சரி). இது மத்திய-மாநில 60:40 நிதிப்பகிர்வுத் திட்டம் அல்ல (ii தவறு); இது நலவாழ்வு குறித்த SDG 3-ஐ நோக்கமாகக் கொண்டது — SDG 9 (தொழில், புத்தாக்கம், உள்கட்டமைப்பு) அல்ல (iv தவறு).",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-103)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1815",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Arrange the following Tamil Nadu Finance Ministers in chronological order of their budget years. 1. Thiru. Panneerselvam 2. Dr. Nedunchezhiyan 3. Thiru. Palanivel Thiagarajan 4. Thiru. Thangam Thennarasu",
+          "questionTa": "கீழ்க்கண்ட தமிழ்நாடு நிதி அமைச்சர்களை அவர்களின் பட்ஜெட் ஆண்டை அடிப்படையாக கொண்டு காலவரிசைப்படி வரிசைப்படுத்துக. 1. திரு. பன்னீர் செல்வம் 2. டாக்டர். நெடுஞ்செழியன் 3. திரு. பழனிவேல் தியாகராஜன் 4. திரு. தங்கம் தென்னரசு",
+          "options": [
+            "1 2 3 4",
+            "4 3 2 1",
+            "2 1 3 4",
+            "1 4 2 3"
+          ],
+          "optionsTa": [
+            "1 2 3 4",
+            "4 3 2 1",
+            "2 1 3 4",
+            "1 4 2 3"
+          ],
+          "correct_answer": 2,
+          "explanation": "R. Nedunchezhiyan presented budgets as Finance Minister in the 1970s–80s; O. Panneerselvam in the 2010s; Palanivel Thiagarajan in 2021–2023; Thangam Thennarasu from 2023. Hence 2, 1, 3, 4.",
+          "explanationTa": "இரா. நெடுஞ்செழியன் 1970–80களில் நிதியமைச்சராக நிதிநிலை அறிக்கைகளைத் தாக்கல் செய்தார்; ஓ. பன்னீர்செல்வம் 2010களில்; பழனிவேல் தியாகராஜன் 2021–2023; தங்கம் தென்னரசு 2023 முதல். எனவே 2, 1, 3, 4.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-109)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1850",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Assertion [A]: The 'Illam Thedi Kalvi' scheme is implemented in Tamil Nadu to reduce the learning gaps among school students caused by the COVID-19 pandemic. Reason [R]: In this scheme, volunteers go to students' homes and provide education through alternative methods.",
+          "questionTa": "கூற்று [A]: கோவிட்-19 பெருந்தொற்றால் பள்ளி மாணவர்களிடையே ஏற்படும் கற்றல் இடைவெளிகளைக் குறைப்பதை நோக்கமாகக் கொண்டு தமிழ்நாட்டில் 'இல்லம் தேடிக் கல்வி' திட்டம் செயல்படுத்தப்படுகிறது. காரணம் [R]: இந்தத் திட்டத்தில், தன்னார்வலர்கள் மாணவர்களின் வீடுகளுக்குச் சென்று மாற்றுவழிகள் கொண்ட கல்வியை வழங்குகிறார்கள்.",
+          "options": [
+            "Both [A] and [R] are true, and [R] is the correct explanation of [A]",
+            "Both [A] and [R] are true, but [R] is not the correct explanation of [A]",
+            "[A] is true but [R] is false",
+            "[A] is false but [R] is true"
+          ],
+          "optionsTa": [
+            "[A] மற்றும் [R] இரண்டும் உண்மை, மற்றும் [R] என்பது [A] க்கு சரியான விளக்கம்",
+            "[A] மற்றும் [R] இரண்டும் உண்மை, ஆனால் [R] என்பது [A] க்கு சரியான விளக்கமில்லை",
+            "[A] உண்மை ஆனால் [R] தவறானது",
+            "[A] தவறானது ஆனால் [R] சரியானது"
+          ],
+          "correct_answer": 0,
+          "explanation": "The 'Illam Thedi Kalvi' (Education at the Doorstep) scheme, launched in 2021, runs evening classes through volunteers in students' own neighbourhoods to make up the learning loss caused by school closures during COVID. Both are true; the Reason explains the Assertion.",
+          "explanationTa": "2021-இல் தொடங்கப்பட்ட 'இல்லம் தேடிக் கல்வி' திட்டம், கோவிட் காலப் பள்ளி மூடலால் ஏற்பட்ட கற்றல் இழப்பை ஈடுசெய்யத் தன்னார்வலர்கள் மூலம் மாணவர்களின் குடியிருப்புப் பகுதிகளிலேயே மாலை நேர வகுப்புகளை நடத்துகிறது. இரண்டும் உண்மை; காரணம் கூற்றை விளக்குகிறது.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-156)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1864",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_welfare_schemes",
+          "topicName": "Tamil Nadu Flagship Welfare Schemes",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "When was the 'Vidiyal Payanam' scheme introduced in Tamil Nadu?",
+          "questionTa": "தமிழ்நாட்டில், விடியல் பயணம் திட்டம் எப்போது அறிமுகப்படுத்தப்பட்டது?",
+          "options": [
+            "May 2021",
+            "December 2021",
+            "March 2022",
+            "October 2021"
+          ],
+          "optionsTa": [
+            "மே, 2021",
+            "டிசம்பர், 2021",
+            "மார்ச், 2022",
+            "அக்டோபர், 2021"
+          ],
+          "correct_answer": 0,
+          "explanation": "The 'Vidiyal Payanam' scheme, under which women travel free in government town buses (ordinary fare), was introduced in May 2021, as soon as the new government took office.",
+          "explanationTa": "அரசுப் பேருந்துகளில் (சாதாரணக் கட்டண நகரப் பேருந்துகள்) பெண்கள் கட்டணமின்றிப் பயணிக்கும் 'விடியல் பயணம்' திட்டம் மே 2021-இல் புதிய அரசு பொறுப்பேற்றவுடன் அறிமுகப்படுத்தப்பட்டது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-174)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Tamil Nadu Flagship Welfare Schemes.",
+            "elimination_tip": "Check core facts in Development Administration in Tamil Nadu (Tamil Nadu Flagship Welfare Schemes)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tn_egovernance_economy",
+      "name": "E-Governance (TNeGA) & Industrial Corridors",
+      "questions": [
+        {
+          "id": "prac_adm_05",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_egovernance_economy",
+          "topicName": "E-Governance (TNeGA) & Industrial Corridors",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Which state agency functions as the nodal organization for digital governance, e-Sevai centers, and Tamil Nadu State Data Centre?",
+          "questionTa": "தமிழ்நாட்டில் இ-சேவை மையங்கள் மற்றும் மின்-ஆளுமைத் திட்டங்களை ஒருங்கிணைக்கும் முதன்மை நிறுவனம் எது?",
+          "options": [
+            "ELCOT",
+            "TNeGA (Tamil Nadu e-Governance Agency)",
+            "TIDCO",
+            "SIPCOT"
+          ],
+          "optionsTa": [
+            "எல்காட் (ELCOT)",
+            "தமிழ்நாடு மின்-ஆளுமை முகமை (TNeGA)",
+            "டிட்கோ (TIDCO)",
+            "சிப்காட் (SIPCOT)"
+          ],
+          "correct_answer": 1,
+          "explanation": "TNeGA (Tamil Nadu e-Governance Agency) drives e-Governance initiatives including e-Sevai, Makkalai Thedi, and Nambikkai Inaiyam.",
+          "explanationTa": "தமிழ்நாடு மின்-ஆளுமை முகமை (TNeGA) மாநிலத்தின் இ-சேவை மற்றும் டிஜிட்டல் நிர்வாகத்தை வழிநடத்துகிறது.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'ELCOT' does not satisfy the concept tested here. TNeGA (Tamil Nadu e-Governance Agency) drives e-Governance initiatives including e-Sevai, Makkalai Thedi, and Nambikkai Inaiyam.",
+            "2": "Option 'TIDCO' does not satisfy the concept tested here. TNeGA (Tamil Nadu e-Governance Agency) drives e-Governance initiatives including e-Sevai, Makkalai Thedi, and Nambikkai Inaiyam.",
+            "3": "Option 'SIPCOT' does not satisfy the concept tested here. TNeGA (Tamil Nadu e-Governance Agency) drives e-Governance initiatives including e-Sevai, Makkalai Thedi, and Nambikkai Inaiyam."
+          }
+        },
+        {
+          "id": "prac_adm_06",
+          "subjectId": "tamil_nadu_development_admin",
+          "subjectName": "Development Administration in Tamil Nadu",
+          "topicId": "tn_egovernance_economy",
+          "topicName": "E-Governance (TNeGA) & Industrial Corridors",
+          "syllabus_unit": "UNIT_IX",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Consider the following statements regarding Tamil Nadu's economic geography and industrial clusters:\nI. Tiruppur is globally recognized as a major knitwear apparel export hub.\nII. Hosur and Sriperumbudur-Oragadam form major automotive and electronics manufacturing corridors.\nIII. Sivakasi in Virudhunagar district is a major hub for safety matches, fireworks, and offset printing.\nWhich of the statements given above are correct?",
+          "questionTa": "தமிழ்நாட்டின் தொழில் மையங்கள் குறித்த பின்வரும் கூற்றுகளைக் கவனிக்கவும்:\nI. திருப்பூர் பின்னலாடை ஏற்றுமதிக்குப் புகழ்பெற்றது.\nII. ஓசூர் மற்றும் ஸ்ரீபெரும்புதூர்-ஒரகடம் வாகன மற்றும் மின்னணு உற்பத்தி மையங்களாகும்.\nIII. சிவகாசி தீப்பெட்டி, பட்டாசு மற்றும் அச்சுத் தொழிலுக்குப் பெயர் பெற்றது.\nஎவை சரியானவை?",
+          "options": [
+            "I and II only",
+            "II and III only",
+            "I and III only",
+            "I, II and III"
+          ],
+          "optionsTa": [
+            "I மற்றும் II மட்டும்",
+            "II மற்றும் III மட்டும்",
+            "I மற்றும் III மட்டும்",
+            "I, II மற்றும் III அனைத்தும்"
+          ],
+          "correct_answer": 3,
+          "explanation": "All three statements accurately reflect Tamil Nadu's decentralized industrial cluster strengths across Tiruppur, Hosur/Chennai corridor, and Sivakasi.",
+          "explanationTa": "மூன்று கூற்றுகளுமே தமிழ்நாட்டின் பரவலாக்கப்பட்ட தொழில் வளர்ச்சியைச் சரியாகக் குறிப்பிடுகின்றன.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'I and II only' does not satisfy the concept tested here. All three statements accurately reflect Tamil Nadu's decentralized industrial cluster strengths across Tiruppur, Hosur/Chennai corridor, and Sivakasi.",
+            "1": "Option 'II and III only' does not satisfy the concept tested here. All three statements accurately reflect Tamil Nadu's decentralized industrial cluster strengths across Tiruppur, Hosur/Chennai corridor, and Sivakasi.",
+            "2": "Option 'I and III only' does not satisfy the concept tested here. All three statements accurately reflect Tamil Nadu's decentralized industrial cluster strengths across Tiruppur, Hosur/Chennai corridor, and Sivakasi."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -123,37 +123,37 @@ const UNIT_STAFF_METADATA: Record<
 };
 
 const DEFAULT_PROPHECY: OracleProphecy = {
-  headline: "Aligning Celestial Learning Coordinates...",
-  headlineTa: "கற்றல் பாதையின் தரவுகள் ஒருங்கிணைக்கப்படுகின்றன...",
-  subheadline: "Velan is analyzing your Spaced Repetition schema and upcoming exam horizon.",
-  subheadlineTa: "உங்கள் நினைவாற்றல் பயிற்சி மற்றும் வரவிருக்கும் தேர்வு அட்டவணையை வேலன் ஆய்வு செய்கிறார்.",
-  confidencePercentage: 85,
-  confidenceRating: "HIGH",
-  actionType: "PACE_RETENTION",
+  headline: "Calculating your study baseline...",
+  headlineTa: "உங்கள் கற்றல் நிலை கணக்கிடப்படுகிறது...",
+  subheadline: "Velan reads your recorded lesson, practice, and revision history.",
+  subheadlineTa: "உங்கள் பதிவு செய்யப்பட்ட பாடம் மற்றும் பயிற்சித் தரவுகள் ஆய்வு செய்யப்படுகின்றன.",
+  confidencePercentage: 0,
+  confidenceRating: "DEVELOPING",
+  actionType: "STRENGTHEN_UNIT",
   recommendedAction: "Begin daily retrieval quest",
   recommendedActionTa: "தினசரி பயிற்சி வினாக்களைத் தொடங்குங்கள்",
   recommendedRealmId: "realm_4_ancient",
-  examCountdownDays: 45,
-  examTargetName: "TNPSC Group 1 Combined Prelims",
-  analysisDate: "2026-05-15",
+  examCountdownDays: 0,
+  examTargetName: "TNPSC Self-Paced Preparation",
+  analysisDate: "",
   strategicBreakdowns: [
     {
-      pillar: "Cognitive Schema Health",
-      scoreText: "Analyzing Schema...",
-      insight: "Evaluating active misconceptions across syllabus units.",
+      pillar: "Recorded Review Queue",
+      scoreText: "No Attempts Yet",
+      insight: "Answer practice or mock questions to track misconceptions.",
       trend: "STABLE",
     },
     {
-      pillar: "G1 Reasoning Proficiency",
-      scoreText: "Degree Standard",
-      insight: "Multi-statement assertion-reasoning matrices.",
+      pillar: "Chapter Trial Progress",
+      scoreText: "0/10 Realms Cleared",
+      insight: "Challenge Chapter Quizzes (/quiz) as you finish lessons.",
       trend: "STABLE",
     },
     {
-      pillar: "Exam Horizon Alignment",
-      scoreText: "45 Days to Exam",
-      insight: "Pacing matches syllabus completion velocity.",
-      trend: "RISING",
+      pillar: "Practice Baseline",
+      scoreText: "0 Qs Attempted",
+      insight: "Baseline accuracy appears after your first answered question.",
+      trend: "STABLE",
     },
   ],
 };
@@ -200,11 +200,16 @@ export const WizardStats: React.FC = () => {
     setOracle(getDailyOracle(state));
   }, [state]);
 
-  // 5. Cognitive Mana Potion Fill calculation
-  const streak = state.user?.streakDays || 1;
-  const manaPoints = (state.user as any)?.mana ?? 100;
-  // Fill percentage calculated from streak (30-day max anchor) and mana level
-  const potionFillPercent = Math.min(100, Math.max(18, Math.round((streak / 21) * 70 + (manaPoints / 100) * 30)));
+  // 5. Cognitive Mana Potion Fill calculation (strictly derived from real activity)
+  const streak = state.user?.streakDays ?? 0;
+  const attemptedTotal = Object.keys(state.questionHistory || {}).length;
+  const manaPoints =
+    completedNodesCount > 0 || attemptedTotal > 0
+      ? Math.min(100, streak * 15 + attemptedTotal * 2 + completedNodesCount * 10)
+      : 0;
+  // Fill percentage calculated strictly from streak and activity
+  const potionFillPercent =
+    manaPoints === 0 ? 0 : Math.min(100, Math.round((streak / 21) * 70 + (manaPoints / 100) * 30));
 
   // Sound handlers
   const handleParchmentToggle = () => {
@@ -248,16 +253,18 @@ export const WizardStats: React.FC = () => {
                 </span>
               </div>
               <h3 className="text-sm font-bold text-amber-950 font-fantasy-header">
-                Celestial Cognitive Forecast for Lalitha
+                Study Forecast for {state.user?.name || "Aspirant"}
               </h3>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 font-ui">
+          <div className="flex items-center gap-2 font-ui flex-wrap">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-600/40 text-amber-950 text-xs font-black tabular-nums">
               <Calendar className="w-3.5 h-3.5 text-amber-800" />
               <span>
-                {oracle.examTargetName.split(" ")[0]} {oracle.examTargetName.split(" ")[1]}: {oracle.examCountdownDays} Days Remaining
+                {oracle.examCountdownDays > 0
+                  ? `${oracle.examTargetName}: ${oracle.examCountdownDays} Days Remaining`
+                  : oracle.examTargetName}
               </span>
             </span>
 
@@ -270,7 +277,9 @@ export const WizardStats: React.FC = () => {
                   : "bg-blue-600/20 text-blue-950 border-blue-600/40"
               }`}
             >
-              {oracle.confidencePercentage}% Projection Accuracy
+              {oracle.confidencePercentage > 0
+                ? `${oracle.confidencePercentage}% Recorded Accuracy`
+                : "No Activity Yet"}
             </span>
           </div>
         </div>
@@ -539,7 +548,7 @@ export const WizardStats: React.FC = () => {
               </span>
             </div>
             <p className="text-[11px] font-body text-emerald-200/80 mt-1 line-clamp-2">
-              70%+ authenticated TNPSC past year questions cross-referenced to official units.
+              Verified PYQs and syllabus-mapped practice items across all 12 TNPSC subjects.
             </p>
           </div>
 

@@ -8,6 +8,7 @@ import {
   SM2QualityGrade,
   MockExamScorecard,
   QuestionSRSItem,
+  QuestionAttemptRecord,
 } from "../types/learning";
 import { MOCK_FLASHCARDS } from "../data/mockRevisionData";
 import { calculateSM2 } from "../utils/sm2Algorithm";
@@ -20,8 +21,7 @@ const INITIAL_BADGES: BadgeItem[] = [
     descriptionTa: "Awarded for completing the first micro-lesson",
     descriptionEn: "Awarded for completing your first micro-lesson quest",
     icon: "👣",
-    isUnlocked: true,
-    unlockedAt: "2026-11-20",
+    isUnlocked: false,
     category: "SPECIAL",
   },
   {
@@ -31,8 +31,7 @@ const INITIAL_BADGES: BadgeItem[] = [
     descriptionTa: "Awarded for mastering all Keeladi heritage modules",
     descriptionEn: "Awarded for mastering all Keeladi archaeological concepts",
     icon: "🏺",
-    isUnlocked: true,
-    unlockedAt: "2026-11-21",
+    isUnlocked: false,
     category: "HERITAGE",
   },
   {
@@ -62,8 +61,7 @@ const INITIAL_BADGES: BadgeItem[] = [
     descriptionTa: "Awarded for maintaining a 7-day study momentum",
     descriptionEn: "Awarded for maintaining 7 consecutive days of active learning",
     icon: "🔥",
-    isUnlocked: true,
-    unlockedAt: "2026-11-22",
+    isUnlocked: false,
     category: "STREAK",
   },
   {
@@ -81,30 +79,33 @@ const INITIAL_BADGES: BadgeItem[] = [
 const INITIAL_STATE: GlobalLearningState = {
   user: {
     name: "Lalitha",
-    level: 4,
-    levelTitle: "VAO Aspirant",
-    currentXp: 1840,
-    coins: 350,
-    streakDays: 7,
+    level: 1,
+    levelTitle: "TNPSC Aspirant",
+    currentXp: 0,
+    coins: 0,
+    streakDays: 0,
     activeExamGroup: "GROUP_4_VAO",
   },
-  completedNodeIds: ["node_hist_1", "node_hist_2", "node_tamil_1"],
-  activeNodeId: "node_hist_3",
+  completedNodeIds: [],
+  activeNodeId: "",
   bookmarkedNodeIds: [],
   bossDefeatedRealms: [],
-  flashcards: MOCK_FLASHCARDS,
+  flashcards: [],
   badges: INITIAL_BADGES,
   settings: {
     audioNarrationEnabled: true,
     speechRate: 1.0,
     preferredLanguage: "BILINGUAL",
   },
-  pyqBookmarks: ["pyq_g4_2024_1"],
+  pyqBookmarks: [],
+  mockExamHistory: [],
   questionSrs: {},
+  questionHistory: {},
 };
 
 interface LearningContextType {
   state: GlobalLearningState;
+  isHydrated: boolean;
   completeLesson: (nodeId: string, xpEarned: number) => void;
   recordQuizScore: (quizId: string, score: number, passed: boolean, xpEarned: number) => void;
   recordBossAttempt: (
@@ -120,7 +121,11 @@ interface LearningContextType {
   toggleAudioNarration: () => void;
   setExamGroup: (group: any) => void;
   resetAllProgress: () => void;
-  recordQuestionAttempt: (questionId: string, isCorrect: boolean) => {
+  recordQuestionAttempt: (
+    questionId: string,
+    isCorrect: boolean,
+    meta?: { subjectId?: string; topicId?: string }
+  ) => {
     isCursed: boolean;
     errorCount: number;
     intervalDays: number;
@@ -149,11 +154,35 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || !parsed.user) {
           throw new Error("Invalid schema structure in stored state");
         }
+        const mergedHistory: Record<string, QuestionAttemptRecord> = { ...(parsed.questionHistory || {}) };
+        // Backfill from legacy questionSrs if questionHistory didn't exist yet
+        if (parsed.questionSrs) {
+          for (const [qid, srs] of Object.entries(parsed.questionSrs as Record<string, QuestionSRSItem>)) {
+            if (!mergedHistory[qid]) {
+              mergedHistory[qid] = {
+                questionId: qid,
+                subjectId: "unknown",
+                topicId: "unknown",
+                attemptCount: Math.max(1, (srs.errorCount || 0) + (srs.repetitions || 0)),
+                correctCount: srs.repetitions || 0,
+                incorrectCount: srs.errorCount || 0,
+                lastAttemptedAt: srs.lastReviewedDate || new Date().toISOString(),
+                lastOutcome: srs.isCursed ? "INCORRECT" : "CORRECT",
+                isCursed: !!srs.isCursed,
+                consecutiveCorrect: srs.repetitions || 0,
+                intervalDays: srs.intervalDays || 1,
+                nextReviewDate: srs.nextReviewDate || new Date().toISOString().split("T")[0],
+              };
+            }
+          }
+        }
         setState((prev) => ({
           ...prev,
           ...parsed,
           user: { ...prev.user, ...parsed.user },
           settings: { ...prev.settings, ...parsed.settings },
+          questionHistory: mergedHistory,
+          mockExamHistory: parsed.mockExamHistory || [],
         }));
       }
     } catch (e) {
@@ -189,13 +218,27 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const newXp = alreadyCompleted ? prev.user.currentXp : prev.user.currentXp + xpEarned;
       const newLevel = Math.floor(newXp / 500) + 1;
 
+      const tomorrowObj = new Date();
+      tomorrowObj.setDate(tomorrowObj.getDate() + 1);
+      const tomorrowStr = tomorrowObj.toISOString().split("T")[0];
+      const existingCardIds = new Set(prev.flashcards.map((c) => c.id));
+      const unlockedCards = MOCK_FLASHCARDS.filter(
+        (c) => c.nodeId === nodeId && !existingCardIds.has(c.id)
+      ).map((c) => ({
+        ...c,
+        dueDate: tomorrowStr,
+        isOverdue: false,
+      }));
+
       return {
         ...prev,
         completedNodeIds: newCompleted,
+        flashcards: unlockedCards.length > 0 ? [...prev.flashcards, ...unlockedCards] : prev.flashcards,
         user: {
           ...prev.user,
           currentXp: newXp,
           level: newLevel,
+          streakDays: Math.max(1, prev.user.streakDays || 0),
         },
       };
     });
@@ -342,15 +385,22 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const submitMockExamScorecard = (scorecard: MockExamScorecard) => {
     setState((prev) => {
-      const updatedBadges = prev.badges.map((b) =>
-        b.id === "badge_mock_veteran"
-          ? { ...b, isUnlocked: true, unlockedAt: new Date().toISOString().split("T")[0] }
-          : b
-      );
+      const hasAttemptedAnswers = scorecard.attemptedCount > 0;
+      const updatedBadges = hasAttemptedAnswers
+        ? prev.badges.map((b) =>
+            b.id === "badge_mock_veteran"
+              ? { ...b, isUnlocked: true, unlockedAt: new Date().toISOString().split("T")[0] }
+              : b
+          )
+        : prev.badges;
 
       return {
         ...prev,
         lastExamScorecard: scorecard,
+        mockExamHistory: [
+          ...(prev.mockExamHistory || []),
+          { ...scorecard, completedAt: new Date().toISOString() },
+        ],
         badges: updatedBadges,
         user: {
           ...prev.user,
@@ -388,81 +438,106 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   /**
-   * Pillar 3 SRS & Cursed Topics Engine
-   * Wrong answers automatically tag questions as "Cursed", increment errorCount,
-   * and schedule them for 1-day, 3-day, and 7-day review intervals.
+   * Question History & Pillar 3 SRS Engine
+   * Persists EVERY question attempt (correct and incorrect) to prevent accidental repetition,
+   * while scheduling wrong answers as Cursed Topics (1 -> 3 -> 7 -> 14 -> 30 day SRS intervals).
    */
-  const recordQuestionAttempt = (questionId: string, isCorrect: boolean) => {
-    const today = new Date().toISOString().split("T")[0];
-    let resultStatus = { isCursed: false, errorCount: 0, intervalDays: 1 };
+  const recordQuestionAttempt = (
+    questionId: string,
+    isCorrect: boolean,
+    meta?: { subjectId?: string; topicId?: string }
+  ) => {
+    const nowIso = new Date().toISOString();
+    const today = nowIso.split("T")[0];
+
+    const prevSrs = state.questionSrs?.[questionId];
+    const prevHist = state.questionHistory?.[questionId];
+    const subjectId = meta?.subjectId || prevHist?.subjectId || "unknown";
+    const topicId = meta?.topicId || prevHist?.topicId || "unknown";
+
+    let nextIsCursed = false;
+    let nextInterval = 7;
+    let nextErrorCount = prevSrs?.errorCount || prevHist?.incorrectCount || 0;
+    let nextReps = prevSrs?.repetitions || prevHist?.consecutiveCorrect || 0;
+
+    if (isCorrect) {
+      if (prevSrs && prevSrs.isCursed) {
+        nextReps = (prevSrs.repetitions || 0) + 1;
+        nextIsCursed = nextReps < 2; // 2 consecutive correct recalls dispel curse
+        nextInterval =
+          prevSrs.intervalDays <= 1 ? 3 : prevSrs.intervalDays <= 3 ? 7 : prevSrs.intervalDays <= 7 ? 14 : 30;
+      } else {
+        nextReps = (prevHist?.consecutiveCorrect || 0) + 1;
+        nextIsCursed = false;
+        nextInterval = prevHist ? Math.min(30, (prevHist.intervalDays || 7) * 2) : 14;
+      }
+    } else {
+      nextErrorCount = (prevSrs?.errorCount || prevHist?.incorrectCount || 0) + 1;
+      nextReps = 0;
+      nextIsCursed = true;
+      nextInterval = 1;
+    }
+
+    const nextDateObj = new Date();
+    nextDateObj.setDate(nextDateObj.getDate() + nextInterval);
+    const nextReviewDate = nextDateObj.toISOString().split("T")[0];
 
     setState((prev) => {
       const currentSrs = prev.questionSrs || {};
-      const existing = currentSrs[questionId];
+      const currentHistory = prev.questionHistory || {};
+      const existingHist = currentHistory[questionId];
+      const existingSrs = currentSrs[questionId];
 
-      if (isCorrect) {
-        if (existing && existing.isCursed) {
-          const newReps = (existing.repetitions || 0) + 1;
-          const isNowCursed = newReps < 2; // 2 consecutive correct retrievals dispels curse
-          const newInterval = existing.intervalDays === 1 ? 3 : existing.intervalDays === 3 ? 7 : 14;
-          const nextDateObj = new Date();
-          nextDateObj.setDate(nextDateObj.getDate() + newInterval);
-          const nextReviewDate = nextDateObj.toISOString().split("T")[0];
+      const updatedHistRecord: QuestionAttemptRecord = {
+        questionId,
+        subjectId: meta?.subjectId || existingHist?.subjectId || "unknown",
+        topicId: meta?.topicId || existingHist?.topicId || "unknown",
+        attemptCount: (existingHist?.attemptCount || 0) + 1,
+        correctCount: (existingHist?.correctCount || 0) + (isCorrect ? 1 : 0),
+        incorrectCount: (existingHist?.incorrectCount || 0) + (isCorrect ? 0 : 1),
+        lastAttemptedAt: nowIso,
+        lastOutcome: isCorrect ? "CORRECT" : "INCORRECT",
+        isCursed: isCorrect
+          ? Boolean(existingSrs?.isCursed && (existingSrs.repetitions || 0) + 1 < 2)
+          : true,
+        consecutiveCorrect: isCorrect ? (existingHist?.consecutiveCorrect || 0) + 1 : 0,
+        intervalDays: nextInterval,
+        nextReviewDate,
+      };
 
-          resultStatus = {
-            isCursed: isNowCursed,
-            errorCount: existing.errorCount,
-            intervalDays: newInterval,
-          };
-
-          return {
-            ...prev,
-            questionSrs: {
-              ...currentSrs,
-              [questionId]: {
-                ...existing,
-                isCursed: isNowCursed,
-                repetitions: newReps,
-                intervalDays: newInterval,
-                lastReviewedDate: today,
-                nextReviewDate,
-              },
-            },
-          };
-        }
-        return prev;
-      } else {
-        // Tagged as CURSED topic for SRS review
-        const newErrorCount = (existing?.errorCount || 0) + 1;
-        const nextDateObj = new Date();
-        nextDateObj.setDate(nextDateObj.getDate() + 1);
-        const nextReviewDate = nextDateObj.toISOString().split("T")[0];
-
-        resultStatus = {
-          isCursed: true,
-          errorCount: newErrorCount,
-          intervalDays: 1,
-        };
-
-        return {
-          ...prev,
-          questionSrs: {
-            ...currentSrs,
-            [questionId]: {
-              questionId,
-              errorCount: newErrorCount,
-              isCursed: true,
-              intervalDays: 1,
-              repetitions: 0,
-              lastReviewedDate: today,
-              nextReviewDate,
-            },
-          },
+      const updatedSrs = { ...currentSrs };
+      if (!isCorrect || existingSrs?.isCursed) {
+        const srsReps = isCorrect ? (existingSrs?.repetitions || 0) + 1 : 0;
+        updatedSrs[questionId] = {
+          questionId,
+          errorCount: isCorrect ? (existingSrs?.errorCount || 0) : (existingSrs?.errorCount || 0) + 1,
+          isCursed: isCorrect ? srsReps < 2 : true,
+          intervalDays: nextInterval,
+          repetitions: srsReps,
+          lastReviewedDate: today,
+          nextReviewDate,
         };
       }
+
+      return {
+        ...prev,
+        user: {
+          ...prev.user,
+          streakDays: Math.max(1, prev.user.streakDays || 0),
+        },
+        questionSrs: updatedSrs,
+        questionHistory: {
+          ...currentHistory,
+          [questionId]: updatedHistRecord,
+        },
+      };
     });
 
-    return resultStatus;
+    return {
+      isCursed: nextIsCursed,
+      errorCount: nextErrorCount,
+      intervalDays: nextInterval,
+    };
   };
 
   const getCursedQuestions = (): QuestionSRSItem[] => {
@@ -491,6 +566,7 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     <LearningContext.Provider
       value={{
         state,
+        isHydrated,
         completeLesson,
         recordQuizScore,
         recordBossAttempt,

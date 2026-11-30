@@ -95,18 +95,19 @@ export const FrictionReporter: React.FC = () => {
 
   return (
     <>
-      {/* 1. Subtle, Glowing Floating Quill Button (Bottom-Right) */}
-      <button
-        onClick={handleOpen}
-        data-testid="friction-report-button"
-        aria-label="Report friction or confusion"
-        className="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-gradient-to-tr from-purple-900 via-indigo-900 to-amber-700 border-2 border-amber-400 shadow-2xl flex items-center justify-center text-amber-300 hover:scale-110 active:scale-95 transition-all group"
-        title="Sister Test: Report Friction or Confusion"
-      >
-        <span className="text-xl group-hover:rotate-12 transition-transform">🪶</span>
-        <span className="sr-only">Report Friction</span>
-        <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-amber-400 rounded-full animate-ping pointer-events-none" />
-      </button>
+      {/* 1. Non-intrusive Feedback Trigger (In-flow on mobile so it never overlaps cards/buttons; floating top-docked on desktop clear of command bar) */}
+      <div className="w-full flex justify-end px-4 py-2 lg:p-0 bg-[#0F0320] lg:bg-transparent">
+        <button
+          onClick={handleOpen}
+          data-testid="friction-report-button"
+          aria-label="Report friction or confusion"
+          className="lg:fixed lg:bottom-24 lg:right-5 z-40 px-3 py-1.5 lg:p-0 lg:w-11 lg:h-11 rounded-full bg-gradient-to-tr from-purple-900 via-indigo-900 to-amber-700 border border-amber-400/80 lg:border-2 shadow-lg lg:shadow-2xl flex items-center justify-center gap-1.5 text-amber-200 text-xs font-bold hover:scale-105 active:scale-95 transition-all group"
+          title="Pilot Feedback: Report Question Issue or UI Friction"
+        >
+          <span className="text-base lg:text-lg group-hover:rotate-12 transition-transform">🪶</span>
+          <span className="lg:sr-only">Report Friction</span>
+        </button>
+      </div>
 
       {/* 2. Sister Test Friction Modal */}
       {isOpen && (

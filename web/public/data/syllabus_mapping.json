@@ -140,6 +140,21 @@
           "titleTa": "சமூக-பொருளாதாரக் கொள்கை மற்றும் நலத்திட்டங்கள்"
         },
         {
+          "nodeId": "node_ca_3",
+          "title": "Space & Science Breakthroughs",
+          "subClause": "Unit 2 • Clause 3.1 Science in News & ISRO",
+          "levelRequirement": 15,
+          "difficultyTier": "G2",
+          "isBoss": false,
+          "storyHook": {
+            "narrativeEn": "From Sriharikota launchpads to the lunar south pole and Sun-Earth L1 point, ISRO missions advance India's scientific frontier.",
+            "investigatorGoal": "Track Chandrayaan-3, Aditya-L1, and key national science & technology achievements.",
+            "narrativeTa": "ஸ்ரீஹரிகோட்டா ஏவுதளத்திலிருந்து நிலவின் தென் துருவம் மற்றும் சூரியன்-பூமி L1 புள்ளி வரை இஸ்ரோவின் விண்வெளிச் சாதனைகள் நீள்கின்றன.",
+            "investigatorGoalTa": "சந்திரயான்-3, ஆதித்யா-L1 மற்றும் சமீபத்திய அறிவியல் சாதனைகளை ஆராயுங்கள்."
+          },
+          "titleTa": "விண்வெளி மற்றும் அறிவியல் சாதனைகள்"
+        },
+        {
           "nodeId": "node_ca_boss",
           "title": "Current Affairs Apex Trial",
           "subClause": "Unit 2 • Integrated Current Affairs Evaluation",
@@ -574,7 +589,22 @@
         {
           "nodeId": "node_herit_3",
           "title": "Early Agitations in TN & Social Reformers",
-          "subClause": "Unit 8 • Clause 3.1 Periyar, Justice Party & Self-Respect",
+          "subClause": "Unit 8 • Clause 3.1 Velu Nachiyar, Poligars & Early Resistance",
+          "levelRequirement": 14,
+          "difficultyTier": "G2",
+          "isBoss": false,
+          "storyHook": {
+            "narrativeEn": "Queen Velu Nachiyar and commander Kuyili forged early anti-colonial resistance in Sivaganga decades before 1857.",
+            "investigatorGoal": "Examine the early Palayakkarar resistance, Maruthu Brothers, and Vellore heritage.",
+            "narrativeTa": "ராணி வேலுநாச்சியாரும் தளபதி குயிலியும் 1857-க்கு முன்பே சிவகங்கையில் காலனிய எதிர்ப்புப் போராட்டத்தை நடத்தினர்.",
+            "investigatorGoalTa": "பாளையக்காரர் எதிர்ப்பு, மருது சகோதரர்கள் மற்றும் தொடக்ககாலத் தமிழ்நாட்டுப் போராட்டங்களை ஆராயுங்கள்."
+          },
+          "titleTa": "தமிழ்நாட்டில் தொடக்ககாலப் போராட்டங்கள் மற்றும் சமூக சீர்திருத்தவாதிகள்"
+        },
+        {
+          "nodeId": "node_herit_4",
+          "title": "Justice Party & Self-Respect Movement",
+          "subClause": "Unit 8 • Clause 4.1 Periyar, Justice Party & Self-Respect",
           "levelRequirement": 16,
           "difficultyTier": "G2",
           "isBoss": false,
@@ -584,7 +614,7 @@
             "narrativeTa": "சுயமரியாதை இயக்கம் மற்றும் நீதிக்கட்சி அறிக்கைகளின் மூலம் தந்தை பெரியார் சாதி ஆதிக்கத்தை உடைத்து பகுத்தறிவை விதைத்தார்.",
             "investigatorGoalTa": "தென்னிந்திய நல உரிமைச் சங்கம், வைக்கம் சத்தியாகிரகம் மற்றும் பெண்கள் சொத்துரிமைத் தீர்மானங்களைப் பகுப்பாய்வு செய்யுங்கள்."
           },
-          "titleTa": "தமிழ்நாட்டில் தொடக்ககாலப் போராட்டங்கள் மற்றும் சமூக சீர்திருத்தவாதிகள்"
+          "titleTa": "நீதிக்கட்சி மற்றும் சுயமரியாதை இயக்கம்"
         },
         {
           "nodeId": "node_herit_boss",

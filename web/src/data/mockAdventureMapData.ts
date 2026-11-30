@@ -116,7 +116,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "Malik Kafur led Alauddin Khilji's southern expedition reaching Madurai in 1311.",
       },
       {
-        id: "node_hist_6",
+        id: "node_hist_boss",
         realmId: "realm_4_ancient",
         topicId: "topic_chola_boss",
         titleTa: "Imperial Cholas Checkpoint Challenge",
@@ -225,7 +225,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "73rd Amendment added 11th Schedule containing 29 functional items for Panchayats.",
       },
       {
-        id: "node_pol_5",
+        id: "node_pol_boss",
         realmId: "realm_5_constitution",
         topicId: "topic_polity_boss",
         titleTa: "Judiciary & Constitutional Benches Challenge",
@@ -262,7 +262,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
     examCrosswalkNote: "Corresponds directly to Group 4 Part-A (100 Qs) and Group 1/2 Unit 8.",
     nodes: [
       {
-        id: "node_her_1",
+        id: "node_herit_1",
         realmId: "realm_8_heritage",
         topicId: "topic_keeladi",
         titleTa: "Keeladi Excavations & Urbanization",
@@ -281,7 +281,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "Keeladi lies on Vaigai river basin; carbon dating pushes Sangam urban era to 6th c. BCE.",
       },
       {
-        id: "node_her_2",
+        id: "node_herit_2",
         realmId: "realm_8_heritage",
         topicId: "topic_thirukkural_secular",
         titleTa: "Thirukkural as Secular Literature",
@@ -300,7 +300,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "'Birth is equal for all living beings' — Valluvar's foundational secular egalitarianism.",
       },
       {
-        id: "node_her_3",
+        id: "node_herit_3",
         realmId: "realm_8_heritage",
         topicId: "topic_velu_nachiyar",
         titleTa: "Velu Nachiyar & Kuyili's Resistance",
@@ -318,7 +318,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "Velu Nachiyar of Sivaganga was the first Indian queen to wage war against the British East India Co.",
       },
       {
-        id: "node_her_4",
+        id: "node_herit_4",
         realmId: "realm_8_heritage",
         topicId: "topic_self_respect",
         titleTa: "Justice Party & Self-Respect Movement",
@@ -335,7 +335,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "Periyar launched Self-Respect Movement in 1925 and published 'Kudi Arasu'.",
       },
       {
-        id: "node_her_5",
+        id: "node_herit_boss",
         realmId: "realm_8_heritage",
         topicId: "topic_heritage_boss",
         titleTa: "Tamil Renaissance & Culture Boss Challenge",
@@ -372,7 +372,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
     examCrosswalkNote: "Rolling 12-month window prior to exam date; covers state & national welfare schemes.",
     nodes: [
       {
-        id: "node_chr_1",
+        id: "node_ca_1",
         realmId: "realm_2_chrono",
         topicId: "topic_tn_schemes",
         titleTa: "Tamil Nadu Flagship Welfare Schemes",
@@ -391,7 +391,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "Kalaignar Magalir Urimai Thittam & Pudhumai Penn schemes are top high-yield topics.",
       },
       {
-        id: "node_chr_2",
+        id: "node_ca_2",
         realmId: "realm_2_chrono",
         topicId: "topic_awards_sports",
         titleTa: "National & State Honors & Sports 2024",
@@ -408,7 +408,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "Memorize Sahitya Akademi awardees and recent Olympic/Paralympic medal winners.",
       },
       {
-        id: "node_chr_3",
+        id: "node_ca_3",
         realmId: "realm_2_chrono",
         topicId: "topic_sci_tech_news",
         titleTa: "Space & Science Breakthroughs",
@@ -425,7 +425,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "ISRO's Chandrayaan-3 and Aditya-L1 instruments and launch vehicles (LVM3, PSLV).",
       },
       {
-        id: "node_chr_4",
+        id: "node_ca_boss",
         realmId: "realm_2_chrono",
         topicId: "topic_chrono_boss",
         titleTa: "Current Affairs Gazette Boss Checkpoint",
@@ -514,7 +514,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "Neyveli (Lignite), Salem (Magnetite iron ore). Nilgiris is India's 1st Biosphere Reserve.",
       },
       {
-        id: "node_geo_4",
+        id: "node_geo_boss",
         realmId: "realm_3_geography",
         topicId: "topic_geography_boss",
         titleTa: "Disaster Management & Geography Boss",
@@ -604,7 +604,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "Compound ratios quickly by equalizing the middle term (B). Practice the shortcut!",
       },
       {
-        id: "node_apt_4",
+        id: "node_apt_boss",
         realmId: "realm_10_aptitude",
         topicId: "topic_aptitude_boss",
         titleTa: "Speed Math & Logical Reasoning Boss",
@@ -712,7 +712,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
     examCrosswalkNote: "Five-year plans, NITI Aayog, GST, and rural welfare.",
     nodes: [
       {
-        id: "node_eco_1",
+        id: "node_econ_1",
         realmId: "realm_6_economy",
         topicId: "topic_niti_aayog",
         titleTa: "Five-Year Plans & NITI Aayog",
@@ -729,7 +729,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "NITI Aayog was established on Jan 1, 2015, replacing the Planning Commission.",
       },
       {
-        id: "node_eco_2",
+        id: "node_econ_2",
         realmId: "realm_6_economy",
         topicId: "topic_rbi_gst",
         titleTa: "Reserve Bank, Fiscal Policy & GST",
@@ -746,7 +746,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "101st Constitutional Amendment 2016 introduced GST in India with effect from July 1, 2017.",
       },
       {
-        id: "node_eco_3",
+        id: "node_econ_boss",
         realmId: "realm_6_economy",
         topicId: "topic_eco_boss",
         titleTa: "Economy & Fiscal Policy Boss Checkpoint",
@@ -783,7 +783,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
     examCrosswalkNote: "1806 Vellore Mutiny and role of Tamil Nadu in Indian National Movement.",
     nodes: [
       {
-        id: "node_inm_1",
+        id: "node_free_1",
         realmId: "realm_7_freedom",
         topicId: "topic_vellore_1806",
         titleTa: "1806 Vellore Mutiny & Early Uprisings",
@@ -800,7 +800,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "Vellore Mutiny (July 10, 1806) preceded the 1857 Revolt by over half a century.",
       },
       {
-        id: "node_inm_2",
+        id: "node_free_2",
         realmId: "realm_7_freedom",
         topicId: "topic_voc_bharathi",
         titleTa: "VOC, Subramania Bharati & Swadeshi",
@@ -817,7 +817,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "VOC launched Swadeshi Steam Navigation Company between Tuticorin and Colombo in 1906.",
       },
       {
-        id: "node_inm_3",
+        id: "node_free_boss",
         realmId: "realm_7_freedom",
         topicId: "topic_inm_boss",
         titleTa: "National Movement Boss Checkpoint",
@@ -888,7 +888,7 @@ export const mockAdventureRealms: AdventureRealm[] = [
         velanTipEn: "TN's 69% reservation is safeguarded under the 9th Schedule via 76th Constitutional Amendment (1994).",
       },
       {
-        id: "node_adm_3",
+        id: "node_adm_boss",
         realmId: "realm_9_admin",
         topicId: "topic_adm_boss",
         titleTa: "E-Governance & Public Admin Boss Checkpoint",

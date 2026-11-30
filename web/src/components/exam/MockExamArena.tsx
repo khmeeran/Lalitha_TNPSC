@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -23,17 +23,18 @@ import { AudioSpeakButton } from "../audio/AudioSpeakButton";
 import {
   MOCK_EXAM_QUESTIONS,
   MOCK_EXAM_SECTIONS,
-  calculateExamScorecard,
 } from "../../data/mockMockExamData";
-import { MockExamScorecard } from "../../types/learning";
-import { VelanMascotSvg } from "../VelanMascotSvg";
+import { MockExamQuestionItem, MockExamScorecard } from "../../types/learning";
 import { GameShell } from "../game/GameShell";
+import { loadMasterTNPSCQuestions, flattenQuestions } from "../../utils/tnpscDataLoader";
+import { selectPracticeQuestions } from "../../lib/questionSelector";
 
 export const MockExamArena: React.FC = () => {
   const router = useRouter();
-  const { state, submitMockExamScorecard } = useLearning();
+  const { state, submitMockExamScorecard, recordQuestionAttempt } = useLearning();
   const { isTamil } = useLanguage();
 
+  const [questions, setQuestions] = useState<MockExamQuestionItem[]>(MOCK_EXAM_QUESTIONS);
   const [activeQuestionIndex, setActiveQuestionIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   const [markedForReview, setMarkedForReview] = useState<Record<number, boolean>>({});
@@ -41,10 +42,86 @@ export const MockExamArena: React.FC = () => {
   const [isExamSubmitted, setIsExamSubmitted] = useState(false);
   const [scorecard, setScorecard] = useState<MockExamScorecard | null>(null);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
+  const [selectedExamGroup, setSelectedExamGroup] = useState<"ALL" | "GROUP_1" | "GROUP_2_2A" | "GROUP_4_VAO" | "CTSE">("ALL");
+  const [examSourceLabel, setExamSourceLabel] = useState("Live Question Bank Simulation");
+  const [reviewFilter, setReviewFilter] = useState<"ALL" | "INCORRECT" | "CORRECT" | "UNANSWERED">("ALL");
 
-  const questions = MOCK_EXAM_QUESTIONS;
+  // Build unseen-first dynamic mock exam from live question bank on mount or examGroup change
+  useEffect(() => {
+    loadMasterTNPSCQuestions().then(({ data }) => {
+      const all = flattenQuestions(data);
+      const history = state.questionHistory || {};
+      const gsPick = selectPracticeQuestions(
+        all.filter((q) => !["aptitude_mental_ability", "general_tamil", "general_english"].includes(q.subjectId || "")),
+        { count: 15, examGroup: selectedExamGroup, mode: "FRESH", history, allowRevisitWhenExhausted: true }
+      ).questions;
+      const includeLanguage = selectedExamGroup === "ALL" || selectedExamGroup === "GROUP_2_2A" || selectedExamGroup === "GROUP_4_VAO";
+      const langPick = includeLanguage
+        ? selectPracticeQuestions(
+            all.filter((q) => ["general_tamil", "general_english"].includes(q.subjectId || "")),
+            { count: 5, examGroup: selectedExamGroup, mode: "FRESH", history, allowRevisitWhenExhausted: true }
+          ).questions
+        : [];
+      const aptPick = selectPracticeQuestions(
+        all.filter((q) => q.subjectId === "aptitude_mental_ability"),
+        { count: includeLanguage ? 5 : 10, examGroup: selectedExamGroup, mode: "FRESH", history, allowRevisitWhenExhausted: true }
+      ).questions;
+
+      const optLetters: Array<"A" | "B" | "C" | "D"> = ["A", "B", "C", "D"];
+      const combined = [...gsPick, ...langPick, ...aptPick];
+      if (combined.length >= 15) {
+        const mapped: (MockExamQuestionItem & { bankId?: string; subjectId?: string; topicId?: string })[] = combined.map((q, idx) => ({
+          index: idx + 1,
+          bankId: q.id,
+          subjectId: q.subjectId,
+          topicId: q.topicId,
+          sectionId:
+            q.subjectId === "aptitude_mental_ability"
+              ? "sec_aptitude"
+              : q.subjectId === "general_english"
+              ? "sec_english"
+              : q.subjectId === "general_tamil"
+              ? "sec_tamil"
+              : "sec_gs",
+          syllabusUnit: 4,
+          subjectTitle: q.subjectName || "General Studies",
+          questionTa: q.questionTa || q.question,
+          questionEn: q.question,
+          options: optLetters.map((letter, oIdx) => ({
+            id: letter,
+            textTa: q.optionsTa?.[oIdx] || q.options[oIdx] || "",
+            textEn: q.options[oIdx] || "",
+          })),
+          correctOptionId: optLetters[q.correct_answer] || "A",
+          explanationTa: q.explanationTa || q.explanation,
+          explanationEn: q.explanation,
+        }));
+        setQuestions(mapped);
+        setActiveQuestionIndex(0);
+        setSelectedAnswers({});
+        setMarkedForReview({});
+        setExamSourceLabel(`Dynamic Unseen-First ${selectedExamGroup === "ALL" ? "Combined" : selectedExamGroup} Exam (${mapped.length} Qs)`);
+      }
+    });
+  }, [selectedExamGroup]);
+
   const totalQuestions = questions.length;
   const currentQ = questions[activeQuestionIndex] || questions[0];
+
+  // Keep latest exam state in a ref so timer auto-submit never reads stale closures
+  const latestStateRef = useRef({
+    selectedAnswers,
+    timeRemainingSeconds,
+    questions,
+    isExamSubmitted,
+  });
+  latestStateRef.current = {
+    selectedAnswers,
+    timeRemainingSeconds,
+    questions,
+    isExamSubmitted,
+  };
+  const hasSubmittedRef = useRef(false);
 
   // Timer countdown
   useEffect(() => {
@@ -53,7 +130,7 @@ export const MockExamArena: React.FC = () => {
       setTimeRemainingSeconds((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          handleSubmitExam();
+          setTimeout(() => handleSubmitExam(), 0);
           return 0;
         }
         return prev - 1;
@@ -98,9 +175,74 @@ export const MockExamArena: React.FC = () => {
   };
 
   const handleSubmitExam = () => {
+    if (hasSubmittedRef.current || latestStateRef.current.isExamSubmitted) return;
+    hasSubmittedRef.current = true;
     setShowSubmitModal(false);
-    const timeSpent = 35 * 60 - timeRemainingSeconds;
-    const computedScorecard = calculateExamScorecard(selectedAnswers, timeSpent);
+
+    const { selectedAnswers: latestAnswers, timeRemainingSeconds: latestRemaining, questions: activeQuestions } =
+      latestStateRef.current;
+
+    const timeSpent = 35 * 60 - latestRemaining;
+    let correctCount = 0;
+    let incorrectCount = 0;
+    let unansweredCount = 0;
+    const sectionalPerformance: Record<string, { correct: number; total: number; marks: number }> = {};
+
+    activeQuestions.forEach((q: any) => {
+      if (!sectionalPerformance[q.sectionId]) {
+        sectionalPerformance[q.sectionId] = { correct: 0, total: 0, marks: 0 };
+      }
+      sectionalPerformance[q.sectionId].total++;
+      const ans = latestAnswers[q.index];
+      if (!ans) {
+        unansweredCount++;
+      } else {
+        const isCorrect = ans === q.correctOptionId;
+        if (q.bankId) {
+          recordQuestionAttempt(q.bankId, isCorrect, {
+            subjectId: q.subjectId,
+            topicId: q.topicId,
+          });
+        }
+        if (isCorrect) {
+          correctCount++;
+          sectionalPerformance[q.sectionId].correct++;
+          sectionalPerformance[q.sectionId].marks += 1.5;
+        } else {
+          incorrectCount++;
+        }
+      }
+    });
+
+    const totalMarksEarned = correctCount * 1.5;
+    const maxMarks = activeQuestions.length * 1.5;
+    const percentage = activeQuestions.length > 0 ? Math.round((totalMarksEarned / maxMarks) * 100) : 0;
+    const attemptedCount = correctCount + incorrectCount;
+    const computedScorecard: MockExamScorecard = {
+      totalQuestions: activeQuestions.length,
+      attemptedCount,
+      correctCount,
+      incorrectCount,
+      unansweredCount,
+      totalMarksEarned,
+      maxMarks,
+      percentage,
+      percentileRank: 0,
+      sectionalPerformance,
+      timeSpentMinutes: Math.max(0, Math.round(timeSpent / 60)),
+      velanFinalAssessmentTa:
+        attemptedCount === 0
+          ? "வினாக்களுக்கு விடையளிக்கப்படவில்லை. தயவுசெய்து வினாக்களை முயற்சிக்கவும்."
+          : percentage >= 80
+          ? "சிறப்பான செயல்பாடு! தேர்வில் உயர் மதிப்பெண் பெறத் தொடர்ந்து பயிற்சி செய்யுங்கள்."
+          : "நல்ல முயற்சி! பலவீனமான பாடப்பிரிவுகளில் மேலும் பயிற்சி செய்யுங்கள்.",
+      velanFinalAssessmentEn:
+        attemptedCount === 0
+          ? "No answers were submitted. Select answers before submitting to evaluate your score."
+          : percentage >= 80
+          ? "Strong mock exam accuracy across tested units. Keep reviewing missed concepts."
+          : "Baseline attempt recorded. Review missed explanations and unseen topics to improve.",
+    };
     setScorecard(computedScorecard);
     setIsExamSubmitted(true);
     submitMockExamScorecard(computedScorecard);
@@ -135,12 +277,24 @@ export const MockExamArena: React.FC = () => {
                     TNPSC Group 4 & Group 2 Model Exam Simulation
                   </h2>
                   <span className="text-[11px] text-amber-300/80 font-serif italic block">
-                    Marks: +1.5 per correct answer • Zero negative marking • Total: {totalQuestions * 1.5} Marks
+                    {examSourceLabel} • +1.5 marks/question • Total: {totalQuestions * 1.5} Marks
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
+                <select
+                  aria-label="Mock Exam Pattern"
+                  value={selectedExamGroup}
+                  onChange={(e) => setSelectedExamGroup(e.target.value as any)}
+                  className="bg-slate-950 border border-amber-600/40 text-amber-200 rounded-xl px-2.5 py-1.5 text-xs font-bold"
+                >
+                  <option value="ALL">Combined CCSE Mix</option>
+                  <option value="GROUP_1">Group I (GS + Apt)</option>
+                  <option value="GROUP_2_2A">Group II / IIA</option>
+                  <option value="GROUP_4_VAO">Group IV / VAO</option>
+                  <option value="CTSE">CTSE (GS + Apt)</option>
+                </select>
                 {/* Timer Clock */}
                 <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-950 border border-amber-600/40 text-amber-300 text-xs sm:text-sm font-mono font-black">
                   <Clock className="w-4 h-4 text-amber-400 animate-pulse" />
@@ -222,6 +376,7 @@ export const MockExamArena: React.FC = () => {
                       return (
                         <button
                           key={opt.id}
+                          data-testid={`exam-option-${opt.id}`}
                           onClick={() => handleSelectOption(opt.id)}
                           className={`w-full p-3 sm:p-3.5 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-3 transition-all ${
                             isSelected
@@ -358,6 +513,9 @@ export const MockExamArena: React.FC = () => {
                 <p className="text-xs sm:text-sm text-slate-300">
                   Official performance evaluation calculated with Commission standard marks.
                 </p>
+                <p className="text-xs text-amber-200/90 max-w-xl mx-auto pt-1">
+                  {isTamil ? scorecard.velanFinalAssessmentTa : scorecard.velanFinalAssessmentEn}
+                </p>
               </div>
 
               {/* Scorecard Tally Cards */}
@@ -382,10 +540,10 @@ export const MockExamArena: React.FC = () => {
 
                 <div className="p-4 bg-slate-950 rounded-2xl border border-amber-700/40">
                   <span className="block text-2xl sm:text-3xl font-black text-amber-300">
-                    {scorecard.percentileRank}%ile
+                    {scorecard.attemptedCount}/{scorecard.totalQuestions}
                   </span>
                   <span className="text-[10px] font-bold text-slate-400 uppercase">
-                    Rank Estimate
+                    Attempted
                   </span>
                 </div>
 
@@ -400,31 +558,59 @@ export const MockExamArena: React.FC = () => {
               </div>
 
               {/* Sectional Breakdown */}
-              <div className="max-w-2xl mx-auto p-4 bg-slate-950 rounded-2xl border border-amber-800/40 text-left space-y-2">
+              <div className="max-w-3xl mx-auto p-4 bg-slate-950 rounded-2xl border border-amber-800/40 text-left space-y-2">
                 <span className="text-xs font-extrabold uppercase text-amber-400 tracking-wider block mb-2">
                   Sectional Performance:
                 </span>
-                {MOCK_EXAM_SECTIONS.map((sec) => {
-                  const perf = scorecard.sectionalPerformance[sec.id] || { correct: 0, total: sec.questionCount, marks: 0 };
-                  const pct = Math.round((perf.correct / perf.total) * 100);
+                {Object.entries(scorecard.sectionalPerformance)
+                  .filter(([, perf]) => perf.total > 0)
+                  .map(([secId, perf]) => {
+                    const baseMeta = MOCK_EXAM_SECTIONS.find((s) => s.id === secId);
+                    const secTitleEn =
+                      secId === "sec_english"
+                        ? "Part B: General English"
+                        : secId === "sec_tamil"
+                        ? "Part B: General Tamil (தமிழ்)"
+                        : secId === "sec_aptitude"
+                        ? "Part C: Aptitude & Mental Ability"
+                        : baseMeta?.titleEn || "Part A: General Studies";
+                    const pct = perf.total > 0 ? Math.round((perf.correct / perf.total) * 100) : 0;
 
-                  return (
-                    <div key={sec.id} className="flex items-center justify-between text-xs p-2.5 bg-slate-900 rounded-xl border border-amber-900/40">
-                      <div>
-                        <span className="font-bold text-amber-100">{sec.titleTa}</span>
-                        <span className="block text-[10px] text-slate-400 font-serif italic">{sec.titleEn}</span>
+                    return (
+                      <div key={secId} className="flex items-center justify-between text-xs p-2.5 bg-slate-900 rounded-xl border border-amber-900/40">
+                        <div>
+                          <span className="font-bold text-amber-100">{secTitleEn}</span>
+                          <span className="block text-[10px] text-slate-400">
+                            +{perf.marks.toFixed(1)} marks earned
+                          </span>
+                        </div>
+                        <div className="text-right">
+                          <span className="font-black text-amber-300">{perf.correct}/{perf.total} correct</span>
+                          <span className="block text-[10px] text-slate-400">{pct}% accuracy</span>
+                        </div>
                       </div>
-                      <div className="text-right">
-                        <span className="font-black text-amber-300">{perf.correct}/{perf.total} correct</span>
-                        <span className="block text-[10px] text-slate-400">{pct}% accuracy</span>
-                      </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    hasSubmittedRef.current = false;
+                    setIsExamSubmitted(false);
+                    setScorecard(null);
+                    setActiveQuestionIndex(0);
+                    setSelectedAnswers({});
+                    setMarkedForReview({});
+                    setTimeRemainingSeconds(35 * 60);
+                  }}
+                  className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg transition-all active:scale-95 flex items-center gap-1.5"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  <span>Retake / New Mock Paper</span>
+                </button>
                 <Link
                   href="/realms"
                   className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 transition-all active:scale-95"
@@ -437,6 +623,112 @@ export const MockExamArena: React.FC = () => {
                 >
                   View Milestones
                 </Link>
+              </div>
+
+              {/* Complete Post-Exam Question Review & Official Explanations */}
+              <div
+                data-testid="mock-exam-review-panel"
+                className="max-w-4xl mx-auto p-4 sm:p-5 bg-slate-950 rounded-2xl border border-amber-700/40 text-left space-y-4"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-900/40 pb-3">
+                  <div>
+                    <h3 className="text-sm sm:text-base font-extrabold text-amber-200">
+                      Complete Question-by-Question Review &amp; Explanations
+                    </h3>
+                    <p className="text-[11px] text-slate-400">
+                      Inspect every response alongside the verified key and TNPSC explanation.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(["ALL", "INCORRECT", "UNANSWERED", "CORRECT"] as const).map((flt) => (
+                      <button
+                        key={flt}
+                        type="button"
+                        onClick={() => setReviewFilter(flt)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
+                          reviewFilter === flt
+                            ? "bg-amber-500 text-slate-950 font-black"
+                            : "bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-500/50"
+                        }`}
+                      >
+                        {flt === "ALL"
+                          ? `All (${questions.length})`
+                          : flt === "INCORRECT"
+                          ? `Incorrect (${scorecard.incorrectCount})`
+                          : flt === "UNANSWERED"
+                          ? `Unanswered (${scorecard.unansweredCount})`
+                          : `Correct (${scorecard.correctCount})`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+                  {questions
+                    .filter((q) => {
+                      const chosen = selectedAnswers[q.index];
+                      if (reviewFilter === "CORRECT") return chosen === q.correctOptionId;
+                      if (reviewFilter === "INCORRECT") return Boolean(chosen && chosen !== q.correctOptionId);
+                      if (reviewFilter === "UNANSWERED") return !chosen;
+                      return true;
+                    })
+                    .map((q) => {
+                      const chosen = selectedAnswers[q.index];
+                      const isRight = chosen === q.correctOptionId;
+                      const chosenOpt = q.options.find((o) => o.id === chosen);
+                      const correctOpt = q.options.find((o) => o.id === q.correctOptionId);
+                      return (
+                        <div
+                          key={q.index}
+                          className={`p-3.5 rounded-xl border space-y-2 ${
+                            isRight
+                              ? "bg-emerald-950/20 border-emerald-700/40"
+                              : !chosen
+                              ? "bg-slate-900/80 border-slate-700/60"
+                              : "bg-rose-950/25 border-rose-700/40"
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs font-black text-amber-300">
+                              Q{q.index} • {q.subjectTitle}
+                            </span>
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${
+                                isRight
+                                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                                  : !chosen
+                                  ? "bg-slate-800 text-slate-300 border border-slate-600"
+                                  : "bg-rose-500/20 text-rose-300 border border-rose-500/40"
+                              }`}
+                            >
+                              {isRight ? "✓ Correct (+1.5)" : !chosen ? "Skipped (0)" : "✗ Incorrect"}
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-sm font-semibold text-amber-50 leading-snug">
+                            {isTamil ? q.questionTa || q.questionEn : q.questionEn}
+                          </p>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+                            <div className="p-2 rounded-lg bg-slate-900 border border-slate-700">
+                              <span className="text-slate-400 font-bold">Your Answer: </span>
+                              <span className={isRight ? "text-emerald-300 font-bold" : !chosen ? "text-slate-400" : "text-rose-300 font-bold"}>
+                                {chosen ? `${chosen}) ${isTamil ? chosenOpt?.textTa || chosenOpt?.textEn : chosenOpt?.textEn}` : "Not attempted"}
+                              </span>
+                            </div>
+                            <div className="p-2 rounded-lg bg-emerald-950/30 border border-emerald-700/40">
+                              <span className="text-emerald-400 font-bold">Correct Answer: </span>
+                              <span className="text-emerald-200 font-bold">
+                                {q.correctOptionId}) {isTamil ? correctOpt?.textTa || correctOpt?.textEn : correctOpt?.textEn}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="p-2.5 rounded-lg bg-slate-900/90 border border-amber-900/40 text-xs text-slate-200 leading-relaxed">
+                            <span className="font-bold text-amber-300">Explanation: </span>
+                            {isTamil ? q.explanationTa || q.explanationEn : q.explanationEn}
+                          </div>
+                        </div>
+                      );
+                    })}
+                </div>
               </div>
             </div>
           )
@@ -488,6 +780,7 @@ export const MockExamArena: React.FC = () => {
                   Resume Exam
                 </button>
                 <button
+                  data-testid="mock-confirm-submit-btn"
                   onClick={handleSubmitExam}
                   className="px-4 py-2 rounded-xl text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 transition-all"
                 >

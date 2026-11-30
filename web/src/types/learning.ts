@@ -312,14 +312,37 @@ export interface MockExamScorecard {
 // 7. GLOBAL PERSISTED APPLICATION STATE & SRS (SPACED REPETITION)
 // ============================================================================
 
+export type ProvenanceType =
+  | "VERIFIED_PYQ"
+  | "ADAPTED_PYQ"
+  | "ORIGINAL_PRACTICE"
+  | "DRAFT_UNVERIFIED";
+
+export type VerificationStatus = "VERIFIED" | "NEEDS_REVIEW" | "DRAFT";
+
 export interface QuestionSRSItem {
   questionId: string;
   errorCount: number;
   isCursed: boolean;
-  intervalDays: number; // 1, 3, 7
+  intervalDays: number; // 1, 3, 7, 14, 30
   repetitions: number;
   lastReviewedDate: string; // ISO YYYY-MM-DD
   nextReviewDate: string; // ISO YYYY-MM-DD
+}
+
+export interface QuestionAttemptRecord {
+  questionId: string;
+  subjectId: string;
+  topicId: string;
+  attemptCount: number;
+  correctCount: number;
+  incorrectCount: number;
+  lastAttemptedAt: string; // ISO timestamp
+  lastOutcome: "CORRECT" | "INCORRECT";
+  isCursed: boolean;
+  consecutiveCorrect: number;
+  intervalDays: number;
+  nextReviewDate: string; // YYYY-MM-DD
 }
 
 export interface GlobalLearningState {
@@ -345,6 +368,7 @@ export interface GlobalLearningState {
   };
   pyqBookmarks: string[];
   lastExamScorecard?: MockExamScorecard;
+  mockExamHistory?: Array<MockExamScorecard & { completedAt: string; examMode?: string }>;
   masteryGate?: {
     lastBossQuizId?: string;
     lastScore?: number;
@@ -358,4 +382,5 @@ export interface GlobalLearningState {
     coveragePercentage: number;
   };
   questionSrs: Record<string, QuestionSRSItem>;
+  questionHistory: Record<string, QuestionAttemptRecord>;
 }

@@ -143,7 +143,7 @@ export const mockDashboardScenarios: Record<DashboardScenario, DashboardData> = 
     scenario: "RETURNING_ACTIVE",
     scenarioLabel: "2. Returning Student (5-Day Streak)",
     user: {
-      displayName: "Khader",
+      displayName: "Aspirant",
       level: 4,
       levelTitle: "Sangam Explorer",
       currentXp: 1420,
@@ -154,7 +154,7 @@ export const mockDashboardScenarios: Record<DashboardScenario, DashboardData> = 
       totalQuestsToday: 3,
     },
     velanMood: "GREETING",
-    velanGreeting: "Kaalai vanakkam, Khader! Ready to uncover the secrets of the Mauryan Empire today?",
+    velanGreeting: "Kaalai vanakkam, Aspirant! Ready to uncover the secrets of the Mauryan Empire today?",
     velanTips: sharedTips,
     activeAdventure: {
       realmId: "in_history",
@@ -199,7 +199,7 @@ export const mockDashboardScenarios: Record<DashboardScenario, DashboardData> = 
     scenario: "COMPLETED_GOALS",
     scenarioLabel: "3. Daily Goals Complete (Chest Unlocked)",
     user: {
-      displayName: "Khader",
+      displayName: "Aspirant",
       level: 4,
       levelTitle: "Sangam Explorer",
       currentXp: 1540,
@@ -256,7 +256,7 @@ export const mockDashboardScenarios: Record<DashboardScenario, DashboardData> = 
     scenario: "MISSED_STREAK",
     scenarioLabel: "4. Broken Streak (Anti-Burnout Welcome)",
     user: {
-      displayName: "Khader",
+      displayName: "Aspirant",
       level: 4,
       levelTitle: "Sangam Explorer",
       currentXp: 1420,
@@ -313,7 +313,7 @@ export const mockDashboardScenarios: Record<DashboardScenario, DashboardData> = 
     scenario: "REVISION_CLEARED",
     scenarioLabel: "5. Revision Cleared (0 Cards Due)",
     user: {
-      displayName: "Khader",
+      displayName: "Aspirant",
       level: 4,
       levelTitle: "Sangam Explorer",
       currentXp: 1480,

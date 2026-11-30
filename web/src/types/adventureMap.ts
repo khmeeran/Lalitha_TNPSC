@@ -1,7 +1,7 @@
 // TNPSC Quest - Screen 2 Learning Adventure Map Type Definitions
 // Architecture: Strictly decoupled presentation, map data, and interaction states
 
-export type ExamGroup = "GROUP_4_VAO" | "GROUP_2_2A" | "GROUP_1";
+export type ExamGroup = "GROUP_4_VAO" | "GROUP_2_2A" | "GROUP_1" | "CTSE";
 
 export type RealmId =
   | "realm_1_science"

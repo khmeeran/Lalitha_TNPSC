@@ -9,21 +9,12 @@ export const CleanSlateReset: React.FC = () => {
   const [showConfirm, setShowConfirm] = useState(false);
 
   useEffect(() => {
-    // Show on localhost, local private network IP (192.168.x.x), dev mode, or debug query
-    const isLocalNetwork =
-      typeof window !== "undefined" &&
-      (window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1" ||
-        window.location.hostname.startsWith("192.168.") ||
-        window.location.hostname.startsWith("10.") ||
-        window.location.hostname.startsWith("172.") ||
-        window.location.hostname.endsWith(".local") ||
-        window.location.search.includes("debug=true"));
-
-    const isDev = process.env.NODE_ENV === "development" || isLocalNetwork;
+    // Strict security boundary: Dev Reset tools ONLY mount in NODE_ENV === "development".
+    const isDev = process.env.NODE_ENV === "development";
     setIsVisible(isDev);
+    if (!isDev) return;
 
-    // Global keyboard shortcut: Ctrl + Shift + D or Ctrl + Shift + Backspace
+    // Global keyboard shortcut: Ctrl + Shift + D (Development mode only)
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "D" || e.key === "d")) {
         e.preventDefault();
@@ -41,15 +32,27 @@ export const CleanSlateReset: React.FC = () => {
       audioEngine.playCurseDispelled();
       audioEngine.triggerHaptic([80, 50, 80]);
 
-      // 1. Wipe all local storage (progress, SRS, onboarding, friction logs, settings)
+      // 1. Scope wipe strictly to TNPSC Quest owned keys (never destroy unrelated origin storage)
       if (typeof window !== "undefined") {
-        localStorage.clear();
-        sessionStorage.clear();
+        const tnpscKeys = [
+          "tnpsc_quest_global_state_v1",
+          "tnpsc_wizard_has_seen_oath_v1",
+          "tnpsc_wizard_language_v1",
+          "tnpsc_wizard_daily_oracle_v1",
+          "tnpsc_wizard_audio_muted",
+          "tnpsc_wizard_reduced_sound",
+          "tnpsc_wizard_pwa_dismissed",
+          "tnpsc_wizard_ios_dismissed",
+          "beta_feedback_logs",
+        ];
+        tnpscKeys.forEach((k) => localStorage.removeItem(k));
 
-        // 2. Clear Service Worker caches if available
+        // 2. Clear TNPSC Service Worker caches if available
         if ("caches" in window) {
           const keys = await caches.keys();
-          await Promise.all(keys.map((k) => caches.delete(k)));
+          await Promise.all(
+            keys.filter((k) => k.startsWith("tnpsc-")).map((k) => caches.delete(k))
+          );
         }
       }
 

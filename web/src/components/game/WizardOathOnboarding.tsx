@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useOnboardingStore } from "@/store/useOnboardingStore";
 import { Sparkles, Scroll as ScrollIcon, Compass, Award, X, CheckCircle2, ChevronRight, Volume2, Shield } from "lucide-react";
 import { playButtonClick, playCoinSound } from "@/utils/soundEffects";
-import { triggerCoinRain, triggerRewardParticles, confetti } from "@/utils/particleEngine";
+import { triggerRewardParticles } from "@/utils/particleEngine";
 import { TranslationToggle } from "../translation/TranslationToggle";
 import { GlobalLanguageToggle } from "../translation/GlobalLanguageToggle";
 import { AudioSpeakButton } from "../audio/AudioSpeakButton";
@@ -115,7 +115,9 @@ export const WizardOathOnboarding: React.FC = () => {
 
   const handleStep4Begin = () => {
     try { playImpactSound(); } catch (e) {}
-    try { triggerCoinRain(3000); } catch (e) {}
+    try {
+      triggerRewardParticles({ type: "STAR", originX: window.innerWidth * 0.5, originY: window.innerHeight * 0.5, count: 18 });
+    } catch (e) {}
     completeOath();
   };
 
@@ -292,7 +294,7 @@ export const WizardOathOnboarding: React.FC = () => {
               <span className="px-2 py-0.5 rounded bg-[#FFD700]/20 border border-[#FFD700] text-[#FFD700] text-[10px] font-black">
                 MOCK TRIAL • SANGAM ROOTS
               </span>
-              <span className="text-[10px] text-emerald-300 font-bold">Reward: +10 XP</span>
+              <span className="text-[10px] text-emerald-300 font-bold">Guided Practice Trial</span>
             </div>
             <div className="mb-3">
               <TranslationToggle
@@ -320,7 +322,7 @@ export const WizardOathOnboarding: React.FC = () => {
                 <div className="flex-1">
                   <span className="text-[15px] font-bold block">River Cauvery (Ponni)</span>
                   <span className="text-xs text-[#1E8449] font-bold">
-                    {hasAnsweredMock ? "✓ Spell Cast! +10 XP" : "👈 Tap to Cast Spell!"}
+                    {hasAnsweredMock ? "✓ Spell Cast!" : "👈 Tap to Cast Spell!"}
                   </span>
                 </div>
               </button>
@@ -515,12 +517,12 @@ export const WizardOathOnboarding: React.FC = () => {
                 🏆
               </div>
               <div className="text-left">
-                <h4 className="font-fantasy-header text-xs text-[#FFD700]">"First Oath" Badge</h4>
-                <p className="text-[10px] text-slate-300">Core Loop Mastery Confirmed</p>
+                <h4 className="font-fantasy-header text-xs text-[#FFD700]">Apprentice Initiate</h4>
+                <p className="text-[10px] text-slate-300">Tutorial Complete • Honest Baseline Ready</p>
               </div>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-[#2ECC71]/20 border border-[#2ECC71] text-[#2ECC71] font-fantasy-header text-xs font-black">
-              +50 XP
+              0 XP Start
             </span>
           </div>
 

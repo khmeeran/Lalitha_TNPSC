@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -14,6 +14,7 @@ import {
   RotateCcw,
   Sparkles,
   Award,
+  Layers,
 } from "lucide-react";
 import { QuizPayload, QuizQuestionItem, QuizOption } from "../../types/learning";
 import { LalithaAvatar } from "../mascot/LalithaAvatar";
@@ -26,22 +27,128 @@ import { speakSmartNarration } from "../../utils/speechSynthesis";
 import { GameShell } from "../game/GameShell";
 import { confetti, triggerCoinRain, triggerRewardParticles } from "../../utils/particleEngine";
 import { playCoinSound } from "../../utils/soundEffects";
+import { loadMasterTNPSCQuestions } from "../../utils/tnpscDataLoader";
 
 interface QuizArenaPlayerProps {
   quiz: QuizPayload;
 }
 
-export const QuizArenaPlayer: React.FC<QuizArenaPlayerProps> = ({ quiz }) => {
+export const QuizArenaPlayer: React.FC<QuizArenaPlayerProps> = ({ quiz: initialQuiz }) => {
   const router = useRouter();
   const { state, recordQuizScore } = useLearning();
   const { isTamil } = useLanguage();
 
+  const [quiz, setQuiz] = useState<QuizPayload>(initialQuiz);
+  const [selectedSubjectKey, setSelectedSubjectKey] = useState<string>("chola_boss");
+  const [availableSubjects, setAvailableSubjects] = useState<Array<{ id: string; name: string; count: number }>>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
   const [verifiedQuestions, setVerifiedQuestions] = useState<Record<string, boolean>>({});
   const [showExplanation, setShowExplanation] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
-  const [timeRemaining, setTimeRemaining] = useState<number>(quiz.timeLimitSeconds || 600);
+  const [timeRemaining, setTimeRemaining] = useState<number>(initialQuiz.timeLimitSeconds || 600);
+
+  const masterDbRef = useRef<any>(null);
+  const hasFinishedRef = useRef(false);
+  const latestQuizRef = useRef({ quiz, selectedAnswers, isFinished });
+  latestQuizRef.current = { quiz, selectedAnswers, isFinished };
+
+  const getSubjectQuestions = (subj: any) => {
+    if (!subj) return [];
+    if (Array.isArray(subj.topics)) {
+      return subj.topics.flatMap((t: any) => t.questions || []);
+    }
+    return Array.isArray(subj.questions) ? subj.questions : [];
+  };
+
+  const loadSubjectBossTrial = (subjectId: string, data?: any) => {
+    const db = data || masterDbRef.current;
+    if (subjectId === "chola_boss") {
+      setQuiz(initialQuiz);
+      setSelectedSubjectKey("chola_boss");
+      setCurrentIndex(0);
+      setSelectedAnswers({});
+      setVerifiedQuestions({});
+      setShowExplanation(false);
+      setIsFinished(false);
+      hasFinishedRef.current = false;
+      setTimeRemaining(initialQuiz.timeLimitSeconds || 600);
+      return;
+    }
+    const subj = (db?.subjects || []).find((s: any) => s.id === subjectId);
+    const allSubjQs = getSubjectQuestions(subj);
+    if (!subj || allSubjQs.length === 0) return;
+    // Prefer curated/verified questions first so Chapter Boss trials draw clean items
+    const sorted = [...allSubjQs].sort((a: any, b: any) => {
+      const aVer = a.verificationStatus === "VERIFIED" || a.is_pyq ? 0 : 1;
+      const bVer = b.verificationStatus === "VERIFIED" || b.is_pyq ? 0 : 1;
+      return aVer - bVer;
+    });
+    const picked = sorted.slice(0, 10);
+    const optIds = ["A", "B", "C", "D"];
+    const mappedQuestions: QuizQuestionItem[] = picked.map((q: any, idx: number) => ({
+      id: q.id || `${subjectId}_boss_${idx}`,
+      format: "STANDARD_MCQ",
+      questionTa: q.questionTa || q.question,
+      questionEn: q.question,
+      options: (q.options || []).slice(0, 4).map((opt: string, oIdx: number) => ({
+        id: optIds[oIdx] || `${oIdx}`,
+        textTa: q.optionsTa?.[oIdx] || opt,
+        textEn: opt,
+      })),
+      correctOptionId: optIds[q.correct_answer ?? 0] || "A",
+      explanationTa: q.explanationTa || q.explanation || "Verified curriculum explanation.",
+      explanationEn: q.explanation || "Verified curriculum explanation.",
+      provenance: q.provenanceType === "VERIFIED_PYQ" || q.is_pyq ? "Verified PYQ" : subj.name,
+      syllabusClause: q.syllabus_unit || subj.syllabus_unit || "TNPSC Syllabus",
+      velanRemedialHintTa: q.explanationTa || q.explanation || "",
+      velanRemedialHintEn: q.explanation || "",
+    }));
+    setQuiz({
+      id: `quiz_subject_${subjectId}`,
+      realmId: initialQuiz.realmId,
+      titleTa: `${subj.name} • அத்தியாயத் தேர்வு`,
+      titleEn: `${subj.name} • Chapter Mastery Trial`,
+      targetPassScore: 70,
+      xpReward: 200,
+      timeLimitSeconds: 600,
+      isBossBattle: true,
+      questions: mappedQuestions,
+    });
+    setSelectedSubjectKey(subjectId);
+    setCurrentIndex(0);
+    setSelectedAnswers({});
+    setVerifiedQuestions({});
+    setShowExplanation(false);
+    setIsFinished(false);
+    hasFinishedRef.current = false;
+    setTimeRemaining(600);
+  };
+
+  useEffect(() => {
+    let mounted = true;
+    loadMasterTNPSCQuestions().then(({ data }) => {
+      if (!mounted) return;
+      masterDbRef.current = data;
+      const list = (data?.subjects || []).map((s: any) => ({
+        id: s.id,
+        name: s.name,
+        count: getSubjectQuestions(s).length,
+      }));
+      setAvailableSubjects(list);
+
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const realmParam = params.get("realm") || params.get("subject");
+        if (realmParam && list.some((s: any) => s.id === realmParam)) {
+          loadSubjectBossTrial(realmParam, data);
+        }
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const currentQuestion: QuizQuestionItem = quiz.questions[currentIndex] || quiz.questions[0];
   const totalQuestions = quiz.questions.length;
@@ -49,21 +156,21 @@ export const QuizArenaPlayer: React.FC<QuizArenaPlayerProps> = ({ quiz }) => {
   const isCurrentVerified = !!verifiedQuestions[currentQuestion.id];
   const isCurrentCorrect = selectedOption === currentQuestion.correctOptionId;
 
-  // Countdown timer
+  // Countdown timer with safe ref access
   useEffect(() => {
     if (isFinished) return;
     const interval = setInterval(() => {
       setTimeRemaining((prev) => {
         if (prev <= 1) {
           clearInterval(interval);
-          handleFinishQuiz();
+          setTimeout(() => handleFinishQuiz(), 0);
           return 0;
         }
         return prev - 1;
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [isFinished]);
+  }, [isFinished, selectedSubjectKey]);
 
   const handleSelectOption = (optId: string) => {
     if (isCurrentVerified) return;
@@ -117,31 +224,37 @@ export const QuizArenaPlayer: React.FC<QuizArenaPlayerProps> = ({ quiz }) => {
   };
 
   const handleFinishQuiz = () => {
+    if (hasFinishedRef.current || latestQuizRef.current.isFinished) return;
+    hasFinishedRef.current = true;
     setIsFinished(true);
 
+    const { quiz: activeQuiz, selectedAnswers: latestAnswers } = latestQuizRef.current;
+    const totalQ = activeQuiz.questions.length;
     let correct = 0;
-    quiz.questions.forEach((q) => {
-      if (selectedAnswers[q.id] === q.correctOptionId) {
+    let answered = 0;
+    activeQuiz.questions.forEach((q) => {
+      if (latestAnswers[q.id]) answered++;
+      if (latestAnswers[q.id] === q.correctOptionId) {
         correct++;
       }
     });
 
-    const percent = Math.round((correct / totalQuestions) * 100);
-    const passed = percent >= quiz.targetPassScore;
-    const xpToAward = passed ? quiz.xpReward : Math.round(quiz.xpReward * 0.3);
+    const percent = totalQ > 0 ? Math.round((correct / totalQ) * 100) : 0;
+    const passed = percent >= activeQuiz.targetPassScore;
+    const xpToAward = answered === 0 ? 0 : passed ? activeQuiz.xpReward : Math.round(activeQuiz.xpReward * 0.3);
 
     if (passed) {
       playCoinSound();
-      triggerCoinRain(3200);
+      triggerRewardParticles();
       confetti({
-        particleCount: 120,
-        spread: 80,
+        particleCount: 80,
+        spread: 75,
         origin: { y: 0.5 },
         colors: ["#FFD700", "#FFA500", "#FF6347", "#10B981"],
       });
     }
 
-    recordQuizScore(quiz.id, percent, passed, xpToAward);
+    recordQuizScore(activeQuiz.id, percent, passed, xpToAward);
   };
 
   const handleRestartQuiz = () => {
@@ -149,6 +262,7 @@ export const QuizArenaPlayer: React.FC<QuizArenaPlayerProps> = ({ quiz }) => {
     setSelectedAnswers({});
     setVerifiedQuestions({});
     setIsFinished(false);
+    hasFinishedRef.current = false;
     setShowExplanation(false);
     setTimeRemaining(quiz.timeLimitSeconds || 600);
   };
@@ -181,6 +295,30 @@ export const QuizArenaPlayer: React.FC<QuizArenaPlayerProps> = ({ quiz }) => {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/90" />
         </div>
+        {/* Realm / Subject Boss Trial Selector */}
+        {availableSubjects.length > 0 && (
+          <div className="bg-slate-900/90 rounded-2xl border border-amber-700/40 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-amber-200">
+              <Layers className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Select Boss Trial Realm:</span>
+            </div>
+            <select
+              aria-label="Select Boss Trial Realm"
+              data-testid="quiz-realm-selector"
+              value={selectedSubjectKey}
+              onChange={(e) => loadSubjectBossTrial(e.target.value)}
+              className="bg-slate-950 text-amber-300 border border-amber-600/50 rounded-xl px-3 py-1.5 text-xs font-bold"
+            >
+              <option value="chola_boss">Ancient Chola Seal Trial (Curated 10 Qs)</option>
+              {availableSubjects.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name} Chapter Trial (10 of {s.count} Qs)
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
         {!isFinished ? (
           <>
             {/* Top Bar: Boss Health & Seals */}
@@ -387,13 +525,13 @@ export const QuizArenaPlayer: React.FC<QuizArenaPlayerProps> = ({ quiz }) => {
                 </div>
                 <div>
                   <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                    Victory • Chapter Boss Defeated
+                    Victory • Chapter Trial Cleared
                   </span>
                   <h2 className="text-xl sm:text-3xl font-black text-amber-100 mt-2">
-                    Thanjavur Brihadisvara Temple Seal Shattered!
+                    {quiz.titleEn} Conquered!
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                    You scored over 80% on Emperor Rajaraja Chola's art and architectural history!
+                    You met the {quiz.targetPassScore}% mastery threshold on this trial!
                   </p>
                 </div>
               </>
@@ -407,10 +545,10 @@ export const QuizArenaPlayer: React.FC<QuizArenaPlayerProps> = ({ quiz }) => {
                     Trial Unfinished
                   </span>
                   <h2 className="text-xl sm:text-3xl font-black text-amber-100 mt-2">
-                    The temple fortress remains sealed!
+                    {quiz.titleEn} Remains Sealed
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                    80% score required to clear the trial. Review the material and try again!
+                    {quiz.targetPassScore}% score required to clear the trial. Review the material and try again!
                   </p>
                 </div>
               </>

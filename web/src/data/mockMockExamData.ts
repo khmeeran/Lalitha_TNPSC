@@ -6,7 +6,7 @@ import { MockExamSection, MockExamQuestionItem } from "../types/learning";
 export const MOCK_EXAM_SECTIONS: MockExamSection[] = [
   {
     id: "sec_gs",
-    titleTa: "Section A: General Studies",
+    titleTa: "பகுதி A: பொது அறிவு",
     titleEn: "Section A: General Studies",
     questionCount: 15,
     marksPerQuestion: 1.5,
@@ -14,15 +14,23 @@ export const MOCK_EXAM_SECTIONS: MockExamSection[] = [
   },
   {
     id: "sec_tamil",
-    titleTa: "Section B: General Tamil",
+    titleTa: "பகுதி B: பொதுத் தமிழ்",
     titleEn: "Section B: General Tamil",
-    questionCount: 10,
+    questionCount: 5,
+    marksPerQuestion: 1.5,
+    negativeMarks: 0,
+  },
+  {
+    id: "sec_english",
+    titleTa: "பகுதி B: பொது ஆங்கிலம்",
+    titleEn: "Section B: General English",
+    questionCount: 5,
     marksPerQuestion: 1.5,
     negativeMarks: 0,
   },
   {
     id: "sec_aptitude",
-    titleTa: "Section C: Aptitude & Mental Ability",
+    titleTa: "பகுதி C: திறனறிவும் மனக்கணக்கு நுண்ணறிவும்",
     titleEn: "Section C: Aptitude & Mental Ability",
     questionCount: 5,
     marksPerQuestion: 1.5,
@@ -473,7 +481,7 @@ export function calculateExamScorecard(
 
   const sectionalPerformance: Record<string, { correct: number; total: number; marks: number }> = {
     sec_gs: { correct: 0, total: 15, marks: 0 },
-    sec_tamil: { correct: 0, total: 10, marks: 0 },
+    sec_tamil: { correct: 0, total: 5, marks: 0 },
     sec_aptitude: { correct: 0, total: 5, marks: 0 },
   };
 

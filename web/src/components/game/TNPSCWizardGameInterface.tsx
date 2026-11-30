@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Volume2,
@@ -32,16 +33,24 @@ import { speakNarration, speakSmartNarration, stopNarration } from "../../utils/
 import { AudioSpeakButton } from "../audio/AudioSpeakButton";
 import { getStoryHookClipKey } from "../../data/tamilAudioManifest";
 import { useLearning } from "../../context/LearningContext";
-import { loadMasterTNPSCQuestions, QuestionItem } from "../../utils/tnpscDataLoader";
+import {
+  loadMasterTNPSCQuestions,
+  MasterQuestionDatabase,
+  QuestionItem,
+  flattenQuestions,
+} from "../../utils/tnpscDataLoader";
 import {
   calculateSyllabusCoverage,
   getDifficultyForLevel,
   checkRealmMasteryLock,
-  selectGuaranteedQuestions,
   getNodeStoryHook,
   SYLLABUS_MAPPING,
   REALM_PROGRESSION_CHAIN,
+  REALM_TO_SUBJECT_MAP,
+  SUBJECT_TO_REALM_MAP,
 } from "../../data/syllabusMapping";
+import { selectPracticeQuestions, PracticeMode } from "../../lib/questionSelector";
+import type { ExamGroup } from "../../types/adventureMap";
 import { WizardOathOnboarding } from "./WizardOathOnboarding";
 import { audioEngine } from "../../lib/audioEngine";
 import { useLanguage } from "../../context/LanguageContext";
@@ -52,6 +61,8 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface ActiveQuestionView {
   id: string;
+  subjectId: string;
+  topicId: string;
   realm: string;
   syllabusUnit: string;
   topic: string;
@@ -63,6 +74,8 @@ interface ActiveQuestionView {
   explanationTa?: string;
   difficulty: "G4" | "G2" | "G1";
   source: string;
+  provenanceType: string;
+  verificationStatus?: "VERIFIED" | "NEEDS_REVIEW" | "DRAFT";
   isPyq: boolean;
   goldReward: number;
   xpReward: number;
@@ -74,6 +87,8 @@ interface ActiveQuestionView {
 // Fallback seed if loading is in flight
 const FALLBACK_QUESTION: ActiveQuestionView = {
   id: "q_0001",
+  subjectId: "indian_history",
+  topicId: "ashoka_edicts",
   realm: "History Highlands",
   syllabusUnit: "UNIT_IV",
   topic: "Ashoka's Edicts & Mauryan Dynasty",
@@ -89,7 +104,8 @@ const FALLBACK_QUESTION: ActiveQuestionView = {
   explanationTa: "பாறை கல்வெட்டு XIII கலிங்கப் போர் மற்றும் அதனால் அசோகர் அடைந்த துயரத்தை விவரிக்கிறது.",
   difficulty: "G4",
   source: "PYQ_2018_G2",
-  isPyq: true,
+  provenanceType: "ADAPTED_PYQ",
+  isPyq: false,
   goldReward: 50,
   xpReward: 120,
   correctAnswerIndex: 1,
@@ -104,6 +120,42 @@ const FALLBACK_QUESTION: ActiveQuestionView = {
     "3": "பாறை கல்வெட்டு II சோழர்கள் மற்றும் பாண்டியர்களுக்கான மருத்துவ வசதிகளைக் குறிப்பிடுகிறது.",
   },
 };
+
+const hasTamilScript = (txt?: string) => Boolean(txt && /[\u0B80-\u0BFF]/.test(txt));
+
+/**
+ * Strips internal ingestion/parquet filenames so students only see clean syllabus/PYQ citations.
+ */
+function formatStudentSourceLabel(
+  source?: string,
+  provenanceType?: string,
+  isPyq?: boolean,
+  verificationStatus?: string
+): string {
+  const raw = (source || "").trim();
+  const looksInternal =
+    !raw ||
+    /\.(parquet|csv|json|txt)$/i.test(raw) ||
+    /(hf_|cais|mmlu|prophecy|braingrain|acq_|tamil_pyq_|sanitized|master_v)/i.test(raw) ||
+    raw.includes("/");
+
+  if (isPyq || provenanceType === "VERIFIED_PYQ") {
+    if (!looksInternal) return raw;
+    const yearMatch = raw.match(/(20\d{2}|19\d{2})/);
+    const grpMatch = raw.match(/(group[\s_-]*(?:4|2a|2|1)|vao)/i);
+    if (yearMatch || grpMatch) {
+      const grpLabel = grpMatch ? grpMatch[1].toUpperCase().replace("_", " ") : "TNPSC";
+      return `${grpLabel} ${yearMatch ? yearMatch[1] + " " : ""}Verified PYQ`.trim();
+    }
+    return "Verified TNPSC PYQ Archive";
+  }
+
+  if (!looksInternal) {
+    return verificationStatus === "VERIFIED" ? raw : `${raw} (Unreviewed)`;
+  }
+  if (provenanceType === "ADAPTED_PYQ") return "TNPSC PYQ-Aligned Practice";
+  return verificationStatus === "VERIFIED" ? "Verified TNPSC Practice" : "Practice Bank (Unreviewed)";
+}
 
 /**
  * Pillar 5: Pedagogical Dialogue Engine
@@ -132,7 +184,7 @@ function getPedagogicalDialogue(params: {
     const correctOptTa = correctOpt?.textTa || correctOpt?.text;
     return {
       speaker: "VELAN",
-      text: `Flawless recall, Lalitha! You locked "${correctOpt?.text}". Provenance: ${question.source}. Concept insight: ${question.explanation}`,
+      text: `Flawless recall, Lalitha! You locked "${correctOpt?.text}". Source: ${formatStudentSourceLabel(question.source, question.provenanceType, question.isPyq)}. Concept insight: ${question.explanation}`,
       textTa: question.explanationTa
         ? `அருமை லலிதா! சரியான விடை: "${correctOptTa}". கருத்து விளக்கம்: ${question.explanationTa}`
         : undefined,
@@ -175,6 +227,7 @@ export const TNPSCWizardGameInterface: React.FC = () => {
   const router = useRouter();
   const {
     state,
+    isHydrated,
     completeLesson,
     recordBossAttempt,
     dismissReviewMode,
@@ -188,10 +241,35 @@ export const TNPSCWizardGameInterface: React.FC = () => {
   // Anti-Chaos Gating: Prevents duplicate XP and race conditions from rapid-fire clicking
   const isAnsweringRef = useRef(false);
   const isNavigatingRef = useRef(false);
+  const sessionServedIdsRef = useRef<Set<string>>(new Set());
+  const questionHistoryRef = useRef(state.questionHistory || {});
+  useEffect(() => {
+    questionHistoryRef.current = state.questionHistory || {};
+  }, [state.questionHistory]);
 
-  // Active Realm
+  // Active Realm & Curriculum Filters
   const [currentRealmId, setCurrentRealmId] = useState<string>("realm_4_ancient");
-  const [currentRealmName, setCurrentRealmName] = useState<string>("History Highlands");
+  const [currentRealmName, setCurrentRealmName] = useState<string>("All TNPSC Subjects");
+  const [masterDb, setMasterDb] = useState<MasterQuestionDatabase | null>(null);
+  const [selectedSubjectId, setSelectedSubjectId] = useState<string>("ALL");
+  const [selectedTopicId, setSelectedTopicId] = useState<string>("ALL");
+  const [practiceMode, setPracticeMode] = useState<PracticeMode>("FRESH");
+  const [selectedExamGroup, setSelectedExamGroup] = useState<ExamGroup | "ALL">("ALL");
+  const [selectedDifficulty, setSelectedDifficulty] = useState<"ALL" | "G4" | "G2" | "G1">("ALL");
+  const [allowRevisit, setAllowRevisit] = useState<boolean>(false);
+  const [batchNonce, setBatchNonce] = useState<number>(0);
+  const [poolMeta, setPoolMeta] = useState<{
+    totalMatchingPool: number;
+    unseenRemaining: number;
+    dueRevisionCount: number;
+    isPoolExhausted: boolean;
+    exhaustionReason?: string;
+  }>({
+    totalMatchingPool: 0,
+    unseenRemaining: 0,
+    dueRevisionCount: 0,
+    isPoolExhausted: false,
+  });
 
   // Raw loaded items (fetched once on mount) + active question pool
   const [rawQuestionItems, setRawQuestionItems] = useState<QuestionItem[]>([]);
@@ -223,24 +301,32 @@ export const TNPSCWizardGameInterface: React.FC = () => {
     intervalDays: number;
   } | null>(null);
 
-  // Local HUD stats
-  const [mana, setMana] = useState(85);
-  const [xp, setXp] = useState(state.user.currentXp || 640);
-  const [goldCoins, setGoldCoins] = useState(state.user.coins || 380);
-  const userLevel = state.user.level || 4;
+  // Local HUD stats (strictly initialized from persisted zero-baseline LearningContext state)
+  const [mana, setMana] = useState(100);
+  const [xp, setXp] = useState(state.user.currentXp ?? 0);
+  const [goldCoins, setGoldCoins] = useState(state.user.coins ?? 0);
+  const userLevel = state.user.level ?? 1;
+  const userStreakDays = state.user.streakDays ?? 0;
+
+  useEffect(() => {
+    if (!isHydrated) return;
+    setXp(state.user.currentXp ?? 0);
+    setGoldCoins(state.user.coins ?? 0);
+  }, [isHydrated, state.user.currentXp, state.user.coins]);
+
   const [activeTab, setActiveTab] = useState<"QUEST" | "GRIND" | "REVIEW" | "TABS">("QUEST");
   const [isAppLoaded, setIsAppLoaded] = useState(false);
 
   // Character Dialogue State
   const [speaker, setSpeaker] = useState<"LALITHA" | "VELAN">("VELAN");
   const [dialogueText, setDialogueText] = useState(
-    "Lalitha! Sourced directly from TNPSC past papers! Notice the Group tier tag—let's conquer this question!"
+    "Ready for your TNPSC quest, Lalitha? Examine the syllabus clue and lock your answer!"
   );
   const [dialogueTextTa, setDialogueTextTa] = useState<string | undefined>(
-    "லலிதா! இது TNPSC முந்தைய ஆண்டு வினாத்தாளிலிருந்து நேரடியாக எடுக்கப்பட்டது! தேர்வுத் தரத்தைக் கவனித்து விடையளிப்போம்!"
+    "TNPSC பாடத்திட்டப் பயணத்திற்குத் தயாரா லலிதா? குறிப்பைப் படித்துச் சரியான விடையைத் தேர்ந்தெடுப்போம்!"
   );
   const [displayedText, setDisplayedText] = useState(
-    "Lalitha! Sourced directly from TNPSC past papers! Notice the Group tier tag—let's conquer this question!"
+    "Ready for your TNPSC quest, Lalitha? Examine the syllabus clue and lock your answer!"
   );
   const [isTyping, setIsTyping] = useState(false);
   const [isSpeakingAudio, setIsSpeakingAudio] = useState(false);
@@ -265,28 +351,53 @@ export const TNPSCWizardGameInterface: React.FC = () => {
   const [isBossChallengeActive, setIsBossChallengeActive] = useState(false);
   const [bossScore, setBossScore] = useState<number | null>(null);
 
+  // Dedicated 12-Subject Selection 2-column x 6-row Grid View Modal
+  const [showSubjectGrid, setShowSubjectGrid] = useState(false);
+
   // Calculate Syllabus Coverage (Requirement 1)
   const coverage = useMemo(() => {
-    return calculateSyllabusCoverage(state.completedNodeIds || ["node_hist_1", "node_hist_2"]);
+    return calculateSyllabusCoverage(state.completedNodeIds || []);
   }, [state.completedNodeIds]);
 
-  // Check URL query params for initial tab (e.g. ?tab=GRIND from Daily Oracle)
+  // Check URL query params for initial subject, topic, mode, difficulty, or tab
   useEffect(() => {
     if (typeof window !== "undefined") {
       const searchParams = new URLSearchParams(window.location.search);
       const tabParam = searchParams.get("tab");
-      if (tabParam === "GRIND") {
+      const modeParam = searchParams.get("mode") as PracticeMode | null;
+      const subjParam = searchParams.get("subject");
+      const topicParam = searchParams.get("topic");
+      const diffParam = searchParams.get("difficulty") as "ALL" | "G4" | "G2" | "G1" | null;
+
+      if (tabParam === "GRIND" || modeParam === "DUE_REVISION") {
         setActiveTab("GRIND");
+        setPracticeMode("DUE_REVISION");
+      } else if (
+        modeParam &&
+        ["FRESH", "UNANSWERED_ONLY", "DUE_REVISION", "WEAK_TOPICS", "PYQ_ONLY", "RANDOM"].includes(modeParam)
+      ) {
+        setPracticeMode(modeParam);
+      }
+
+      if (subjParam) {
+        setSelectedSubjectId(subjParam);
+        const mappedRealm = SUBJECT_TO_REALM_MAP[subjParam]?.realmId;
+        if (mappedRealm) setCurrentRealmId(mappedRealm);
+      }
+      if (topicParam) setSelectedTopicId(topicParam);
+      if (diffParam && ["ALL", "G4", "G2", "G1"].includes(diffParam)) {
+        setSelectedDifficulty(diffParam);
       }
     }
   }, []);
 
-  // Difficulty Tier based on User Level (Requirement 2)
+  // Difficulty Tier label for display
   const currentDifficultyTier = useMemo(() => {
+    if (selectedDifficulty !== "ALL") return selectedDifficulty;
     return getDifficultyForLevel(userLevel, isBossChallengeActive);
-  }, [userLevel, isBossChallengeActive]);
+  }, [userLevel, isBossChallengeActive, selectedDifficulty]);
 
-  // 1. Load raw TNPSC questions ONCE on mount with hard 1500ms preloader unlock guarantee
+  // 1. Load master TNPSC question database ONCE on mount with hard 1500ms preloader unlock guarantee
   useEffect(() => {
     let isMounted = true;
     const safetyTimer = setTimeout(() => {
@@ -298,18 +409,8 @@ export const TNPSCWizardGameInterface: React.FC = () => {
         const result = await loadMasterTNPSCQuestions();
         if (!isMounted) return;
 
-        const allItems: QuestionItem[] = [];
-        (result.data?.subjects || []).forEach((s) => {
-          (s.topics || []).forEach((t) => {
-            (t.questions || []).forEach((q) => {
-              if (q && Array.isArray(q.options) && q.options.length > 0) {
-                allItems.push(q);
-              }
-            });
-          });
-        });
-
-        setRawQuestionItems(allItems);
+        setMasterDb(result.data);
+        setRawQuestionItems(flattenQuestions(result.data));
       } catch (err) {
         console.error("Failed to load authentic questions:", err);
       } finally {
@@ -327,72 +428,122 @@ export const TNPSCWizardGameInterface: React.FC = () => {
     };
   }, []);
 
-  // 2. Build active questionPool when raw items, realm, difficulty tier, or tab change
+  // 2. Build non-repeating active questionPool ONLY after localStorage hydration & raw items load
   useEffect(() => {
-    if (rawQuestionItems.length === 0) return;
+    if (!isHydrated || rawQuestionItems.length === 0) return;
 
-    let targetPool = rawQuestionItems;
-    if (activeTab === "GRIND") {
-      const cursedIds = new Set(
-        Object.values(state.questionSrs || {})
-          .filter((item) => item.isCursed)
-          .map((item) => item.questionId)
-      );
-      const cursedItems = rawQuestionItems.filter((q) => cursedIds.has(q.id));
-      if (cursedItems.length > 0) {
-        targetPool = cursedItems;
-      }
-    }
-
-    const filtered =
-      activeTab === "GRIND"
-        ? targetPool
-        : selectGuaranteedQuestions(targetPool, 12, currentDifficultyTier);
-
-    const mapped: ActiveQuestionView[] = filtered.map((q, idx) => {
-      const optLetters = ["A", "B", "C", "D"];
-      return {
-        id: q.id || `q_${idx}`,
-        realm: currentRealmName,
-        syllabusUnit: q.syllabus_unit || "UNIT_IV",
-        topic: q.group || "TNPSC General Studies",
-        question: q.question,
-        questionTa: q.questionTa,
-        options: q.options.map((optText, i) => ({
-          id: optLetters[i] || `${i}`,
-          text: optText,
-          textTa: q.optionsTa && q.optionsTa[i] ? q.optionsTa[i] : undefined,
-          isCorrect: i === q.correct_answer,
-        })),
-        optionsTa: q.optionsTa,
-        explanation: q.explanation || "Official TNPSC Answer Key standard explanation.",
-        explanationTa: q.explanationTa,
-        difficulty: q.difficulty || currentDifficultyTier,
-        source: q.source || `PYQ_${q.year || 2022}_G1`,
-        isPyq: q.is_pyq ?? true,
-        goldReward: q.difficulty === "G1" ? 80 : q.difficulty === "G2" ? 60 : 40,
-        xpReward: q.difficulty === "G1" ? 180 : q.difficulty === "G2" ? 140 : 100,
-        errorAnalysis: q.error_analysis,
-        errorAnalysisTa: q.error_analysisTa,
-        correctAnswerIndex: q.correct_answer,
-      };
+    const effectiveMode: PracticeMode = activeTab === "GRIND" ? "DUE_REVISION" : practiceMode;
+    const result = selectPracticeQuestions(rawQuestionItems, {
+      count: 12,
+      subjectId: selectedSubjectId,
+      topicId: selectedTopicId,
+      examGroup: selectedExamGroup,
+      difficulty: selectedDifficulty,
+      mode: effectiveMode,
+      history: questionHistoryRef.current,
+      excludeIds: sessionServedIdsRef.current,
+      allowRevisitWhenExhausted: allowRevisit,
     });
 
-    if (mapped.length > 0) {
-      setQuestionPool(mapped);
-      setCurrentQIndex(0);
-    }
-  }, [rawQuestionItems, currentRealmId, currentDifficultyTier, activeTab]);
+    setPoolMeta({
+      totalMatchingPool: result.totalMatchingPool,
+      unseenRemaining: result.unseenRemaining,
+      dueRevisionCount: result.dueRevisionCount,
+      isPoolExhausted: result.isPoolExhausted,
+      exhaustionReason: result.exhaustionReason,
+    });
+
+    const optLetters = ["A", "B", "C", "D"];
+    const mapped: ActiveQuestionView[] = result.questions.map((q, idx) => ({
+      id: q.id || `q_${idx}`,
+      subjectId: q.subjectId || "general",
+      topicId: q.topicId || "general",
+      realm: q.subjectName || currentRealmName,
+      syllabusUnit: q.syllabus_unit || "UNIT_IV",
+      topic: q.topicName || q.group || "TNPSC General Studies",
+      question: q.question,
+      questionTa: q.questionTa,
+      options: q.options.map((optText, i) => ({
+        id: optLetters[i] || `${i}`,
+        text: optText,
+        textTa: q.optionsTa && q.optionsTa[i] ? q.optionsTa[i] : undefined,
+        isCorrect: i === q.correct_answer,
+      })),
+      optionsTa: q.optionsTa,
+      explanation: q.explanation || "Verified curriculum explanation.",
+      explanationTa: q.explanationTa,
+      difficulty: q.difficulty || "G4",
+      source: q.source || "Curriculum Practice",
+      provenanceType: q.provenanceType || (q.is_pyq ? "VERIFIED_PYQ" : "ORIGINAL_PRACTICE"),
+      verificationStatus: q.verificationStatus || (q.provenanceType === "VERIFIED_PYQ" || q.is_pyq ? "VERIFIED" : "NEEDS_REVIEW"),
+      isPyq: q.provenanceType === "VERIFIED_PYQ" || Boolean(q.is_pyq),
+      goldReward: q.difficulty === "G1" ? 80 : q.difficulty === "G2" ? 60 : 40,
+      xpReward: q.difficulty === "G1" ? 180 : q.difficulty === "G2" ? 140 : 100,
+      errorAnalysis: q.error_analysis,
+      errorAnalysisTa: q.error_analysisTa,
+      correctAnswerIndex: q.correct_answer,
+    }));
+
+    setQuestionPool(mapped);
+    setCurrentQIndex(0);
+    setSelectedOption(null);
+    setHasAnswered(false);
+    setIsAnswerCorrect(false);
+    setShowOptionsTa(false);
+    isAnsweringRef.current = false;
+  }, [
+    isHydrated,
+    rawQuestionItems,
+    selectedSubjectId,
+    selectedTopicId,
+    selectedExamGroup,
+    selectedDifficulty,
+    practiceMode,
+    activeTab,
+    allowRevisit,
+    batchNonce,
+  ]);
 
   const activeQuestion = questionPool[currentQIndex] || FALLBACK_QUESTION;
+  const effectiveRealmId = useMemo(() => {
+    return SUBJECT_TO_REALM_MAP[activeQuestion.subjectId]?.realmId || currentRealmId;
+  }, [activeQuestion.subjectId, currentRealmId]);
   const activeRealmObj = useMemo(
-    () => REALM_PROGRESSION_CHAIN.find((r) => r.realmId === currentRealmId),
-    [currentRealmId]
+    () => REALM_PROGRESSION_CHAIN.find((r) => r.realmId === effectiveRealmId),
+    [effectiveRealmId]
   );
   const activeUnitStoryHook = useMemo(() => {
-    const activeUnit = SYLLABUS_MAPPING.units.find((u) => u.realmId === currentRealmId);
+    const activeUnit = SYLLABUS_MAPPING.units.find((u) => u.realmId === effectiveRealmId);
     return getNodeStoryHook(activeUnit?.nodes?.[0]);
-  }, [currentRealmId]);
+  }, [effectiveRealmId]);
+
+  // Synchronize Velan's opening prompt with the active question's actual subject & PYQ provenance
+  useEffect(() => {
+    if (!isHydrated || hasAnswered || !activeQuestion?.id) return;
+    setSpeaker("VELAN");
+    if (activeQuestion.isPyq) {
+      setDialogueText(
+        `Lalitha! ${activeQuestion.realm} (${activeQuestion.topic}) — verified TNPSC Previous Year Paper item. Focus on accuracy!`
+      );
+      setDialogueTextTa(
+        `லலிதா! இது ${activeQuestion.realm} (${activeQuestion.topic}) பிரிவிலிருந்து எடுக்கப்பட்ட அங்கீகரிக்கப்பட்ட TNPSC முந்தைய ஆண்டு வினா!`
+      );
+    } else {
+      setDialogueText(
+        `Lalitha! Entering ${activeQuestion.realm} • ${activeQuestion.topic}. Analyze the clue and lock the accurate option!`
+      );
+      setDialogueTextTa(
+        `லலிதா! ${activeQuestion.realm} (${activeQuestion.topic}) பயிற்சி வினா. கருத்துக் குறிப்பை ஆராய்ந்து சரியான விடையைத் தேர்ந்தெடுப்போம்!`
+      );
+    }
+  }, [
+    isHydrated,
+    hasAnswered,
+    activeQuestion.id,
+    activeQuestion.isPyq,
+    activeQuestion.realm,
+    activeQuestion.topic,
+  ]);
 
   const activeDialogueSource = isTamil && dialogueTextTa ? dialogueTextTa : dialogueText;
 
@@ -477,8 +628,12 @@ export const TNPSCWizardGameInterface: React.FC = () => {
     const optionLetters = ["A", "B", "C", "D"];
     const chosenIdx = optionLetters.indexOf(optionId);
 
-    // Pillar 3: Spaced Repetition System (SRS) State Record
-    const srsOutcome = recordQuestionAttempt(activeQuestion.id, isCorrect);
+    // Track served question in current session & persist attempt (both correct and incorrect)
+    sessionServedIdsRef.current.add(activeQuestion.id);
+    const srsOutcome = recordQuestionAttempt(activeQuestion.id, isCorrect, {
+      subjectId: activeQuestion.subjectId,
+      topicId: activeQuestion.topicId,
+    });
 
     if (isCorrect) {
       const newStreak = streak + 1;
@@ -593,20 +748,24 @@ export const TNPSCWizardGameInterface: React.FC = () => {
 
     playButtonClick();
     if (currentQIndex < questionPool.length - 1) {
+      sessionServedIdsRef.current.add(activeQuestion.id);
       setCurrentQIndex((prev) => prev + 1);
       setSelectedOption(null);
       setHasAnswered(false);
       setIsAnswerCorrect(false);
       setShowOptionsTa(false);
       setSpeaker("VELAN");
-      setDialogueText(`Next trial! Notice the difficulty rating: ${activeQuestion.difficulty}. Let's examine it carefully!`);
+      setDialogueText(`Next trial! Difficulty: ${activeQuestion.difficulty}. Let's examine it carefully!`);
       setDialogueTextTa(`அடுத்த வினா! இதன் தேர்வுத் தரம் ${activeQuestion.difficulty}. கவனமாகப் படித்து விடையளிப்போம்!`);
       setActiveDialogueClipKey(undefined);
     } else {
-      triggerCoinRain(2000);
+      sessionServedIdsRef.current.add(activeQuestion.id);
+      triggerRewardParticles();
+      setAllowRevisit(false);
+      setBatchNonce((n) => n + 1);
       setSpeaker("LALITHA");
-      setDialogueText("You have completed all trials in this circuit! Challenge the Region Boss to prove mastery!");
-      setDialogueTextTa("இந்தச் சுற்றின் அனைத்து வினாக்களையும் முடித்துவிட்டீர்கள்! இறுதித் தேர்வை எதிர்கொண்டு தேர்ச்சியை நிரூபியுங்கள்!");
+      setDialogueText("Batch complete! Loading your next unseen questions...");
+      setDialogueTextTa("இந்தத் தொகுப்பு முடிந்தது! அடுத்த புதிய வினாக்களைத் தயார் செய்கிறோம்...");
       setActiveDialogueClipKey(undefined);
     }
   };
@@ -633,32 +792,16 @@ export const TNPSCWizardGameInterface: React.FC = () => {
     }
   };
 
-  // Realm Node Selection (Requirement 4: Mastery Gatekeeper)
+  // Realm / Subject Selection (Open Exploration — never blocks learners from switching subjects)
   const handleSelectRealmNode = (targetRealmId: string, targetRealmName: string) => {
     playButtonClick();
-    const lockCheck = checkRealmMasteryLock(targetRealmId, state.bossDefeatedRealms || []);
-
-    if (!lockCheck.isUnlocked) {
-      // Gatekeeper Lock Triggers
-      setGatekeeperNotice({
-        targetRealmName,
-        requiredBossName: lockCheck.requiredBossName || "History Highlands",
-        threshold: lockCheck.passThreshold,
-        currentScore: 60, // Socratic diagnostic signal
-      });
-      setSpeaker("VELAN");
-      setDialogueText(
-        `Halt Lalitha! ${targetRealmName} is locked by the Commission! You must clear the ${lockCheck.requiredBossName} Boss Trial with >${lockCheck.passThreshold}% score first!`
-      );
-      setDialogueTextTa(
-        `நில்லுங்கள் லலிதா! ${targetRealmName} பூட்டப்பட்டுள்ளது. முதலில் ${lockCheck.requiredBossName} இறுதித் தேர்வில் >${lockCheck.passThreshold}% மதிப்பெண் பெற வேண்டும்!`
-      );
-      return;
-    }
-
-    // Unlocked: Navigate with Pillar 1 Story Hook
+    const mappedSubject = REALM_TO_SUBJECT_MAP[targetRealmId] || "ALL";
     setCurrentRealmId(targetRealmId);
     setCurrentRealmName(targetRealmName);
+    setSelectedSubjectId(mappedSubject);
+    setSelectedTopicId("ALL");
+    setAllowRevisit(false);
+    setActiveTab("QUEST");
     setGatekeeperNotice(null);
 
     const activeUnit = SYLLABUS_MAPPING.units.find((u) => u.realmId === targetRealmId);
@@ -666,10 +809,10 @@ export const TNPSCWizardGameInterface: React.FC = () => {
     const hook = getNodeStoryHook(firstNode);
 
     setSpeaker("VELAN");
-    setDialogueText(`"${hook.narrativeEn}" Quest Goal: ${hook.investigatorGoal}`);
+    setDialogueText(`Exploring ${targetRealmName}: "${hook.narrativeEn}"`);
     setDialogueTextTa(
       hook.narrativeTa
-        ? `"${hook.narrativeTa}" இலக்கு: ${hook.investigatorGoalTa || hook.investigatorGoal}`
+        ? `${targetRealmName}: "${hook.narrativeTa}"`
         : undefined
     );
     setActiveDialogueClipKey(getStoryHookClipKey(targetRealmId));
@@ -690,8 +833,8 @@ export const TNPSCWizardGameInterface: React.FC = () => {
 
     if (result.passed) {
       playCoinSound();
-      triggerCoinRain(3000);
-      confetti({ particleCount: 100, spread: 80 });
+      triggerRewardParticles();
+      confetti({ particleCount: 70, spread: 70 });
       setSpeaker("LALITHA");
       setDialogueText(
         `VICTORY! Scored ${scorePercent}% (Threshold: 80%)! The Commission has unlocked the next map region for us!`
@@ -706,7 +849,7 @@ export const TNPSCWizardGameInterface: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full max-w-full h-screen overflow-hidden bg-[#0F0320] text-[#FFF8DC] flex flex-col font-game-body select-none">
+    <div className="relative w-full max-w-full min-h-screen lg:h-screen overflow-x-hidden lg:overflow-hidden bg-[#0F0320] text-[#FFF8DC] flex flex-col font-game-body select-none">
       {/* Zero-CLS Preloader Overlay (Game layout mounts underneath instantly) */}
       {!isAppLoaded && (
         <div
@@ -724,7 +867,7 @@ export const TNPSCWizardGameInterface: React.FC = () => {
           </div>
           <div className="space-y-1.5 max-w-sm">
             <h2 className="font-fantasy-header text-lg sm:text-xl text-[#FFD700] tracking-wider font-extrabold uppercase">
-              Inscribing 401 Spells
+              Loading Verified Vault
             </h2>
             <p className="text-xs text-amber-200/80 font-serif italic">
               Velan & Lalitha are preparing the Sanctuary...
@@ -764,19 +907,19 @@ export const TNPSCWizardGameInterface: React.FC = () => {
       {/* =========================================================================
           TOP GAME HUD (Responsive 2-row on Mobile, 1-row on Desktop — Zero Clipping)
           ========================================================================= */}
-      <header className="relative z-30 px-3 sm:px-6 py-2 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 border-b-2 border-[#FFD700]/50 bg-[#1C053A]/95 backdrop-blur-md shadow-xl shrink-0">
+      <header className="relative z-30 px-2.5 sm:px-4 py-2 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 sm:gap-2 border-b-2 border-[#FFD700]/50 bg-[#1C053A]/95 backdrop-blur-md shadow-xl shrink-0">
         {/* Left: Title & Active Realm */}
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#FFD700] to-[#B8860B] p-0.5 shadow-lg shadow-[#FFD700]/20 flex items-center justify-center shrink-0">
-            <span className="text-xl">🧙‍♀️</span>
+        <div className="flex items-center gap-2 min-w-0 shrink-0">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#FFD700] to-[#B8860B] p-0.5 shadow-lg shadow-[#FFD700]/20 flex items-center justify-center shrink-0">
+            <span className="text-lg sm:text-xl">🧙‍♀️</span>
           </div>
           <div className="min-w-0">
-            <h1 className="font-fantasy-header title-gold-gradient text-sm sm:text-base font-extrabold leading-tight truncate">
+            <h1 className="font-fantasy-header title-gold-gradient text-xs sm:text-sm xl:text-base font-extrabold leading-tight whitespace-nowrap">
               {isTamil ? "TNPSC வித்தைக்காரர்" : "TNPSC WIZARD"}
             </h1>
-            <p className="text-xs text-[#2ECC71] font-bold tracking-wide font-ui flex items-center gap-1 truncate">
+            <p className="text-[11px] sm:text-xs text-[#2ECC71] font-bold tracking-wide font-ui flex items-center gap-1 whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2ECC71] animate-ping shrink-0" />
-              <span className="truncate">{isTamil ? (activeRealmObj?.nameTa || currentRealmName) : currentRealmName}</span>
+              <span>{isTamil ? (activeRealmObj?.nameTa || currentRealmName) : (activeRealmObj?.name || currentRealmName)}</span>
             </p>
           </div>
         </div>
@@ -789,6 +932,7 @@ export const TNPSCWizardGameInterface: React.FC = () => {
               onClick={() => {
                 playButtonClick();
                 setFocusMode("TRIAL");
+                setIsMobileParchmentOpen(false);
               }}
               className={`px-3 py-1 rounded-full text-xs font-ui font-bold whitespace-nowrap flex items-center gap-1 transition-all ${
                 focusMode === "TRIAL"
@@ -804,6 +948,7 @@ export const TNPSCWizardGameInterface: React.FC = () => {
               onClick={() => {
                 playButtonClick();
                 setFocusMode("MAP");
+                setIsMobileParchmentOpen(true);
               }}
               className={`px-3 py-1 rounded-full text-xs font-ui font-bold whitespace-nowrap flex items-center gap-1 transition-all ${
                 focusMode === "MAP"
@@ -817,15 +962,17 @@ export const TNPSCWizardGameInterface: React.FC = () => {
             </button>
           </div>
 
-          {/* Mobile Quick Quest Log Button (Row 2 Right on < sm) */}
-          <button
-            onClick={() => setIsMobileParchmentOpen(!isMobileParchmentOpen)}
-            className="sm:hidden magic-button magic-button-gold px-3 py-1.5 text-xs font-bold whitespace-nowrap flex items-center gap-1"
-            aria-label="Toggle Quest Log"
-          >
-            <ScrollIcon className="w-3.5 h-3.5" />
-            <span>Quest Log</span>
-          </button>
+          {/* Mobile Quick Quest Log Button (Row 2 Right strictly on < sm; wrapped so .magic-button cannot override sm:hidden) */}
+          <div className="sm:hidden shrink-0">
+            <button
+              onClick={() => setIsMobileParchmentOpen(!isMobileParchmentOpen)}
+              className="magic-button magic-button-gold px-3 py-1.5 text-xs font-bold whitespace-nowrap flex items-center gap-1"
+              aria-label="Toggle Quest Log"
+            >
+              <ScrollIcon className="w-3.5 h-3.5" />
+              <span>Quest Log</span>
+            </button>
+          </div>
 
           {/* Secondary HUD Stats */}
           <div className="hidden xl:flex items-center gap-3">
@@ -883,7 +1030,7 @@ export const TNPSCWizardGameInterface: React.FC = () => {
           {/* Streak Flame */}
           <div className="hidden md:flex px-2.5 py-1 rounded-full bg-[#0F0320] border-2 border-orange-500/80 items-center gap-1.5">
             <Flame className="w-3.5 h-3.5 text-orange-400 fill-orange-500 animate-bounce" />
-            <span className="font-ui font-bold text-xs text-orange-300 tabular-nums">7 Day</span>
+            <span className="font-ui font-bold text-xs text-orange-300 tabular-nums">{userStreakDays} Day</span>
           </div>
 
           {/* Phase 3 Accessibility & Sensory Audio Toggle */}
@@ -955,71 +1102,10 @@ export const TNPSCWizardGameInterface: React.FC = () => {
             <div className="absolute top-1/2 right-1/4 w-60 h-60 bg-[#FFD700]/15 rounded-full blur-3xl animate-pulse" />
           </div>
 
-          {/* 2. Top Character Arena & Speech Bubble */}
-          <div className="relative z-10 p-2 sm:p-4 flex flex-col items-center shrink-0">
-            {/* Comic-Book Style Speech Bubble */}
-            <div className="w-full max-w-xl mb-1 sm:mb-2 comic-speech-bubble-rpg flex flex-col min-h-[96px] sm:min-h-[104px]">
-              <div className="flex items-center justify-between border-b-2 border-[#200438]/20 pb-1.5 mb-1.5 shrink-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-base">{speaker === "VELAN" ? "🦜" : "✨"}</span>
-                  <span className="font-fantasy-header-dark text-sm font-extrabold text-[#2E1503]">
-                    {speaker === "VELAN" ? "Velan the Wise Mentor" : "Lalitha the Hero"}
-                  </span>
-                </div>
-                {/* Audio Narration Buttons (Auto-language + Direct Tamil) */}
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    onClick={() => handleToggleAudio()}
-                    aria-label={isSpeakingAudio ? "Stop Velan audio narration" : "Listen to Velan audio narration"}
-                    className="px-2.5 py-1 rounded-full bg-[#6A0DAD] text-[#FFF8DC] text-xs font-bold flex items-center gap-1 hover:brightness-110 active:scale-95 transition-all shadow cursor-pointer"
-                  >
-                    {isSpeakingAudio ? (
-                      <>
-                        <VolumeX className="w-3.5 h-3.5 text-[#FFD700]" />
-                        <span>{isTamil ? "நிறுத்து" : "Stop"}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 className="w-3.5 h-3.5 text-[#FFD700]" />
-                        <span>{isTamil ? "கேட்க" : "Listen"}</span>
-                      </>
-                    )}
-                  </button>
-                  {!isTamil && dialogueTextTa && (
-                    <button
-                      onClick={() => handleToggleAudio(true)}
-                      aria-label="Listen to Velan in Tamil"
-                      title="தமிழில் கேட்க (Listen in Tamil)"
-                      className="px-2 py-1 rounded-full bg-emerald-900/90 border border-emerald-400/60 text-emerald-200 text-xs font-bold flex items-center gap-1 hover:brightness-110 active:scale-95 transition-all shadow cursor-pointer"
-                    >
-                      <Volume2 className="w-3 h-3 text-emerald-300" />
-                      <span>தமிழ்</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Dialogue Text with Typewriter & On-Demand Tamil Translation */}
-              <div className="min-h-[46px] sm:min-h-[52px] flex flex-col justify-start">
-                {isTamil ? (
-                  <p className="text-base text-[#1A082E] leading-relaxed font-tamil font-semibold">
-                    &ldquo;{displayedText}&rdquo;
-                    {isTyping && <span className="inline-block w-1.5 h-3.5 bg-[#6A0DAD] ml-0.5 animate-pulse" />}
-                  </p>
-                ) : (
-                  <TranslationToggle
-                    englishText={`"${displayedText}"`}
-                    tamilText={!isTyping ? dialogueTextTa : undefined}
-                    variant="light"
-                    compact
-                    className="text-[15px] sm:text-base text-[#1A082E] leading-relaxed font-body font-semibold"
-                  />
-                )}
-              </div>
-            </div>
-
-            {/* 3D Characters (Lalitha Hero + Velan Parrot Companion) */}
-            <div className="relative w-full max-w-md h-24 sm:h-36 flex items-end justify-center shrink-0">
+          {/* 2. Top Character Arena & Speech Bubble (Unobstructed side-by-side companion + prompt layout) */}
+          <div className="relative z-10 px-2 py-2 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row items-center gap-2 sm:gap-3.5 max-w-2xl mx-auto w-full shrink-0">
+            {/* 3D Characters (Lalitha Hero + Velan Parrot Companion — positioned clear of bubble & hat visible) */}
+            <div className="relative w-32 sm:w-36 h-20 sm:h-28 flex items-end justify-center shrink-0">
               {/* Velan Parrot */}
               <div
                 role="button"
@@ -1029,8 +1115,8 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                     playButtonClick();
                     triggerRewardParticles({ type: "COIN", originX: window.innerWidth * 0.25, originY: window.innerHeight * 0.3, count: 10 });
                     setSpeaker("VELAN");
-                    setDialogueText("70% of questions here come from the last 10 years of TNPSC exams! Authentic PYQs are your key to Rank 1!");
-                    setDialogueTextTa("இங்குள்ள 70% வினாக்கள் கடந்த 10 ஆண்டு TNPSC தேர்வுகளிலிருந்து எடுக்கப்பட்டவை! முந்தைய வினாக்களே முதல் தரவரிசைக்கான திறவுகோல்!");
+                    setDialogueText("70% of questions in TNPSC exams test core state board and Constitution concepts! Authentic practice is your key to Rank 1!");
+                    setDialogueTextTa("TNPSC தேர்வுகளில் 70% வினாக்கள் மாநிலப் பாடத்திட்டம் மற்றும் அரசியலமைப்பு அடிப்படைகளைச் சோதிக்கின்றன! முறையான பயிற்சியே முதல் தரவரிசைக்கான திறவுகோல்!");
                     setActiveDialogueClipKey("velan_easter_egg");
                   }}
                   onKeyDown={(e) => {
@@ -1039,16 +1125,16 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                       playButtonClick();
                       triggerRewardParticles({ type: "COIN", originX: window.innerWidth * 0.25, originY: window.innerHeight * 0.3, count: 10 });
                       setSpeaker("VELAN");
-                      setDialogueText("70% of questions here come from the last 10 years of TNPSC exams! Authentic PYQs are your key to Rank 1!");
-                      setDialogueTextTa("இங்குள்ள 70% வினாக்கள் கடந்த 10 ஆண்டு TNPSC தேர்வுகளிலிருந்து எடுக்கப்பட்டவை! முந்தைய வினாக்களே முதல் தரவரிசைக்கான திறவுகோல்!");
+                      setDialogueText("70% of questions in TNPSC exams test core state board and Constitution concepts! Authentic practice is your key to Rank 1!");
+                      setDialogueTextTa("TNPSC தேர்வுகளில் 70% வினாக்கள் மாநிலப் பாடத்திட்டம் மற்றும் அரசியலமைப்பு அடிப்படைகளைச் சோதிக்கின்றன! முறையான பயிற்சியே முதல் தரவரிசைக்கான திறவுகோல்!");
                       setActiveDialogueClipKey("velan_easter_egg");
                     }
                   }}
-                className="absolute left-10 sm:left-16 top-1 sm:top-2 z-20 cursor-pointer group transition-transform hover:scale-110 active:scale-95 animate-bounce focus:outline-none focus:ring-2 focus:ring-[#FFD700] rounded-full"
+                className="relative -mr-3 mb-2 z-20 cursor-pointer group transition-transform hover:scale-110 active:scale-95 animate-bounce focus:outline-none focus:ring-2 focus:ring-[#FFD700] rounded-full shrink-0"
                 style={{ animationDuration: "2.8s" }}
                 title="Velan the Parrot Companion (Click or press Enter to interact!)"
               >
-                <div className="relative w-14 h-14 sm:w-20 sm:h-20 filter drop-shadow-[0_0_12px_rgba(46,204,113,0.7)]">
+                <div className="relative w-11 h-11 sm:w-14 sm:h-14 filter drop-shadow-[0_0_12px_rgba(46,204,113,0.7)]">
                   <img
                     src="/assets/velan_wizard_companion.webp"
                     alt="Velan the companion parrot"
@@ -1086,10 +1172,10 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                     setActiveDialogueClipKey("lalitha_easter_egg");
                   }
                 }}
-                className="relative z-10 cursor-pointer group transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#FFD700] rounded-full"
+                className="relative z-10 cursor-pointer group transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#FFD700] rounded-full shrink-0"
                 title="Lalitha the Hero Wizard (Click or press Enter to interact!)"
               >
-                <div className="w-24 h-24 sm:w-40 sm:h-40 filter drop-shadow-[0_0_20px_rgba(106,13,173,0.8)]">
+                <div className="w-20 h-20 sm:w-28 sm:h-28 filter drop-shadow-[0_0_20px_rgba(106,13,173,0.8)]">
                   <img
                     src="/assets/lalitha_wizard_hero.webp"
                     alt="Lalitha Hero Wizard"
@@ -1101,38 +1187,243 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                     }}
                   />
                 </div>
-                <div className="w-24 sm:w-32 h-3 bg-black/60 rounded-full blur-xs mx-auto -mt-1.5" />
+                <div className="w-16 sm:w-24 h-2.5 bg-black/60 rounded-full blur-xs mx-auto -mt-1" />
+              </div>
+            </div>
+
+            {/* Comic-Book Style Speech Bubble */}
+            <div className="flex-1 w-full comic-speech-bubble-rpg flex flex-col min-h-[82px] sm:min-h-[92px]">
+              <div className="flex items-center justify-between border-b-2 border-[#200438]/20 pb-1 mb-1 shrink-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-sm sm:text-base">{speaker === "VELAN" ? "🦜" : "✨"}</span>
+                  <span className="font-fantasy-header-dark text-xs sm:text-sm font-extrabold text-[#2E1503]">
+                    {speaker === "VELAN" ? "Velan the Wise Mentor" : "Lalitha the Hero"}
+                  </span>
+                </div>
+                {/* Audio Narration Buttons (Auto-language + Direct Tamil) */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    onClick={() => handleToggleAudio()}
+                    aria-label={isSpeakingAudio ? "Stop Velan audio narration" : "Listen to Velan audio narration"}
+                    className="px-2.5 py-0.5 sm:py-1 rounded-full bg-[#6A0DAD] text-[#FFF8DC] text-xs font-bold flex items-center gap-1 hover:brightness-110 active:scale-95 transition-all shadow cursor-pointer"
+                  >
+                    {isSpeakingAudio ? (
+                      <>
+                        <VolumeX className="w-3.5 h-3.5 text-[#FFD700]" />
+                        <span>{isTamil ? "நிறுத்து" : "Stop"}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="w-3.5 h-3.5 text-[#FFD700]" />
+                        <span>{isTamil ? "கேட்க" : "Listen"}</span>
+                      </>
+                    )}
+                  </button>
+                  {!isTamil && dialogueTextTa && (
+                    <button
+                      onClick={() => handleToggleAudio(true)}
+                      aria-label="Listen to Velan in Tamil"
+                      title="தமிழில் கேட்க (Listen in Tamil)"
+                      className="px-2 py-0.5 sm:py-1 rounded-full bg-emerald-900/90 border border-emerald-400/60 text-emerald-200 text-xs font-bold flex items-center gap-1 hover:brightness-110 active:scale-95 transition-all shadow cursor-pointer"
+                    >
+                      <Volume2 className="w-3 h-3 text-emerald-300" />
+                      <span>தமிழ்</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Dialogue Text with Typewriter & On-Demand Tamil Translation */}
+              <div className="min-h-[40px] flex flex-col justify-start">
+                {isTamil ? (
+                  <p className="text-sm sm:text-[15px] text-[#1A082E] leading-snug font-tamil font-semibold">
+                    &ldquo;{displayedText}&rdquo;
+                    {isTyping && <span className="inline-block w-1.5 h-3.5 bg-[#6A0DAD] ml-0.5 animate-pulse" />}
+                  </p>
+                ) : (
+                  <TranslationToggle
+                    englishText={`"${displayedText}"`}
+                    tamilText={!isTyping ? dialogueTextTa : undefined}
+                    variant="light"
+                    compact
+                    className="text-sm sm:text-[15px] text-[#1A082E] leading-snug font-body font-semibold"
+                  />
+                )}
               </div>
             </div>
           </div>
 
-          {/* 3. Bottom Question Card in Ornate Purple Frame */}
-          <div className="relative z-20 px-3 sm:px-6 pb-2 sm:pb-3 flex-1 flex flex-col justify-end">
+          {/* 3. Subject/Topic Filter Strip + Bottom Question Card in Ornate Purple Frame */}
+          <div className="relative z-20 px-3 sm:px-6 pb-2 sm:pb-3 flex-1 flex flex-col justify-end gap-2">
+            {/* Compact Open-Exploration Subject, Topic & Mode Selector */}
+            <div
+              data-testid="practice-filter-bar"
+              className="max-w-2xl mx-auto w-full flex flex-wrap items-center gap-1.5 bg-[#1C053A]/90 border border-[#FFD700]/40 rounded-2xl px-2.5 py-1.5 text-[11px]"
+            >
+              <select
+                value={selectedSubjectId}
+                onChange={(e) => {
+                  setSelectedSubjectId(e.target.value);
+                  setSelectedTopicId("ALL");
+                  setAllowRevisit(false);
+                  const mappedRealm = SUBJECT_TO_REALM_MAP[e.target.value]?.realmId;
+                  if (mappedRealm) setCurrentRealmId(mappedRealm);
+                }}
+                aria-label="Select Subject"
+                className="bg-[#0F0320] text-[#FFD700] border border-[#FFD700]/40 rounded-lg px-2 py-1 font-bold max-w-[175px] truncate"
+              >
+                <option value="ALL">All 12 Subjects ({rawQuestionItems.length})</option>
+                {(masterDb?.subjects || []).map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name} ({s.topics.reduce((acc, t) => acc + t.questions.length, 0)})
+                  </option>
+                ))}
+              </select>
+
+              {selectedSubjectId !== "ALL" && (
+                <select
+                  value={selectedTopicId}
+                  onChange={(e) => {
+                    setSelectedTopicId(e.target.value);
+                    setAllowRevisit(false);
+                  }}
+                  aria-label="Select Topic"
+                  className="bg-[#0F0320] text-[#FFF8DC] border border-[#FFD700]/30 rounded-lg px-2 py-1 font-semibold max-w-[165px] truncate"
+                >
+                  <option value="ALL">All Topics</option>
+                  {(masterDb?.subjects.find((s) => s.id === selectedSubjectId)?.topics || []).map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name} ({t.questions.length})
+                    </option>
+                  ))}
+                </select>
+              )}
+
+              <select
+                value={practiceMode}
+                onChange={(e) => {
+                  const next = e.target.value as PracticeMode;
+                  setPracticeMode(next);
+                  setActiveTab(next === "DUE_REVISION" ? "GRIND" : "QUEST");
+                  setAllowRevisit(false);
+                }}
+                aria-label="Practice Mode"
+                className="bg-[#0F0320] text-[#2ECC71] border border-[#2ECC71]/40 rounded-lg px-2 py-1 font-bold"
+              >
+                <option value="FRESH">Fresh (Unseen First)</option>
+                <option value="UNANSWERED_ONLY">Unanswered Only</option>
+                <option value="WEAK_TOPICS">Weak Topics</option>
+                <option value="PYQ_ONLY">Verified PYQs Only</option>
+                <option value="DUE_REVISION">Revision Due (SRS)</option>
+                <option value="RANDOM">Random Mix</option>
+              </select>
+
+              <select
+                value={selectedExamGroup}
+                onChange={(e) => {
+                  setSelectedExamGroup(e.target.value as ExamGroup | "ALL");
+                  setAllowRevisit(false);
+                }}
+                aria-label="Exam Filter"
+                className="bg-[#0F0320] text-amber-200 border border-[#FFD700]/30 rounded-lg px-2 py-1 font-semibold"
+              >
+                <option value="ALL">All Exams</option>
+                <option value="GROUP_4_VAO">Group 4 / VAO</option>
+                <option value="GROUP_2_2A">Group 2 / 2A</option>
+                <option value="GROUP_1">Group 1</option>
+                <option value="CTSE">CTSE</option>
+              </select>
+
+              <select
+                value={selectedDifficulty}
+                onChange={(e) => {
+                  setSelectedDifficulty(e.target.value as "ALL" | "G4" | "G2" | "G1");
+                  setAllowRevisit(false);
+                }}
+                aria-label="Difficulty Filter"
+                className="bg-[#0F0320] text-purple-200 border border-purple-400/30 rounded-lg px-2 py-1 font-semibold"
+              >
+                <option value="ALL">All Tiers</option>
+                <option value="G4">G4 Standard</option>
+                <option value="G2">G2 Analytical</option>
+                <option value="G1">G1 Degree</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={() => setShowSubjectGrid(true)}
+                data-testid="open-subject-practice-hub-btn"
+                className="px-2.5 py-1 rounded-lg bg-[#FFD700] text-[#1C053A] font-extrabold hover:brightness-110 transition-all shadow-sm flex items-center gap-1 cursor-pointer"
+              >
+                <span>📚 All 12 Subjects &amp; Custom Test</span>
+              </button>
+
+              <span className="ml-auto text-[10px] font-bold text-amber-300/90 tabular-nums px-1.5">
+                Unseen: {poolMeta.unseenRemaining}/{poolMeta.totalMatchingPool}
+              </span>
+            </div>
+
             {questionPool.length === 0 ? (
               <div
                 data-testid="empty-trials-state"
-                className="ornate-frame ornate-frame-purple p-6 max-w-2xl mx-auto w-full text-center space-y-3 shadow-2xl animate-in fade-in"
+                className="ornate-frame ornate-frame-purple p-5 sm:p-6 max-w-2xl mx-auto w-full text-center space-y-3 shadow-2xl animate-in fade-in"
               >
                 <div className="ornate-corner-gem ornate-corner-tl" />
                 <div className="ornate-corner-gem ornate-corner-tr" />
                 <div className="ornate-corner-gem ornate-corner-bl" />
                 <div className="ornate-corner-gem ornate-corner-br" />
 
-                <div className="w-12 h-12 rounded-full bg-amber-900/40 border-2 border-[#FFD700] mx-auto flex items-center justify-center text-2xl animate-pulse">
-                  📜
+                <div className="w-12 h-12 rounded-full bg-amber-900/40 border-2 border-[#FFD700] mx-auto flex items-center justify-center text-2xl">
+                  {poolMeta.totalMatchingPool > 0 ? "✅" : "📜"}
                 </div>
                 <h3 className="font-fantasy-header text-base text-[#FFD700]">
-                  Velan is forging new trials...
+                  {poolMeta.totalMatchingPool > 0
+                    ? "Topic Unseen Pool Completed!"
+                    : "No Matching Questions Found"}
                 </h3>
-                <p className="text-xs text-[#FFF8DC]/80 font-body max-w-md mx-auto leading-relaxed">
-                  The Commission archives for this realm are currently being inscribed. Choose another realm or return to the active syllabus expedition!
+                <p className="text-xs text-[#FFF8DC]/85 font-body max-w-md mx-auto leading-relaxed">
+                  {poolMeta.exhaustionReason ||
+                    "You have answered all available unseen questions for this selection without accidental repetition."}
                 </p>
-                <button
-                  onClick={() => handleSelectRealmNode("realm_4_ancient", "History Highlands")}
-                  className="magic-button magic-button-gold px-4 py-2 text-xs font-ui"
-                >
-                  Return to History Highlands
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  {poolMeta.totalMatchingPool > 0 && (
+                    <button
+                      onClick={() => {
+                        sessionServedIdsRef.current.clear();
+                        setAllowRevisit(true);
+                        setBatchNonce((n) => n + 1);
+                      }}
+                      className="magic-button magic-button-emerald px-3.5 py-2 text-xs font-ui"
+                    >
+                      Replay This Selection
+                    </button>
+                  )}
+                  <button
+                    onClick={() => {
+                      setPracticeMode("DUE_REVISION");
+                      setActiveTab("GRIND");
+                      setAllowRevisit(false);
+                    }}
+                    className="magic-button magic-button-purple px-3.5 py-2 text-xs font-ui"
+                  >
+                    Due Revision ({poolMeta.dueRevisionCount})
+                  </button>
+                  <button
+                    onClick={() => {
+                      sessionServedIdsRef.current.clear();
+                      setSelectedSubjectId("ALL");
+                      setSelectedTopicId("ALL");
+                      setSelectedDifficulty("ALL");
+                      setSelectedExamGroup("ALL");
+                      setPracticeMode("FRESH");
+                      setActiveTab("QUEST");
+                      setAllowRevisit(false);
+                    }}
+                    className="magic-button magic-button-gold px-3.5 py-2 text-xs font-ui"
+                  >
+                    Explore All 12 Subjects
+                  </button>
+                </div>
               </div>
             ) : (
               <div
@@ -1157,11 +1448,27 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                       <Sparkles className="w-4 h-4 text-[#FFD700]" />
                       TRIAL #{currentQIndex + 1}
                     </span>
-                    {/* PYQ Source Citation Badge */}
+                    {/* Source Citation Badge (Sanitized for Student Display) */}
                     <span className="px-2.5 py-0.5 rounded-md bg-[#FFD700]/15 border border-[#FFD700]/70 text-[#FFD700] text-xs font-ui font-bold flex items-center gap-1">
                       <ScrollIcon className="w-3.5 h-3.5" />
-                      <span>{activeQuestion.source}</span>
+                      <span>
+                        {formatStudentSourceLabel(
+                          activeQuestion.source,
+                          activeQuestion.provenanceType,
+                          activeQuestion.isPyq,
+                          activeQuestion.verificationStatus
+                        )}
+                      </span>
                     </span>
+                    {!hasTamilScript(activeQuestion.questionTa) && (
+                      <span
+                        data-testid="en-only-badge"
+                        className="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-600/60 text-slate-300 text-[10px] font-bold"
+                        title="Tamil translation not yet available for this question"
+                      >
+                        EN only
+                      </span>
+                    )}
                     {/* Focus Mode Pill Status */}
                     <span
                       onClick={(e) => {
@@ -1422,39 +1729,56 @@ export const TNPSCWizardGameInterface: React.FC = () => {
             </div>
 
             <div className="p-3 sm:p-4 flex-1 overflow-y-auto space-y-3.5">
-              {/* 1. Requirement 1: Official TNPSC Syllabus Coverage Progress */}
+              {/* 0. Direct Navigation Strip to All TNPSC Quest Modes */}
+              <div className="flex flex-wrap gap-1.5" onClick={(e) => e.stopPropagation()}>
+                <Link href="/practice" className="px-2.5 py-1 rounded-lg bg-[#6A0DAD] text-[#FFD700] text-[10px] font-extrabold hover:brightness-125 border border-[#FFD700]/40">
+                  📚 12 Subjects & Custom Test
+                </Link>
+                <Link href="/realms" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-[#FFD700] text-[10px] font-bold hover:brightness-125">
+                  🗺️ 10 Realms
+                </Link>
+                <Link href="/pyq" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-amber-200 text-[10px] font-bold hover:brightness-125">
+                  📜 PYQ Vault
+                </Link>
+                <Link href="/exam" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-emerald-300 text-[10px] font-bold hover:brightness-125">
+                  🏛️ Mock Exam
+                </Link>
+                <Link href="/revision" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-sky-300 text-[10px] font-bold hover:brightness-125">
+                  🧠 Revision
+                </Link>
+                <Link href="/progress" className="px-2.5 py-1 rounded-lg bg-[#1C053A] text-purple-200 text-[10px] font-bold hover:brightness-125">
+                  📊 Readiness
+                </Link>
+              </div>
+
+              {/* 1. Question Bank Coverage Progress */}
               <div className="p-2.5 rounded-xl bg-[#FFFDF0] border-2 border-[#D1AC69] shadow-xs">
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="font-fantasy-header-dark text-[11px] text-[#3E1E04] flex items-center gap-1">
                     <Target className="w-3.5 h-3.5 text-[#6A0DAD]" />
-                    SYLLABUS COVERAGE GUARANTEE
+                    BANK COVERAGE ({Object.keys(state.questionHistory || {}).length}/{rawQuestionItems.length} Qs)
                   </span>
                   <span className="text-[10px] font-black text-[#1E8449] bg-[#2ECC71]/20 px-2 py-0.5 rounded-full">
-                    {coverage.coveredUnitsCount}/10 Units ({coverage.overallCoveragePercentage}%)
+                    {rawQuestionItems.length > 0
+                      ? Math.round((Object.keys(state.questionHistory || {}).length / rawQuestionItems.length) * 100)
+                      : 0}% Attempted
                   </span>
                 </div>
-                {/* Visual Coverage Bar */}
-                <div className="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden mb-2">
+                <div className="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden mb-1.5">
                   <div
                     className="h-full bg-gradient-to-r from-[#2ECC71] to-[#FFD700] rounded-full transition-all duration-500"
-                    style={{ width: `${Math.max(10, coverage.overallCoveragePercentage)}%` }}
+                    style={{
+                      width: `${
+                        rawQuestionItems.length > 0
+                          ? Math.max(4, Math.round((Object.keys(state.questionHistory || {}).length / rawQuestionItems.length) * 100))
+                          : 4
+                      }%`,
+                    }}
                   />
                 </div>
-                {/* Active Unit Coverage Badges */}
-                <div className="flex flex-wrap gap-1">
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#2ECC71]/25 text-[#0E5E30] border border-[#2ECC71]">
-                    Unit IV History ✓
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#FFD700]/25 text-[#7A5805] border border-[#FFD700]">
-                    Unit V Polity ⏳
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#6A0DAD]/15 text-[#3F0569] border border-[#6A0DAD]/40">
-                    Unit X Aptitude ⏳
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold text-slate-500 bg-slate-100">
-                    +7 Units
-                  </span>
-                </div>
+                <p className="text-[10px] text-slate-600 font-semibold">
+                  Open Exploration: Select any of the 12 TNPSC subjects or topics directly below.
+                </p>
               </div>
 
               {/* 2. Mini-Map with Mastery Gatekeeper Logic (Requirement 4) */}
@@ -1513,18 +1837,12 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Node 2: Polity Peak (Tested by Gatekeeper) */}
+                  {/* Node 2: Polity Peak (Open Exploration) */}
                   <div
                     onClick={() => handleSelectRealmNode("realm_5_polity", "Polity Peak")}
                     className="absolute top-12 left-32 flex flex-col items-center group cursor-pointer"
                   >
-                    <div
-                      className={`map-node-glow ${
-                        state.bossDefeatedRealms?.includes("realm_4_ancient" as any)
-                          ? "ring-2 ring-[#2ECC71]"
-                          : "map-node-locked"
-                      }`}
-                    >
+                    <div className="map-node-glow ring-2 ring-[#2ECC71]">
                       <span className="text-lg">🏔️</span>
                     </div>
                     <span className="font-fantasy-header-dark text-[9px] text-[#3E1E04] bg-[#FFF8DC] border border-[#A77A38]/50 px-1.5 py-0.5 rounded shadow mt-0.5">
@@ -1532,16 +1850,16 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Node 3: Current Affairs Cave (Locked) */}
+                  {/* Node 3: Current Affairs Cave (Open Exploration) */}
                   <div
                     onClick={() => handleSelectRealmNode("realm_2_current_affairs", "Current Affairs Cave")}
                     className="absolute bottom-5 right-10 flex flex-col items-center group cursor-pointer"
                   >
-                    <div className="map-node-glow map-node-locked">
-                      <Lock className="w-3.5 h-3.5 text-slate-700" />
+                    <div className="map-node-glow ring-2 ring-amber-400">
+                      <span className="text-lg">🕳️</span>
                     </div>
-                    <span className="font-fantasy-header-dark text-[9px] text-slate-600 bg-slate-200/90 border border-slate-400/50 px-1.5 py-0.5 rounded shadow mt-0.5">
-                      {isTamil ? "நடப்பு நிகழ்வுக் குகை" : "Cave (Lvl 5)"}
+                    <span className="font-fantasy-header-dark text-[9px] text-[#3E1E04] bg-[#FFF8DC] border border-[#A77A38]/50 px-1.5 py-0.5 rounded shadow mt-0.5">
+                      {isTamil ? "நடப்பு நிகழ்வுக் குகை" : "Current Events"}
                     </span>
                   </div>
                 </div>
@@ -1560,86 +1878,119 @@ export const TNPSCWizardGameInterface: React.FC = () => {
                     {isTamil ? (activeRealmObj?.nameTa || currentRealmName) : currentRealmName}
                   </span>
                 </div>
-                <TranslationToggle
-                  englishText={activeUnitStoryHook.narrativeEn}
-                  tamilText={activeUnitStoryHook.narrativeTa}
-                  variant="light"
-                  compact
-                  className="text-[11px] text-[#3E1E04] leading-snug font-body"
-                />
-                <TranslationToggle
-                  englishText={`Goal: ${activeUnitStoryHook.investigatorGoal}`}
-                  tamilText={
-                    activeUnitStoryHook.investigatorGoalTa
-                      ? `இலக்கு: ${activeUnitStoryHook.investigatorGoalTa}`
-                      : undefined
-                  }
-                  variant="light"
-                  compact
-                  className="text-[10px] text-[#6A0DAD] font-bold leading-snug"
-                />
+                <div className="block">
+                  <TranslationToggle
+                    englishText={activeUnitStoryHook.narrativeEn}
+                    tamilText={activeUnitStoryHook.narrativeTa}
+                    variant="light"
+                    compact
+                    className="text-[11px] text-[#3E1E04] leading-snug font-body block"
+                  />
+                </div>
+                <div className="block pt-0.5">
+                  <TranslationToggle
+                    englishText={`Goal: ${activeUnitStoryHook.investigatorGoal}`}
+                    tamilText={
+                      activeUnitStoryHook.investigatorGoalTa
+                        ? `இலக்கு: ${activeUnitStoryHook.investigatorGoalTa}`
+                        : undefined
+                    }
+                    variant="light"
+                    compact
+                    className="text-[10px] text-[#6A0DAD] font-bold leading-snug block"
+                  />
+                </div>
               </div>
 
-              {/* 3. Expeditions List with Syllabus Unit Attribution */}
-              <div>
+              {/* 3. Dynamic 12-Subject & Topic Browser */}
+              <div onClick={(e) => e.stopPropagation()}>
                 <h3 className="font-fantasy-header-dark text-xs text-[#3E1E04] mb-1.5 flex items-center justify-between">
-                  <span>EXPEDITION CHAPTERS</span>
-                  <span className="text-[10px] text-[#6A0DAD]">Unit IV & V</span>
+                  <span>{selectedSubjectId === "ALL" ? "ALL 12 SYLLABUS SUBJECTS" : "TOPICS IN SUBJECT"}</span>
+                  {selectedSubjectId !== "ALL" && (
+                    <button
+                      onClick={() => {
+                        setSelectedSubjectId("ALL");
+                        setSelectedTopicId("ALL");
+                      }}
+                      className="text-[10px] font-bold text-[#6A0DAD] underline"
+                    >
+                      ← All Subjects
+                    </button>
+                  )}
                 </h3>
 
-                <div className="space-y-1.5">
-                  <div className="p-2 rounded-lg bg-[#FFFDF0] border-2 border-[#2ECC71] shadow-xs flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#2ECC71] shrink-0" />
-                      <div>
-                        <h4 className="font-bold text-xs text-[#1E8449] leading-tight">
-                          Indus Valley & Sangam Monarchs
-                        </h4>
-                        <p className="text-[10px] text-slate-600 font-semibold">
-                          Unit IV • Clause 1.1 • Mastered
-                        </p>
-                      </div>
-                    </div>
-                    <span className="text-xs font-black text-[#2ECC71]">100%</span>
-                  </div>
-
-                  <div className="p-2 rounded-lg bg-[#FFFDF0] border-2 border-[#FFD700] shadow-sm flex items-center justify-between ring-1 ring-[#FFD700]/50">
-                    <div className="flex items-center gap-2">
-                      <div className="w-4 h-4 rounded-full bg-[#FFD700] text-[#3E1E04] font-black text-[10px] flex items-center justify-center shrink-0 animate-pulse">
-                        2
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-xs text-[#3E1E04] leading-tight">
-                          Mauryas & Ashoka's Edicts
-                        </h4>
-                        <p className="text-[10px] text-[#6A0DAD] font-bold">
-                          Unit IV • Clause 2.1 • In Progress
-                        </p>
-                      </div>
-                    </div>
-                    <span className="text-xs font-black text-[#D49000]">65%</span>
-                  </div>
-
-                  <div className="p-2 rounded-lg bg-[#F8F1DD] border border-[#D1AC69] opacity-80 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Lock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                      <div>
-                        <h4 className="font-bold text-xs text-slate-700 leading-tight">
-                          Polity Peak: Preamble & Articles 12-35
-                        </h4>
-                        <p className="text-[10px] text-slate-500">Unit V • Requires &gt;80% Boss Score</p>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-bold text-slate-500">Locked</span>
-                  </div>
+                <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                  {selectedSubjectId === "ALL"
+                    ? (masterDb?.subjects || []).map((subj) => {
+                        const total = subj.topics.reduce((a, t) => a + t.questions.length, 0);
+                        const attempted = subj.topics.reduce(
+                          (a, t) =>
+                            a + t.questions.filter((q) => Boolean(state.questionHistory?.[q.id])).length,
+                          0
+                        );
+                        return (
+                          <button
+                            key={subj.id}
+                            onClick={() => {
+                              setSelectedSubjectId(subj.id);
+                              setSelectedTopicId("ALL");
+                              setAllowRevisit(false);
+                              const mappedRealm = SUBJECT_TO_REALM_MAP[subj.id]?.realmId;
+                              if (mappedRealm) setCurrentRealmId(mappedRealm);
+                            }}
+                            className="w-full p-2 rounded-lg bg-[#FFFDF0] border border-[#D1AC69] hover:border-[#6A0DAD] flex items-center justify-between text-left transition-all"
+                          >
+                            <div className="min-w-0 pr-2">
+                              <h4 className="font-bold text-xs text-[#3E1E04] truncate">{subj.name}</h4>
+                              <p className="text-[10px] text-slate-600">
+                                {subj.topics.length} topics • {attempted}/{total} attempted
+                              </p>
+                            </div>
+                            <span className="text-[10px] font-black text-[#6A0DAD] shrink-0">
+                              {total - attempted} unseen ›
+                            </span>
+                          </button>
+                        );
+                      })
+                    : (masterDb?.subjects.find((s) => s.id === selectedSubjectId)?.topics || []).map((topic) => {
+                        const total = topic.questions.length;
+                        const attempted = topic.questions.filter((q) =>
+                          Boolean(state.questionHistory?.[q.id])
+                        ).length;
+                        const isSel = selectedTopicId === topic.id;
+                        return (
+                          <button
+                            key={topic.id}
+                            onClick={() => {
+                              setSelectedTopicId(isSel ? "ALL" : topic.id);
+                              setAllowRevisit(false);
+                            }}
+                            className={`w-full p-2 rounded-lg border flex items-center justify-between text-left transition-all ${
+                              isSel
+                                ? "bg-[#FFFDF0] border-2 border-[#6A0DAD] shadow-sm"
+                                : "bg-[#FFFDF0] border-[#D1AC69] hover:border-[#6A0DAD]"
+                            }`}
+                          >
+                            <div className="min-w-0 pr-2">
+                              <h4 className="font-bold text-xs text-[#3E1E04] truncate">{topic.name}</h4>
+                              <p className="text-[10px] text-slate-600">
+                                {attempted}/{total} attempted
+                              </p>
+                            </div>
+                            <span className="text-[10px] font-black text-[#1E8449] shrink-0">
+                              {total - attempted} unseen
+                            </span>
+                          </button>
+                        );
+                      })}
                 </div>
               </div>
 
               {/* 4. Stats Summary */}
               <div className="p-2 rounded-lg bg-[#FFFDF0] border-2 border-[#D1AC69] flex items-center justify-around text-center">
                 <div>
-                  <p className="text-[9px] font-bold text-slate-500 uppercase">70% PYQ Policy</p>
-                  <p className="font-fantasy-header text-xs text-[#2ECC71]">100% Active</p>
+                  <p className="text-[9px] font-bold text-slate-500 uppercase">Pool Order</p>
+                  <p className="font-fantasy-header text-xs text-[#2ECC71]">Unseen First</p>
                 </div>
                 <div className="w-px h-7 bg-[#D1AC69]" />
                 <div>
@@ -1854,7 +2205,12 @@ export const TNPSCWizardGameInterface: React.FC = () => {
 
       {/* 2.5 Pillar 4: Metacognitive Post-Mortem Error Analysis Modal */}
       {postMortemModal && postMortemModal.isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in zoom-in-95">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={isTamil ? "வினாப் பிழை பகுப்பாய்வு & விளக்கம்" : "Trial Post-Mortem and Error Analysis"}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in zoom-in-95"
+        >
           <div className="ornate-frame max-w-lg w-full p-5 sm:p-6 text-left shadow-2xl bg-gradient-to-b from-[#2D084F] to-[#0F0320] border-2 border-red-500/80">
             <div className="ornate-corner-gem ornate-corner-tl" />
             <div className="ornate-corner-gem ornate-corner-tr" />
@@ -1960,6 +2316,149 @@ export const TNPSCWizardGameInterface: React.FC = () => {
             >
               <span>Acknowledge & Continue Quest</span>
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Dedicated 12-Subject Selection 2-column x 6-row Grid View Modal */}
+      {showSubjectGrid && (
+        <div
+          data-testid="subject-grid-modal"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md animate-in fade-in"
+        >
+          <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl bg-[#140428] border-2 border-[#FFD700]/70 shadow-2xl overflow-hidden">
+            {/* Header */}
+            <div className="px-5 py-3.5 bg-gradient-to-r from-[#200540] to-[#140428] border-b border-[#FFD700]/30 flex items-center justify-between">
+              <div>
+                <h2 className="text-base sm:text-lg font-black text-[#FFD700] flex items-center gap-2">
+                  <span>📚 All 12 TNPSC Syllabus Subjects</span>
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-[#FFD700]/20 text-[#FFD700] font-bold border border-[#FFD700]/40">
+                    {rawQuestionItems.length} Total Questions
+                  </span>
+                </h2>
+                <p className="text-[11px] sm:text-xs text-slate-300">
+                  Select any subject to immediately load its topics, practice questions, and active progress.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSubjectGrid(false)}
+                className="w-8 h-8 rounded-full bg-[#2A084E] hover:bg-[#3E0C72] text-[#FFD700] flex items-center justify-center border border-[#FFD700]/40 transition-colors"
+                aria-label="Close Subject Selection"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Content: 2-column x 6-row Desktop Grid (1-column on mobile) */}
+            <div className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+              <div className="flex items-center justify-between pb-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedSubjectId("ALL");
+                    setSelectedTopicId("ALL");
+                    setAllowRevisit(false);
+                    setShowSubjectGrid(false);
+                  }}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                    selectedSubjectId === "ALL"
+                      ? "bg-[#FFD700] text-[#1C053A] border-[#FFD700] shadow-md"
+                      : "bg-[#1E063B] text-slate-200 border-[#FFD700]/30 hover:border-[#FFD700]"
+                  }`}
+                >
+                  🌟 Practice Across All 12 Subjects ({rawQuestionItems.length} Qs)
+                </button>
+                <span className="text-[11px] text-amber-200/80 font-semibold">
+                  12 Curriculum Subjects
+                </span>
+              </div>
+
+              <div
+                data-testid="subject-grid-container"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+              >
+                {(masterDb?.subjects || []).map((subj, index) => {
+                  const isSelected = selectedSubjectId === subj.id;
+                  const totalQuestions = subj.topics.reduce((acc, t) => acc + (t.questions?.length || 0), 0);
+                  const totalTopics = subj.topics.length;
+                  
+                  // Calculate attempted count from context history
+                  let attemptedCount = 0;
+                  const history = state.questionHistory || {};
+                  subj.topics.forEach((t) => {
+                    (t.questions || []).forEach((q) => {
+                      if ((history[q.id]?.attemptCount ?? 0) > 0) attemptedCount++;
+                    });
+                  });
+
+                  return (
+                    <div
+                      key={subj.id}
+                      data-testid={`subject-grid-card-${subj.id}`}
+                      onClick={() => {
+                        setSelectedSubjectId(subj.id);
+                        setSelectedTopicId("ALL");
+                        setAllowRevisit(false);
+                        const mappedRealm = SUBJECT_TO_REALM_MAP[subj.id]?.realmId;
+                        if (mappedRealm) setCurrentRealmId(mappedRealm);
+                        setShowSubjectGrid(false);
+                      }}
+                      className={`cursor-pointer rounded-2xl p-3.5 border-2 transition-all flex flex-col justify-between gap-2.5 ${
+                        isSelected
+                          ? "bg-[#2A084E] border-[#FFD700] shadow-[0_0_15px_rgba(255,215,0,0.35)] ring-2 ring-[#FFD700]/50"
+                          : "bg-[#180430] border-purple-900/60 hover:border-[#FFD700]/70 hover:bg-[#200540]"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="w-6 h-6 rounded-lg bg-[#FFD700]/20 text-[#FFD700] text-xs font-black flex items-center justify-center border border-[#FFD700]/30">
+                            {index + 1}
+                          </span>
+                          <h3 className="text-xs sm:text-sm font-extrabold text-amber-100 leading-snug">
+                            {subj.name}
+                          </h3>
+                        </div>
+                        {isSelected && (
+                          <span className="shrink-0 text-[10px] font-black px-2 py-0.5 rounded-full bg-[#FFD700] text-[#140428]">
+                            SELECTED
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-1.5 text-center text-[10px] pt-1">
+                        <div className="bg-[#0F021D] rounded-lg p-1.5 border border-purple-900/40">
+                          <span className="block font-black text-[#FFD700] text-xs">{totalQuestions}</span>
+                          <span className="text-slate-400">Questions</span>
+                        </div>
+                        <div className="bg-[#0F021D] rounded-lg p-1.5 border border-purple-900/40">
+                          <span className="block font-black text-sky-300 text-xs">{totalTopics}</span>
+                          <span className="text-slate-400">Topics</span>
+                        </div>
+                        <div className="bg-[#0F021D] rounded-lg p-1.5 border border-purple-900/40">
+                          <span className="block font-black text-emerald-400 text-xs">{attemptedCount}</span>
+                          <span className="text-slate-400">Attempted</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Footer with direct link to practice builder */}
+            <div className="px-5 py-3 bg-[#100320] border-t border-[#FFD700]/20 flex items-center justify-between text-xs">
+              <span className="text-slate-400 text-[11px]">
+                Clicking any card immediately updates your practice arena.
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowSubjectGrid(false)}
+                className="px-4 py-1.5 rounded-xl bg-[#FFD700] text-[#140428] font-bold hover:brightness-110"
+              >
+                Close &amp; Return to Quest
+              </button>
+            </div>
           </div>
         </div>
       )}

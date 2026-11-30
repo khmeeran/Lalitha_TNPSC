@@ -42,10 +42,15 @@ export const PwaManager: React.FC = () => {
     }
 
     // 3. Listen for BeforeInstallPrompt event (Android / Chromium)
+    const hasDismissedPwa = localStorage.getItem("tnpsc_wizard_pwa_dismissed") === "1";
+    if (hasDismissedPwa) {
+      setDismissedInstall(true);
+    }
+
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e);
-      if (!isStandaloneMode) {
+      if (!isStandaloneMode && !hasDismissedPwa) {
         setIsInstallable(true);
       }
     };
@@ -106,13 +111,13 @@ export const PwaManager: React.FC = () => {
 
   return (
     <>
-      {/* 1. Install PWA Prompt Banner (Compact pill, never overlaps Quill or Questions) */}
+      {/* 1. Install PWA Prompt Banner (In-flow page footer bar — NEVER floats over headers, option buttons, bottom dock, or Dev Reset) */}
       {isInstallable && !isStandalone && !dismissedInstall && (
         <aside
           role="complementary"
           aria-label="Application Installation"
           data-testid="pwa-install-banner"
-          className="fixed bottom-3 left-3 right-18 sm:left-auto sm:right-20 sm:w-auto z-40 px-3 py-2 rounded-2xl bg-slate-950/95 border border-amber-400/80 shadow-2xl backdrop-blur-md flex items-center justify-between gap-2.5 animate-in fade-in slide-in-from-bottom-4 duration-300"
+          className="w-full py-1.5 px-3 bg-slate-950/95 border-t border-amber-500/40 flex items-center justify-center gap-3 text-xs"
         >
           <div className="flex items-center gap-2 min-w-0">
             <span className="text-base shrink-0">⚡</span>
@@ -124,13 +129,18 @@ export const PwaManager: React.FC = () => {
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={handleInstallClick}
-              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/30 active:scale-95 transition-all"
+              className="px-3 py-1 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/30 active:scale-95 transition-all"
             >
               <Download className="w-3.5 h-3.5 text-slate-950" />
               <span>Install</span>
             </button>
             <button
-              onClick={() => setDismissedInstall(true)}
+              onClick={() => {
+                setDismissedInstall(true);
+                try {
+                  localStorage.setItem("tnpsc_wizard_pwa_dismissed", "1");
+                } catch {}
+              }}
               className="p-1 rounded-lg text-slate-400 hover:text-white transition-colors"
               aria-label="Dismiss install banner"
             >

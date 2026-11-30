@@ -146,7 +146,7 @@ export function computeQueueStats(
   }
 
   const total = cards.length;
-  const retention = total > 0 ? Math.round((matureCount / total) * 100) : 85;
+  const retention = total > 0 ? Math.round((matureCount / total) * 100) : 0;
 
   return {
     cardsDueTodayCount: Math.min(10, dueCount),

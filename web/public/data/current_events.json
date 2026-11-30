@@ -1,0 +1,584 @@
+{
+  "id": "current_events",
+  "name": "Current Events",
+  "syllabus_unit": "UNIT_II",
+  "topics": [
+    {
+      "id": "national_state_affairs",
+      "name": "National & Tamil Nadu Policy Landmarks",
+      "questions": [
+        {
+          "id": "ACQ_GENE_1688",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "national_state_affairs",
+          "topicName": "National & Tamil Nadu Policy Landmarks",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "To prevent elephant accidents on railway tracks, Indian Railways has introduced an advanced AI-based system called ________.",
+          "questionTa": "தண்டவாளங்களில் யானை விபத்துக்களைத் தடுக்க இந்திய ரயில்வே ________ என்ற அதி நவீன AI தொழில்நுட்பத்துடன் இயங்கும் முறையை அறிமுகப்படுத்தியுள்ளது.",
+          "options": [
+            "Hathi Port",
+            "Radio Galaxy",
+            "Gajraj Suraksha",
+            "Geoglyph Saver"
+          ],
+          "optionsTa": [
+            "ஹத்தி போர்ட்",
+            "ரேடியோ காலக்ஸி",
+            "கஜ்ராஜ் சுரக்ஷா",
+            "ஜியோக்ளிப் சேவர்"
+          ],
+          "correct_answer": 2,
+          "explanation": "'Gajraj Suraksha' is an Indian Railways system that uses optical-fibre sensors and artificial intelligence to detect elephant movement near tracks and alert loco pilots (first implemented in the Northeast Frontier Railway).",
+          "explanationTa": "'கஜ்ராஜ் சுரக்ஷா' என்பது இழை ஒளியியல் (optical fibre) உணரிகளும் செயற்கை நுண்ணறிவும் கொண்டு தண்டவாளத்தருகே யானைகளின் நடமாட்டத்தைக் கண்டறிந்து ரயில் ஓட்டுநர்களை எச்சரிக்கும் இந்திய ரயில்வேயின் அமைப்பு (வடகிழக்கு எல்லை ரயில்வேயில் முதலில் செயல்படுத்தப்பட்டது).",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-157)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Physics: Mechanics, Light & Electricity.",
+            "elimination_tip": "Check core facts in General Science (Physics: Mechanics, Light & Electricity)."
+          }
+        },
+        {
+          "id": "prac_ce_03",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "national_state_affairs",
+          "topicName": "National & Tamil Nadu Policy Landmarks",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Which Tamil writer and scholar received the Sahitya Akademi Award (Tamil) for the novel 'Neervali Padooum' (2023)?",
+          "questionTa": "2023-ஆம் ஆண்டிற்கான தமிழ் சாகித்ய அகாடமி விருதைப் பெற்ற 'நீர்வழிப் படூஉம்' நாவலின் ஆசிரியர் யார்?",
+          "options": [
+            "Imayam",
+            "Rajasekaran (Devibharathi)",
+            "S. Ramakrishnan",
+            "Ambai"
+          ],
+          "optionsTa": [
+            "இமையம்",
+            "தேவிபாரதி (இராஜசேகரன்)",
+            "எஸ். ராமகிருஷ்ணன்",
+            "அம்பை"
+          ],
+          "correct_answer": 1,
+          "explanation": "Devibharathi (Rajasekaran) won the 2023 Sahitya Akademi Award in Tamil for his novel 'Neervali Padooum'.",
+          "explanationTa": "தேவிபாரதி 'நீர்வழிப் படூஉம்' நாவலுக்காக 2023 சாகித்ய அகாடமி விருதைப் பெற்றார்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Sahitya Akademi Official Awards 2023",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'Imayam' does not satisfy the concept tested here. Devibharathi (Rajasekaran) won the 2023 Sahitya Akademi Award in Tamil for his novel 'Neervali Padooum'.",
+            "2": "Option 'S. Ramakrishnan' does not satisfy the concept tested here. Devibharathi (Rajasekaran) won the 2023 Sahitya Akademi Award in Tamil for his novel 'Neervali Padooum'.",
+            "3": "Option 'Ambai' does not satisfy the concept tested here. Devibharathi (Rajasekaran) won the 2023 Sahitya Akademi Award in Tamil for his novel 'Neervali Padooum'."
+          },
+          "lastVerifiedDate": "2026-11-29"
+        },
+        {
+          "id": "prac_ce_04",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "national_state_affairs",
+          "topicName": "National & Tamil Nadu Policy Landmarks",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Which Tamil Nadu initiative focuses on equipping college and school students with industry-ready employable skills and career guidance?",
+          "questionTa": "தமிழ்நாடு அரசின் எந்தத் திட்டம் மாணவர்களுக்குத் திறன் மேம்பாடு மற்றும் வேலைவாய்ப்புப் பயிற்சிகளை வழங்குகிறது?",
+          "options": [
+            "Kalaignar Magalir Urimai Thittam",
+            "Naan Mudhalvan",
+            "Illam Thedi Kalvi",
+            "Makkalai Thedi Maruthuvam"
+          ],
+          "optionsTa": [
+            "கலைஞர் மகளிர் உரிமைத் திட்டம்",
+            "நான் முதல்வன்",
+            "இல்லம் தேடிக் கல்வி",
+            "மக்களைத் தேடி மருத்துவம்"
+          ],
+          "correct_answer": 1,
+          "explanation": "Launched by the TN Government, 'Naan Mudhalvan' provides skill development, language training, and competitive exam coaching.",
+          "explanationTa": "'நான் முதல்வன்' திட்டம் கல்லூரி மற்றும் பள்ளி மாணவர்களின் திறன் மேம்பாட்டிற்காகச் செயல்படுத்தப்படுகிறது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Government of Tamil Nadu Policy Note",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'Kalaignar Magalir Urimai Thittam' does not satisfy the concept tested here. Launched by the TN Government, 'Naan Mudhalvan' provides skill development, language training, and competitive exam coaching.",
+            "2": "Option 'Illam Thedi Kalvi' does not satisfy the concept tested here. Launched by the TN Government, 'Naan Mudhalvan' provides skill development, language training, and competitive exam coaching.",
+            "3": "Option 'Makkalai Thedi Maruthuvam' does not satisfy the concept tested here. Launched by the TN Government, 'Naan Mudhalvan' provides skill development, language training, and competitive exam coaching."
+          },
+          "lastVerifiedDate": "2026-11-29"
+        },
+        {
+          "id": "prac_ce_05",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "national_state_affairs",
+          "topicName": "National & Tamil Nadu Policy Landmarks",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Which institution replaced the Planning Commission of India and publishes the SDG India Index?",
+          "questionTa": "இந்தியத் திட்டக் குழுவிற்குப் பதிலாக அமைக்கப்பட்டு SDG India Index வெளியிடும் அமைப்பு எது?",
+          "options": [
+            "Finance Commission",
+            "NITI Aayog",
+            "Reserve Bank of India",
+            "National Development Council"
+          ],
+          "optionsTa": [
+            "நிதி ஆணையம்",
+            "நிதி ஆயோக்",
+            "இந்திய ரிசர்வ் வங்கி",
+            "தேசிய வளர்ச்சி மன்றம்"
+          ],
+          "correct_answer": 1,
+          "explanation": "NITI Aayog tracks Sustainable Development Goals across Indian states through the annual SDG India Index.",
+          "explanationTa": "நிதி ஆயோக் மாநிலங்களின் நிலையான வளர்ச்சி இலக்குகளை (SDG Index) மதிப்பிட்டு வெளியிடுகிறது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "NITI Aayog Official Report",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'Finance Commission' does not satisfy the concept tested here. NITI Aayog tracks Sustainable Development Goals across Indian states through the annual SDG India Index.",
+            "2": "Option 'Reserve Bank of India' does not satisfy the concept tested here. NITI Aayog tracks Sustainable Development Goals across Indian states through the annual SDG India Index.",
+            "3": "Option 'National Development Council' does not satisfy the concept tested here. NITI Aayog tracks Sustainable Development Goals across Indian states through the annual SDG India Index."
+          },
+          "lastVerifiedDate": "2026-11-29"
+        },
+        {
+          "id": "ACQ_CURR_1495",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "national_state_affairs",
+          "topicName": "National & Tamil Nadu Policy Landmarks",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "Who won the Jnanpith Award for the year 2021?",
+          "questionTa": "2021ஆம் ஆண்டிற்கான 'ஞானபீட விருதை' வென்றவர் யார்?",
+          "options": [
+            "Damodar Mauzo",
+            "Krishna Sobti",
+            "Amitav Ghosh",
+            "Nilmani Phookan"
+          ],
+          "optionsTa": [
+            "தாமோதர் மௌசோ",
+            "கிருஷ்ணா சோப்தி",
+            "அமிதவ் கோஷ்",
+            "நீல்மணி பூக்கன்"
+          ],
+          "correct_answer": 3,
+          "explanation": "The 56th Jnanpith Award, for 2021, went to Assamese poet Nilmani Phookan. The 57th award, for 2022, announced the same day (7 December 2021), went to Konkani writer Damodar Mauzo. Amitav Ghosh – 54th (2018). TNPSC's final answer key also gives 'D – Nilmani Phookan'.",
+          "explanationTa": "2021-ஆம் ஆண்டுக்கான 56-வது ஞானபீட விருது அசாமியக் கவிஞர் நீல்மணி பூக்கனுக்கு வழங்கப்பட்டது. அதே நாளில் (7 டிசம்பர் 2021) அறிவிக்கப்பட்ட 2022-ஆம் ஆண்டுக்கான 57-வது விருது கொங்கணி எழுத்தாளர் தாமோதர் மௌசோவுக்கு. அமிதவ் கோஷ் – 54-வது (2018). TNPSC இறுதி விடைக்குறிப்பும் 'D – நீல்மணி பூக்கன்' என்பதையே விடையாகக் கொண்டுள்ளது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-153)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around National & Tamil Nadu Policy Landmarks.",
+            "elimination_tip": "Check core facts in Current Events (National & Tamil Nadu Policy Landmarks)."
+          },
+          "lastVerifiedDate": "2026-11-29"
+        },
+        {
+          "id": "ACQ_CURR_1686",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "national_state_affairs",
+          "topicName": "National & Tamil Nadu Policy Landmarks",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "In which country was the 49th G7 summit (2023) held?",
+          "questionTa": "எந்த நாட்டில் (2023ஆம் ஆண்டு) 49-வது G7 உச்சி மாநாடு நடைபெற்றது?",
+          "options": [
+            "USA",
+            "South Africa",
+            "Brazil",
+            "Japan"
+          ],
+          "optionsTa": [
+            "அமெரிக்கா",
+            "தென்ஆப்பிரிக்கா",
+            "பிரேசில்",
+            "ஜப்பான்"
+          ],
+          "correct_answer": 3,
+          "explanation": "The 49th G7 summit was held at Hiroshima, Japan, on 19–21 May 2023. South Africa and Brazil are not G7 members.",
+          "explanationTa": "49-வது G7 உச்சி மாநாடு 2023 மே 19–21 அன்று ஜப்பானின் ஹிரோஷிமாவில் நடைபெற்றது. தென்ஆப்பிரிக்கா, பிரேசில் G7 உறுப்பினர்கள் அல்ல.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-155)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around National & Tamil Nadu Policy Landmarks.",
+            "elimination_tip": "Check core facts in Current Events (National & Tamil Nadu Policy Landmarks)."
+          },
+          "lastVerifiedDate": "2026-11-29"
+        },
+        {
+          "id": "ACQ_CURR_1695",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "national_state_affairs",
+          "topicName": "National & Tamil Nadu Policy Landmarks",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "On which day is 'Pravasi Bharatiya Divas' (Non-Resident Indians' Day) celebrated?",
+          "questionTa": "'வெளிநாடு வாழ் இந்தியர்கள் தினம்' (பிரவாசி பாரதிய திவஸ்) எந்த நாளில் கொண்டாடப்படுகிறது?",
+          "options": [
+            "November 9",
+            "December 9",
+            "January 9",
+            "February 9"
+          ],
+          "optionsTa": [
+            "நவம்பர்-9",
+            "டிசம்பர்-9",
+            "ஜனவரி-9",
+            "பிப்ரவரி-9"
+          ],
+          "correct_answer": 2,
+          "explanation": "Pravasi Bharatiya Divas is celebrated on 9 January every year (since 2003), marking Gandhiji's return to India from South Africa on 9 January 1915.",
+          "explanationTa": "1915 ஜனவரி 9 அன்று காந்தியடிகள் தென்னாப்பிரிக்காவிலிருந்து இந்தியா திரும்பியதன் நினைவாக ஒவ்வோர் ஆண்டும் ஜனவரி 9 பிரவாசி பாரதிய திவஸ் (வெளிநாடு வாழ் இந்தியர் தினம்) கொண்டாடப்படுகிறது (2003 முதல்).",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-165)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around National & Tamil Nadu Policy Landmarks.",
+            "elimination_tip": "Check core facts in Current Events (National & Tamil Nadu Policy Landmarks)."
+          },
+          "lastVerifiedDate": "2026-11-29"
+        },
+        {
+          "id": "ACQ_CURR_1831",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "national_state_affairs",
+          "topicName": "National & Tamil Nadu Policy Landmarks",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Which statements about the newly appointed Chief Election Commissioner of India are correct? (i) Gyanesh Kumar took charge as India's 26th Chief Election Commissioner on February 19, 2025. (ii) He became an IAS officer of the Kerala cadre in 1989. (iii) He has served as Secretary to the Kerala Government handling various departments.",
+          "questionTa": "புதியதாக பதவியேற்றுள்ள இந்திய தலைமைத் தேர்தல் ஆணையரைப் பற்றிய சரியான கூற்றுகளானது: (i) ஞானேஷ் குமார் பிப்ரவரி 19, 2025 அன்று இந்தியாவின் 26-வது தலைமைத் தேர்தல் ஆணையராகப் பொறுப்பேற்றார். (ii) அவர் 1989 ஆம் ஆண்டு இந்திய ஆட்சிப் பணியின் கேரள பிரிவு அதிகாரி ஆனார். (iii) கேரள அரசின் செயலாளராக பல்வேறு துறைகளைக் கையாளும் பொறுப்பை அவர் வகித்துள்ளார்.",
+          "options": [
+            "(i) only",
+            "(i) and (iii) only",
+            "(i) and (ii) only",
+            "(ii) and (iii) only"
+          ],
+          "optionsTa": [
+            "(i) மட்டும்",
+            "(i) மற்றும் (iii) மட்டும்",
+            "(i) மற்றும் (ii) மட்டும்",
+            "(ii) மற்றும் (iii) மட்டும்"
+          ],
+          "correct_answer": 1,
+          "explanation": "Gyanesh Kumar took charge as the 26th Chief Election Commissioner on 19 February 2025 (i correct); he served as Secretary of several departments in the Kerala Government (iii correct). He is a 1988-batch Kerala-cadre IAS officer — not 1989 (ii wrong).",
+          "explanationTa": "ஞானேஷ் குமார் 19 பிப்ரவரி 2025 அன்று 26-வது தலைமைத் தேர்தல் ஆணையராகப் பொறுப்பேற்றார் (i சரி); கேரள அரசில் பல துறைகளின் செயலாளராகப் பணியாற்றினார் (iii சரி). அவர் 1988 தொகுதி கேரளப் பிரிவு IAS அதிகாரி — 1989 அல்ல (ii தவறு).",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-133)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around National & Tamil Nadu Policy Landmarks.",
+            "elimination_tip": "Check core facts in Current Events (National & Tamil Nadu Policy Landmarks)."
+          },
+          "lastVerifiedDate": "2026-11-29"
+        },
+        {
+          "id": "ACQ_CURR_1871",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "national_state_affairs",
+          "topicName": "National & Tamil Nadu Policy Landmarks",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Match the President who presided over Republic Day with the chief guest who attended with them. (a) Droupadi Murmu – 1. Cyril Ramaphosa (b) A.P.J. Abdul Kalam – 2. Prabowo Subianto (c) Pranab Mukherjee – 3. Vladimir Putin (d) Ram Nath Kovind – 4. Barack Obama",
+          "questionTa": "குடியரசு தின விழாவிற்கு தலைமை வகித்தக் குடியரசுத் தலைவரையும் அவருடன் சிறப்பு விருந்தினராகக் கலந்து கொண்ட விருந்தினரையும் பொருத்திக் காட்டுக. (a) திரௌபதி முர்மு – 1. சிரில் ராமபோசா (b) ஏ.பி.ஜே. அப்துல்கலாம் – 2. பிரபோவா சுபியாண்டோ (c) பிரணாப் முகர்ஜி – 3. விளாடிமிர் புடின் (d) ராம் நாத் கோவிந்த் – 4. பராக் ஒபாமா",
+          "options": [
+            "(a)-1, (b)-4, (c)-3, (d)-2",
+            "(a)-2, (b)-3, (c)-4, (d)-1",
+            "(a)-3, (b)-4, (c)-1, (d)-2",
+            "(a)-4, (b)-2, (c)-3, (d)-1"
+          ],
+          "optionsTa": [
+            "(a)-1, (b)-4, (c)-3, (d)-2",
+            "(a)-2, (b)-3, (c)-4, (d)-1",
+            "(a)-3, (b)-4, (c)-1, (d)-2",
+            "(a)-4, (b)-2, (c)-3, (d)-1"
+          ],
+          "correct_answer": 1,
+          "explanation": "2025 – Indonesian President Prabowo Subianto (President Murmu); 2007 – Russian President Putin (Kalam); 2015 – US President Obama (Pranab Mukherjee); 2019 – South African President Cyril Ramaphosa (Ram Nath Kovind). Hence 2, 3, 4, 1.",
+          "explanationTa": "2025 – இந்தோனேசிய அதிபர் பிரபோவோ சுபியாண்டோ (குடியரசுத் தலைவர் முர்மு); 2007 – ரஷ்ய அதிபர் புடின் (கலாம்); 2015 – அமெரிக்க அதிபர் ஒபாமா (பிரணாப் முகர்ஜி); 2019 – தென்னாப்பிரிக்க அதிபர் சிரில் ராமபோசா (ராம்நாத் கோவிந்த்). எனவே 2, 3, 4, 1.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-182)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around National & Tamil Nadu Policy Landmarks.",
+            "elimination_tip": "Check core facts in Current Events (National & Tamil Nadu Policy Landmarks)."
+          },
+          "lastVerifiedDate": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "science_space_awards",
+      "name": "ISRO Space Missions, Awards & Summits",
+      "questions": [
+        {
+          "id": "ACQ_GENE_1825",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "science_space_awards",
+          "topicName": "ISRO Space Missions, Awards & Summits",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "The GSLV-F15 rocket was launched by ISRO on ________.",
+          "questionTa": "ISRO-வால் GSLV-F15 ராக்கெட் ஏவப்பட்ட தினம் ________.",
+          "options": [
+            "January 29, 2025",
+            "March 08, 2025",
+            "January 29, 2024",
+            "March 08, 2024"
+          ],
+          "optionsTa": [
+            "ஜனவரி 29, 2025",
+            "மார்ச் 08, 2025",
+            "ஜனவரி 29, 2024",
+            "மார்ச் 08, 2024"
+          ],
+          "correct_answer": 0,
+          "explanation": "GSLV-F15 was launched from Sriharikota on 29 January 2025 carrying the NVS-02 navigation satellite; it was the 100th launch from Sriharikota.",
+          "explanationTa": "GSLV-F15 ராக்கெட் 29 ஜனவரி 2025 அன்று ஸ்ரீஹரிகோட்டாவிலிருந்து NVS-02 வழிகாட்டு செயற்கைக்கோளுடன் ஏவப்பட்டது; இது ஸ்ரீஹரிகோட்டாவிலிருந்து நடைபெற்ற 100-ஆவது ஏவுதல் ஆகும்.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-125)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Physics: Mechanics, Light & Electricity.",
+            "elimination_tip": "Check core facts in General Science (Physics: Mechanics, Light & Electricity)."
+          }
+        },
+        {
+          "id": "ACQ_GENE_1849",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "science_space_awards",
+          "topicName": "ISRO Space Missions, Awards & Summits",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Choose the correct answer. Assertion [A]: Space MAITRI is a joint space mission between India and Australia. Reason [R]: Through this mission India intends to reduce the cost of access to space.",
+          "questionTa": "சரியான விடையைத் தேர்ந்தெடுக்கவும். கூற்று [A]: ஸ்பேஸ் MAITRI என்பது இந்தியா மற்றும் ஆஸ்திரேலியாவிற்கு இடையிலான கூட்டு விண்வெளி திட்டம். காரணம் [R]: இத்திட்டத்தின் மூலம் விண்வெளிக்கான அணுகல் செலவினை இந்தியா குறைக்க எண்ணுகிறது.",
+          "options": [
+            "Both [A] and [R] are true, and [R] is the correct explanation of [A]",
+            "Both [A] and [R] are true, but [R] is not the correct explanation of [A]",
+            "[A] is true, but [R] is false",
+            "[A] is false but [R] is true"
+          ],
+          "optionsTa": [
+            "[A] மற்றும் [R] சரியே, மேலும் [R] என்பது [A] விற்கான சரியான விளக்கமாகும்",
+            "[A] மற்றும் [R] சரி, ஆனால் [R] என்பது [A] விற்கான சரியான விளக்கம் அல்ல",
+            "[A] சரியே, ஆனால் [R] தவறு",
+            "[A] தவறு ஆனால் [R] சரி"
+          ],
+          "correct_answer": 2,
+          "explanation": "Space MAITRI (Mission for Australia-India's Technology, Research and Innovation) is a joint mission involving Australia's Space Machines Company and India's NSIL (SSLV launcher), among others — Assertion true. Its aim is to test space-debris management and space-sustainability technologies; 'India reducing the cost of access to space' is not its aim — so the Reason is false (answer key).",
+          "explanationTa": "ஸ்பேஸ் MAITRI (Mission for Australia-India's Technology, Research and Innovation) ஆஸ்திரேலியாவின் Space Machines Company, இந்தியாவின் NSIL (SSLV ஏவுகலம்) உள்ளிட்ட நிறுவனங்களின் கூட்டுத் திட்டம் — கூற்று சரி. அதன் நோக்கம் விண்வெளிக் குப்பை மேலாண்மை, விண்வெளி நிலைத்தன்மைத் தொழில்நுட்பங்களைச் சோதிப்பது; 'இந்தியா விண்வெளி அணுகல் செலவைக் குறைப்பது' அதன் நோக்கம் அல்ல — எனவே காரணம் தவறு (விடைக்குறிப்பு).",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-153)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Physics: Mechanics, Light & Electricity.",
+            "elimination_tip": "Check core facts in General Science (Physics: Mechanics, Light & Electricity)."
+          }
+        },
+        {
+          "id": "prac_ce_01",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "science_space_awards",
+          "topicName": "ISRO Space Missions, Awards & Summits",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "What is the name of the lander module of India's Chandrayaan-3 mission that achieved a soft landing near the Moon's south pole in August 2023?",
+          "questionTa": "2023 ஆகஸ்டில் நிலவின் தென் துருவத்திற்கு அருகே மென்மையாகத் தரையிறங்கிய சந்திரயான்-3 விண்கலத்தின் தரையிறங்கி (Lander) பெயர் என்ன?",
+          "options": [
+            "Pragyan",
+            "Vikram",
+            "Aditya",
+            "Gaganyaan"
+          ],
+          "optionsTa": [
+            "பிரக்யான்",
+            "விக்ரம்",
+            "ஆதித்யா",
+            "ககன்யான்"
+          ],
+          "correct_answer": 1,
+          "explanation": "The Chandrayaan-3 lander was named 'Vikram' (honoring Dr. Vikram Sarabhai) and carried the rover 'Pragyan'.",
+          "explanationTa": "சந்திரயான்-3 தரையிறங்கி 'விக்ரம்' என்றும், உலவு வாகனம் (Rover) 'பிரக்யான்' என்றும் பெயரிடப்பட்டன.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "ISRO Official Chandrayaan-3 Mission Dossier",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'Pragyan' does not satisfy the concept tested here. The Chandrayaan-3 lander was named 'Vikram' (honoring Dr. Vikram Sarabhai) and carried the rover 'Pragyan'.",
+            "2": "Option 'Aditya' does not satisfy the concept tested here. The Chandrayaan-3 lander was named 'Vikram' (honoring Dr. Vikram Sarabhai) and carried the rover 'Pragyan'.",
+            "3": "Option 'Gaganyaan' does not satisfy the concept tested here. The Chandrayaan-3 lander was named 'Vikram' (honoring Dr. Vikram Sarabhai) and carried the rover 'Pragyan'."
+          },
+          "lastVerifiedDate": "2026-11-29"
+        },
+        {
+          "id": "prac_ce_02",
+          "subjectId": "current_events",
+          "subjectName": "Current Events",
+          "topicId": "science_space_awards",
+          "topicName": "ISRO Space Missions, Awards & Summits",
+          "syllabus_unit": "UNIT_II",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "At which Lagrange point is India's solar observatory mission Aditya-L1 positioned to continuously observe the Sun?",
+          "questionTa": "சூரியனைத் தொடர்ந்து ஆய்வு செய்வதற்காக இந்தியாவின் ஆதித்யா-L1 விண்கலம் எந்த லெக்ராஞ்சி புள்ளியில் நிலைநிறுத்தப்பட்டுள்ளது?",
+          "options": [
+            "Sun-Earth L1 point",
+            "Sun-Earth L2 point",
+            "Earth-Moon L4 point",
+            "Sun-Earth L5 point"
+          ],
+          "optionsTa": [
+            "சூரியன்-பூமி L1 புள்ளி",
+            "சூரியன்-பூமி L2 புள்ளி",
+            "பூமி-நிலவு L4 புள்ளி",
+            "சூரியன்-பூமி L5 புள்ளி"
+          ],
+          "correct_answer": 0,
+          "explanation": "Aditya-L1 was placed in a halo orbit around the Sun-Earth Lagrange Point L1 (~1.5 million km from Earth) for uninterrupted solar observation.",
+          "explanationTa": "ஆதித்யா-L1 பூமியிலிருந்து சுமார் 15 லட்சம் கி.மீ தொலைவிலுள்ள சூரியன்-பூமி L1 புள்ளியில் நிலைநிறுத்தப்பட்டுள்ளது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "ISRO Official Aditya-L1 Mission Dossier",
+          "is_pyq": false,
+          "error_analysis": {
+            "1": "Option 'Sun-Earth L2 point' does not satisfy the concept tested here. Aditya-L1 was placed in a halo orbit around the Sun-Earth Lagrange Point L1 (~1.5 million km from Earth) for uninterrupted solar observation.",
+            "2": "Option 'Earth-Moon L4 point' does not satisfy the concept tested here. Aditya-L1 was placed in a halo orbit around the Sun-Earth Lagrange Point L1 (~1.5 million km from Earth) for uninterrupted solar observation.",
+            "3": "Option 'Sun-Earth L5 point' does not satisfy the concept tested here. Aditya-L1 was placed in a halo orbit around the Sun-Earth Lagrange Point L1 (~1.5 million km from Earth) for uninterrupted solar observation."
+          },
+          "lastVerifiedDate": "2026-11-29"
+        }
+      ]
+    }
+  ]
+}

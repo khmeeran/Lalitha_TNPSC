@@ -1,7 +1,8 @@
-// TNPSC Wizard PWA - Service Worker (Beta RC v1.0.1)
-// Offline caching for high-fantasy educational RPG assets, question banks, and audio
+// TNPSC Wizard PWA - Service Worker (Pilot Release v1.1.0)
+// Offline shell caching for static assets and local question bank JSONs.
+// Note: Live speech synthesis and browser reloads on unvisited routes still depend on initial cache population.
 
-const CACHE_NAME = "tnpsc-wizard-v1.0.4";
+const CACHE_NAME = "tnpsc-wizard-pilot-v1.1.0";
 
 const PRECACHE_RESOURCES = [
   "/",

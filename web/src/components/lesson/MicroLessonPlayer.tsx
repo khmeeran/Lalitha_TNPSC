@@ -44,6 +44,7 @@ export const MicroLessonPlayer: React.FC<MicroLessonPlayerProps> = ({ lesson }) 
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isAnswerVerified, setIsAnswerVerified] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
+  const [xpEarnedThisRun, setXpEarnedThisRun] = useState(0);
   const [showHint, setShowHint] = useState(false);
   const [activeGlossaryTerm, setActiveGlossaryTerm] = useState<string | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -97,25 +98,27 @@ export const MicroLessonPlayer: React.FC<MicroLessonPlayerProps> = ({ lesson }) 
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight" && activeStep < totalCards - 1 && (!isCheckpointCard || isAnswerVerified)) {
+      const canPassCheckpoint = !isCheckpointCard || (isAnswerVerified && isCorrect) || isAlreadyMastered;
+      if (e.key === "ArrowRight" && activeStep < totalCards - 1 && canPassCheckpoint) {
         handleNextStep();
       } else if (e.key === "ArrowLeft" && activeStep > 0) {
         handlePrevStep();
       } else if (e.key === "h" || e.key === "H") {
         if (isCheckpointCard) setShowHint((prev) => !prev);
-      } else if (["1", "2", "3", "4"].includes(e.key) && isCheckpointCard && !isAnswerVerified) {
+      } else if (["1", "2", "3", "4"].includes(e.key) && isCheckpointCard && !(isAnswerVerified && isCorrect)) {
         const optionMap: Record<string, string> = { "1": "A", "2": "B", "3": "C", "4": "D" };
-        setSelectedOption(optionMap[e.key]);
+        handleSelectOption(optionMap[e.key]);
       } else if (e.key === "Escape") {
         router.push("/realms");
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeStep, isCheckpointCard, isAnswerVerified, totalCards]);
+  }, [activeStep, isCheckpointCard, isAnswerVerified, isCorrect, isAlreadyMastered, totalCards]);
 
   const handleNextStep = () => {
     if (isActionDebouncedRef.current) return;
+    if (isCheckpointCard && !isCorrect && !isAlreadyMastered) return;
     if (activeStep < totalCards - 1) {
       isActionDebouncedRef.current = true;
       setActiveStep((prev) => prev + 1);
@@ -139,6 +142,9 @@ export const MicroLessonPlayer: React.FC<MicroLessonPlayerProps> = ({ lesson }) 
   const handleSelectOption = (optId: string) => {
     if (isAnswerVerified && isCorrect) return;
     setSelectedOption(optId);
+    if (isAnswerVerified && !isCorrect) {
+      setIsAnswerVerified(false);
+    }
   };
 
   const handleVerifyAnswer = () => {
@@ -148,7 +154,13 @@ export const MicroLessonPlayer: React.FC<MicroLessonPlayerProps> = ({ lesson }) 
     setIsAnswerVerified(true);
 
     if (correct) {
-      completeLesson(lesson.nodeId, lesson.xpRewardBase + lesson.xpRewardCheckpoint);
+      if (!isAlreadyMastered && xpEarnedThisRun === 0) {
+        const reward = lesson.xpRewardBase + lesson.xpRewardCheckpoint;
+        setXpEarnedThisRun(reward);
+        completeLesson(lesson.nodeId, reward);
+      } else {
+        completeLesson(lesson.nodeId, 0);
+      }
       playCoinSound();
       confetti({
         particleCount: 100,
@@ -212,8 +224,12 @@ export const MicroLessonPlayer: React.FC<MicroLessonPlayerProps> = ({ lesson }) 
               ← Atlas
             </Link>
             <div>
-              <div className="text-xs font-bold text-amber-200">Public Forum — Ashoka's Rock Edicts</div>
-              <div className="text-[10px] text-amber-400 font-serif italic">{lesson.subClause}</div>
+              <div className="text-xs font-bold text-amber-200">
+                {isTamil ? lesson.topicTitleTa : lesson.topicTitleEn}
+              </div>
+              <div className="text-[10px] text-amber-400 font-serif italic">
+                {isTamil ? lesson.realmNameTa : lesson.realmNameEn} • {lesson.subClause}
+              </div>
             </div>
           </div>
 
@@ -480,11 +496,13 @@ export const MicroLessonPlayer: React.FC<MicroLessonPlayerProps> = ({ lesson }) 
                       ) : (
                         <>
                           <RotateCcw className="w-4 h-4 text-red-400" />
-                          <span>Let's Try Again!</span>
+                          <span>Not quite right — select the correct option and verify again to unlock completion.</span>
                         </>
                       )}
                     </div>
-                    <p className="leading-relaxed font-sans">{currentCard.checkpoint.explanationEn || currentCard.checkpoint.explanationTa}</p>
+                    {isCorrect && (
+                      <p className="leading-relaxed font-sans">{currentCard.checkpoint.explanationEn || currentCard.checkpoint.explanationTa}</p>
+                    )}
                   </div>
                 )}
               </div>
@@ -509,10 +527,10 @@ export const MicroLessonPlayer: React.FC<MicroLessonPlayerProps> = ({ lesson }) 
                 <div className="max-w-md mx-auto grid grid-cols-2 gap-3 p-4 bg-slate-950 rounded-2xl border border-amber-600/40">
                   <div className="p-3 bg-slate-900 rounded-xl border border-amber-500/30 shadow-xs">
                     <span className="block text-2xl font-black text-amber-400">
-                      {isAlreadyMastered ? "+0 XP" : `+${lesson.xpRewardBase + lesson.xpRewardCheckpoint} XP`}
+                      {xpEarnedThisRun > 0 ? `+${xpEarnedThisRun} XP` : isAlreadyMastered ? "+0 XP" : `+${lesson.xpRewardBase + lesson.xpRewardCheckpoint} XP`}
                     </span>
                     <span className="text-[11px] font-bold text-slate-400">
-                      {isAlreadyMastered ? "Replay (0 XP)" : "Academic Reward"}
+                      {xpEarnedThisRun > 0 ? "Academic Reward" : isAlreadyMastered ? "Already Mastered (0 XP)" : "Academic Reward"}
                     </span>
                   </div>
 
@@ -548,7 +566,7 @@ export const MicroLessonPlayer: React.FC<MicroLessonPlayerProps> = ({ lesson }) 
               <span>‹ Prev</span>
             </button>
 
-            {isCheckpointCard && !isAnswerVerified && (
+            {isCheckpointCard && (!isAnswerVerified || !isCorrect) && (
               <button
                 onClick={() => setShowHint(!showHint)}
                 className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-950/60 border border-amber-600/40 text-amber-300 hover:bg-amber-900/60 transition-colors"
@@ -559,17 +577,17 @@ export const MicroLessonPlayer: React.FC<MicroLessonPlayerProps> = ({ lesson }) 
               </button>
             )}
 
-            {isCheckpointCard && !isAnswerVerified ? (
+            {isCheckpointCard && (!isAnswerVerified || (!isCorrect && !isAlreadyMastered)) ? (
               <button
                 onClick={handleVerifyAnswer}
-                disabled={!selectedOption}
+                disabled={!selectedOption || isAnswerVerified}
                 className={`flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-lg transition-all ${
-                  selectedOption
+                  selectedOption && !isAnswerVerified
                     ? "bg-amber-500 hover:bg-amber-400 text-slate-950 active:scale-95 font-black shadow-amber-500/20"
                     : "bg-slate-800 text-slate-500 cursor-not-allowed"
                 }`}
               >
-                <span>Verify</span>
+                <span>{isAnswerVerified && !isCorrect ? "Pick Another Option" : "Verify"}</span>
                 <CheckCircle2 className="w-4 h-4" />
               </button>
             ) : isVictoryCard ? (

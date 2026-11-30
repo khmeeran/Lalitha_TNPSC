@@ -1,125 +1,79 @@
 {
   "id": "tamil_nadu_heritage",
-  "name": "Tamil Nadu History and Heritage",
+  "name": "Tamil Nadu History, Culture & Heritage",
+  "syllabus_unit": "UNIT_VIII",
   "topics": [
     {
       "id": "sangam_literature",
       "name": "Sangam Literature & Ancient Polity",
       "questions": [
         {
-          "id": "q_0369",
-          "year": 2022,
-          "group": "Group 1",
-          "question": "The Keeladi archaeological excavations along the Vaigai river basin have proven that the Sangam Age dates back to",
-          "options": [
-            "6th Century BCE",
-            "1st Century CE",
-            "3rd Century BCE",
-            "10th Century BCE"
-          ],
-          "correct_answer": 0,
-          "explanation": "Carbon-dating results from Beta Analytic (USA) pushed the antiquity of Keeladi urban settlement to 6th Century BCE (580 BCE).",
-          "difficulty": "G4",
-          "source": "PYQ_2022_G1",
-          "is_pyq": true,
-          "syllabus_unit": "UNIT_VIII"
-        },
-        {
-          "id": "q_0370",
-          "year": 2024,
-          "group": "Group 2",
-          "question": "Thirukkural is structured into three main divisions (Paal). What are they?",
-          "options": [
-            "Aram (Virtue), Porul (Wealth), Inbam (Love)",
-            "Aram (Virtue), Veedu (Salvation), Porul (Wealth)",
-            "Neethi (Justice), Kodai (Charity), Veeram (Valour)",
-            "Thavam (Penance), Inbam (Love), Ozhukkam (Conduct)"
-          ],
-          "correct_answer": 0,
-          "explanation": "Thiruvalluvar organized Thirukkural into 1330 couplets across Aram (38 chapters), Porul (70 chapters), and Inbam (25 chapters).",
-          "difficulty": "G2",
-          "source": "PYQ_2024_G2",
-          "is_pyq": true,
-          "syllabus_unit": "UNIT_VIII"
-        },
-        {
           "id": "q_tam_g1_01",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "sangam_literature",
+          "topicName": "Sangam Literature & Ancient Polity",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1"
+          ],
           "year": 2022,
           "group": "Group 1",
           "question": "Consider the following statements regarding the Sangam Tinai (physiographic landscapes) framework:\nI. Kurinji represents the mountainous landscape with hunting and gathering, presided over by Murugan (Seyon).\nII. Mullai represents pastoral forest tracts associated with cattle rearing, presided over by Mayon (Vishnu).\nIII. Marutham represents fertile agrarian plains associated with paddy cultivation, presided over by Vendan (Indra).\nIV. Neythal represents coastal seaboard regions associated with fishing and salt-making, presided over by Varunan.\nWhich of the statements given above are correct?",
+          "questionTa": "சங்கம் தினை (இயற்பியல் நிலப்பரப்புகள்) கட்டமைப்பைப் பற்றிய பின்வரும் அறிக்கைகளைக் கவனியுங்கள்:\nI. குறிஞ்சி மலை நிலப்பரப்பை வேட்டையாடுதல் மற்றும் சேகரிப்பது ஆகியவற்றைக் குறிக்கிறது, முருகன் (சேயோன்) தலைமையில்.\nII. முல்லை மாயோன் (விஷ்ணு) தலைமையில் கால்நடை வளர்ப்புடன் தொடர்புடைய மேய்ச்சல் காடுகளைக் குறிக்கிறது.\nIII. மருதம் என்பது வேந்தன் (இந்திரன்) தலைமையில் நெல் சாகுபடியுடன் தொடர்புடைய வளமான விவசாய சமவெளிகளைக் குறிக்கிறது.\nIV. நெய்தல் என்பது வருணன் தலைமையில் மீன்பிடித்தல் மற்றும் உப்பு தயாரித்தல் ஆகியவற்றுடன் தொடர்புடைய கடலோர கடலோரப் பகுதிகளைக் குறிக்கிறது.\nமேலே கொடுக்கப்பட்ட கூற்றுகளில் எது சரியானது?",
           "options": [
             "I and III only",
             "II and IV only",
             "I, II and III only",
             "I, II, III and IV"
           ],
+          "optionsTa": [
+            "I மற்றும் III மட்டுமே",
+            "II மற்றும் IV மட்டுமே",
+            "I, II மற்றும் III மட்டுமே",
+            "I, II, III மற்றும் IV"
+          ],
           "correct_answer": 3,
           "explanation": "According to Tolkappiyam Porulatikaram, the five-fold ecological landscape (Aintinai) and their presiding deities are perfectly represented in all four statements.",
+          "explanationTa": "தொல்காப்பியம் பொருளதிகாரத்தின்படி, ஐந்திணை சூழலியல் நிலப்பரப்பும் (ஐந்திணை) அவற்றின் முதன்மை தெய்வங்களும் நான்கு கூற்றுகளிலும் மிகச்சரியாக குறிப்பிடப்பட்டுள்ளன.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
           "source": "PYQ_2022_G1",
-          "is_pyq": true,
-          "syllabus_unit": "UNIT_VIII",
-          "difficulty": "G1"
-        },
-        {
-          "id": "q_tam_g1_02",
-          "year": 2024,
-          "group": "Group 1",
-          "question": "Match List-I (Archaeological Sites in Tamil Nadu) with List-II (Major Findings / Significance):\nList-I:\n(a) Keeladi (Sivagangai)\n(b) Kodumanal (Erode)\n(c) Korkai (Thoothukudi)\n(d) Mayiladumparai (Krishnagiri)\nList-II:\n1. Ancient pearl fishery port of the Early Pandyas mentioned in Sangam literature and Greco-Roman records\n2. Industrial gem-cutting center, quartz beads, and iron smelting workshops\n3. Advanced brick structures, drainage channels, Tamil-Brahmi potsherds dated to 6th century BCE\n4. Iron Age artifacts carbon-dated to 2172 BCE establishing early iron usage in Tamil Nadu\nSelect the correct answer using the codes given below:\n(a) - (b) - (c) - (d)",
-          "options": [
-            "3 - 2 - 1 - 4",
-            "2 - 3 - 4 - 1",
-            "3 - 1 - 4 - 2",
-            "4 - 2 - 1 - 3"
-          ],
-          "correct_answer": 0,
-          "explanation": "Keeladi (Vaigai urban culture 6th c. BCE), Kodumanal (gem cutting/smelting), Korkai (Pandya pearl port), Mayiladumparai (earliest Iron Age date 2172 BCE).",
-          "source": "PYQ_2024_G1",
-          "is_pyq": true,
-          "syllabus_unit": "UNIT_VIII",
-          "difficulty": "G1"
-        },
-        {
-          "id": "q_tam_g1_03",
-          "year": 2021,
-          "group": "Group 1",
-          "question": "Assertion [A]: Thiruvalluvar in Thirukkural asserts that righteousness in governance (Sengonmai) requires an unbiased ruler who delivers justice without fear or favour.\nReason [R]: Thirukkural explicitly posits that the king's sceptre, rather than his royal spear or army, is the ultimate guardian of the realm's welfare.\nSelect the correct answer:",
-          "options": [
-            "Both [A] and [R] are true, and [R] is the correct explanation of [A]",
-            "Both [A] and [R] are true, but [R] is NOT the correct explanation of [A]",
-            "[A] is true, but [R] is false",
-            "[A] is false, but [R] is true"
-          ],
-          "correct_answer": 0,
-          "explanation": "Kural 546: 'Not spear gives king the victory, but sceptre swaying right.' Both assertion and reason correctly articulate Valluvar's doctrine of righteous governance.",
-          "source": "PYQ_2021_G1",
-          "is_pyq": true,
-          "syllabus_unit": "UNIT_VIII",
-          "difficulty": "G1"
-        },
-        {
-          "id": "q_tam_g1_04",
-          "year": 2022,
-          "group": "Group 1",
-          "question": "Consider the following statements regarding the Justice Party (South Indian Liberal Federation):\nI. It was established in 1916 by Dr. C. Natesa Mudaliar, Sir P. Theagaraya Chetty, and Dr. T.M. Nair.\nII. It published the English daily 'Justice' to champion the cause of the non-Brahmin majority.\nIII. The Justice Ministry passed the historic 1921 Communal Government Order introducing reservations in government services.\nIV. It established the Hindu Religious Endowments Board in 1926 to democratize temple administration.\nWhich of the statements given above are correct?",
-          "options": [
-            "I and II only",
-            "II and III only",
-            "I, III and IV only",
-            "I, II, III and IV"
-          ],
-          "correct_answer": 3,
-          "explanation": "All four statements represent verified foundational milestones of the Justice Party in colonial Madras Presidency.",
-          "source": "PYQ_2022_G1",
-          "is_pyq": true,
-          "syllabus_unit": "UNIT_VIII",
-          "difficulty": "G1"
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Selecting 'I and III only' is partially incomplete; it fails to account for the validated statement confirmed in: According to Tolkappiyam Porulatikaram, the five-fold ecological landscape (Aint.",
+            "1": "Selecting 'II and IV only' is partially incomplete; it fails to account for the validated statement confirmed in: According to Tolkappiyam Porulatikaram, the five-fold ecological landscape (Aint.",
+            "2": "Selecting 'I, II and III only' is partially incomplete; it fails to account for the validated statement confirmed in: According to Tolkappiyam Porulatikaram, the five-fold ecological landscape (Aint."
+          },
+          "error_analysisTa": {
+            "0": "'I மற்றும் III மட்டும்' என்பதைத் தேர்ந்தெடுப்பது பகுதி முழுமையடையாது; இது உறுதிப்படுத்தப்பட்ட உறுதிப்படுத்தப்பட்ட கூற்றைக் கணக்கிடத் தவறிவிட்டது: தொல்காப்பியம் பொருளதிகாரத்தின்படி, ஐந்து மடங்கு சூழலியல் நிலப்பரப்பு (Aint.",
+            "1": "'II மற்றும் IV மட்டும்' என்பதைத் தேர்ந்தெடுப்பது பகுதி முழுமையடையாது; இது உறுதிப்படுத்தப்பட்ட உறுதிப்படுத்தப்பட்ட கூற்றைக் கணக்கிடத் தவறிவிட்டது: தொல்காப்பியம் பொருளதிகாரத்தின்படி, ஐந்து மடங்கு சூழலியல் நிலப்பரப்பு (Aint.",
+            "2": "'I, II மற்றும் III மட்டும்' என்பதைத் தேர்ந்தெடுப்பது பகுதி முழுமையடையாது; இது உறுதிப்படுத்தப்பட்ட உறுதிப்படுத்தப்பட்ட கூற்றைக் கணக்கிடத் தவறிவிட்டது: தொல்காப்பியம் பொருளதிகாரத்தின்படி, ஐந்து மடங்கு சூழலியல் நிலப்பரப்பு (Aint."
+          }
         },
         {
           "id": "q_tam_g1_05",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "sangam_literature",
+          "topicName": "Sangam Literature & Ancient Polity",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1"
+          ],
           "year": 2024,
           "group": "Group 1",
           "question": "Match List-I (Ancient Tamil Epics / Literature) with List-II (Authors / Creators):\nList-I:\n(a) Silappadikaram\n(b) Manimekalai\n(c) Civaka Cintamani\n(d) Kundalakesi\nList-II:\n1. Seethalai Sathanar\n2. Ilango Adigal\n3. Nagakuthanaar\n4. Tirutakkatevar\nChoose the correct code:\n(a) - (b) - (c) - (d)",
+          "questionTa": "பட்டியல்-Iஐ (பண்டைய தமிழ் காவியங்கள் / இலக்கியம்) பட்டியல்-II (ஆசிரியர்கள் / படைப்பாளிகள்) உடன் பொருத்தவும்:\nபட்டியல்-I:\n(அ) சிலப்பதிகாரம்\n(ஆ) மணிமேகலை\n(இ) சீவக சிந்தாமணி\n(ஈ) குண்டலகேசி\nபட்டியல்-II:\n1. சீத்தலை சாத்தனார்\n2. இளங்கோ அடிகள்\n3. நாககுத்தனார்\n4. திருத்தக்கதேவர்\nசரியான குறியீட்டைத் தேர்ந்தெடுக்கவும்:\n(a) - (b) - (c) - (d)",
           "options": [
+            "2 - 1 - 4 - 3",
+            "1 - 2 - 3 - 4",
+            "2 - 4 - 1 - 3",
+            "4 - 1 - 2 - 3"
+          ],
+          "optionsTa": [
             "2 - 1 - 4 - 3",
             "1 - 2 - 3 - 4",
             "2 - 4 - 1 - 3",
@@ -127,64 +81,2785 @@
           ],
           "correct_answer": 0,
           "explanation": "Silappadikaram by Ilango Adigal; Manimekalai by Seethalai Sathanar; Civaka Cintamani by Tirutakkatevar; Kundalakesi by Nagakuthanaar.",
+          "explanationTa": "இளங்கோ அடிகளின் சிலப்பதிகாரம்; சீத்தலை சாத்தனார் மணிமேகலை; திருத்தக்கதேவரின் சீவக சிந்தாமணி; நாககுத்தனாரால் குண்டலகேசி.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
           "source": "PYQ_2024_G1",
-          "is_pyq": true,
+          "is_pyq": false,
+          "error_analysis": {
+            "1": "The figure 1 - 2 - 3 - 4 is a distractor resulting from omitting intermediate simplification steps required in Silappadikaram by Ilango Adigal; Manimekalai by Seethalai Sathanar; Civaka .",
+            "2": "The figure 2 - 4 - 1 - 3 is a distractor resulting from omitting intermediate simplification steps required in Silappadikaram by Ilango Adigal; Manimekalai by Seethalai Sathanar; Civaka .",
+            "3": "The figure 4 - 1 - 2 - 3 is a distractor resulting from omitting intermediate simplification steps required in Silappadikaram by Ilango Adigal; Manimekalai by Seethalai Sathanar; Civaka ."
+          },
+          "error_analysisTa": {
+            "1": "படம் 1 - 2 - 3 - 4 என்பது இளங்கோ அடிகளால் சிலப்பதிகாரத்தில் தேவைப்படும் இடைநிலை எளிமைப்படுத்தல் படிகளைத் தவிர்ப்பதன் விளைவாக ஏற்படும் ஒரு திசைதிருப்பல் ஆகும்; சீத்தலை சாத்தனார் மணிமேகலை; சீவக .",
+            "2": "படம் 2 - 4 - 1 - 3 என்பது இளங்கோ அடிகளால் சிலப்பதிகாரத்தில் தேவைப்படும் இடைநிலை எளிமைப்படுத்தல் படிகளைத் தவிர்ப்பதன் விளைவாக ஏற்படும் ஒரு திசைதிருப்பல் ஆகும்; சீத்தலை சாத்தனார் மணிமேகலை; சீவக .",
+            "3": "படம் 4 - 1 - 2 - 3 என்பது இளங்கோ அடிகள் சிலப்பதிகாரத்தில் தேவைப்படும் இடைநிலை எளிமைப்படுத்தல் படிகளைத் தவிர்த்துவிட்டதால் விளைந்த ஒரு திசைதிருப்பல் ஆகும்; சீத்தலை சாத்தனார் மணிமேகலை; சீவக ."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1325",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "sangam_literature",
+          "topicName": "Sangam Literature & Ancient Polity",
           "syllabus_unit": "UNIT_VIII",
-          "difficulty": "G1"
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "The oldest extant grammar work in Tamil is",
+          "questionTa": "இன்று கிடைக்கும் தமிழ் நூல்களுள் மிகப் பழமையான இலக்கண நூல்",
+          "options": [
+            "Nannool",
+            "Tolkappiyam",
+            "Yapparungalak Karigai",
+            "Thandiyalangaram"
+          ],
+          "optionsTa": [
+            "நன்னூல்",
+            "தொல்காப்பியம்",
+            "யாப்பருங்கலக் காரிகை",
+            "தண்டியலங்காரம்"
+          ],
+          "correct_answer": 1,
+          "explanation": "Tolkappiyam by Tolkappiyar is the oldest Tamil grammar available today (three sections: Ezhuthu, Sol, Porul). Nannool – Pavanandhi Munivar (later); Yapparungalak Karigai – Amithasagarar; Thandiyalangaram – Thandi.",
+          "explanationTa": "தொல்காப்பியர் இயற்றிய தொல்காப்பியமே இன்று கிடைக்கும் மிகப் பழமையான தமிழ் இலக்கண நூல் (எழுத்து, சொல், பொருள் என மூன்று அதிகாரங்கள்). நன்னூல் – பவணந்தி முனிவர் (பிற்காலம்); யாப்பருங்கலக் காரிகை – அமிதசாகரர்; தண்டியலங்காரம் – தண்டி.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1533)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Sangam Literature & Ancient Polity.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Sangam Literature & Ancient Polity)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1326",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "sangam_literature",
+          "topicName": "Sangam Literature & Ancient Polity",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "The author of the epic Manimekalai is",
+          "questionTa": "மணிமேகலை காப்பியத்தை இயற்றியவர்",
+          "options": [
+            "Ilango Adigal",
+            "Thiruthakkadevar",
+            "Seethalai Sathanar",
+            "Kambar"
+          ],
+          "optionsTa": [
+            "இளங்கோவடிகள்",
+            "திருத்தக்கதேவர்",
+            "சீத்தலைச் சாத்தனார்",
+            "கம்பர்"
+          ],
+          "correct_answer": 2,
+          "explanation": "Manimekalai – Seethalai Sathanar. Silappathikaram – Ilango Adigal; Seevaka Sinthamani – Thiruthakkadevar; Kambaramayanam – Kambar. Silappathikaram and Manimekalai are called the 'twin epics'.",
+          "explanationTa": "மணிமேகலை – சீத்தலைச் சாத்தனார். சிலப்பதிகாரம் – இளங்கோவடிகள்; சீவக சிந்தாமணி – திருத்தக்கதேவர்; கம்பராமாயணம் – கம்பர். சிலப்பதிகாரமும் மணிமேகலையும் 'இரட்டைக் காப்பியங்கள்' எனப்படும்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1534)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Sangam Literature & Ancient Polity.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Sangam Literature & Ancient Polity)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1327",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "sangam_literature",
+          "topicName": "Sangam Literature & Ancient Polity",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "Which of these is NOT one of the Five Great Epics (Aimperumkappiyangal)?",
+          "questionTa": "ஐம்பெருங்காப்பியங்களுள் இடம்பெறாத நூல்",
+          "options": [
+            "Seevaka Sinthamani",
+            "Valayapathi",
+            "Kundalakesi",
+            "Perungathai"
+          ],
+          "optionsTa": [
+            "சீவக சிந்தாமணி",
+            "வளையாபதி",
+            "குண்டலகேசி",
+            "பெருங்கதை"
+          ],
+          "correct_answer": 3,
+          "explanation": "The Five Great Epics are Silappathikaram, Manimekalai, Seevaka Sinthamani, Valayapathi and Kundalakesi. Perungathai (by Konguvelir) is not among them.",
+          "explanationTa": "ஐம்பெருங்காப்பியங்கள்: சிலப்பதிகாரம், மணிமேகலை, சீவக சிந்தாமணி, வளையாபதி, குண்டலகேசி. பெருங்கதை (கொங்குவேளிர்) இவற்றுள் இல்லை.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1535)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Sangam Literature & Ancient Polity.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Sangam Literature & Ancient Polity)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1328",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "sangam_literature",
+          "topicName": "Sangam Literature & Ancient Polity",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "'Periya Puranam' (Thiruthondar Puranam) was written by",
+          "questionTa": "'பெரியபுராணம்' (திருத்தொண்டர் புராணம்) இயற்றியவர்",
+          "options": [
+            "Sekkizhar",
+            "Nambiyandar Nambi",
+            "Manikkavasagar",
+            "Sundarar"
+          ],
+          "optionsTa": [
+            "சேக்கிழார்",
+            "நம்பியாண்டார் நம்பி",
+            "மாணிக்கவாசகர்",
+            "சுந்தரர்"
+          ],
+          "correct_answer": 0,
+          "explanation": "Periya Puranam, the lives of the 63 Nayanmars, was written by Sekkizhar (time of Kulothunga Chola II). Nambiyandar Nambi compiled the Thirumurai; Thiruvasagam – Manikkavasagar.",
+          "explanationTa": "அறுபத்து மூன்று நாயன்மார்களின் வரலாற்றைக் கூறும் பெரியபுராணத்தை இயற்றியவர் சேக்கிழார் (இரண்டாம் குலோத்துங்கச் சோழன் காலம்). திருமுறைகளைத் தொகுத்தவர் நம்பியாண்டார் நம்பி; திருவாசகம் – மாணிக்கவாசகர்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1536)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Sangam Literature & Ancient Polity.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Sangam Literature & Ancient Polity)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1439",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "sangam_literature",
+          "topicName": "Sangam Literature & Ancient Polity",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "Other countries where Tamil is an official language (or has government recognition), as per the textbook",
+          "questionTa": "தமிழ் ஆட்சி மொழியாகத் திகழும் (அல்லது அரசு அங்கீகாரம் பெற்ற) பிற நாடுகள் (பாடநூலின்படி)",
+          "options": [
+            "Sri Lanka, Singapore, Malaysia",
+            "Mauritius, Sri Lanka, Canada",
+            "Britain, Fiji Islands, Penang Island",
+            "Canada, Andaman, Malaysia"
+          ],
+          "optionsTa": [
+            "இலங்கை, சிங்கப்பூர், மலேசியா",
+            "மொரிசியசு, இலங்கை, கனடா",
+            "பிரிட்டன், பிஜித்தீவு, பினாங்குத்தீவு",
+            "கனடா, அந்தமான், மலேசியா"
+          ],
+          "correct_answer": 0,
+          "explanation": "Tamil is one of the official languages of Sri Lanka and Singapore; in Malaysia, Tamil-medium schools run with government recognition — the textbook names these three countries. Andaman is part of India; Tamil is not an official language in Canada or Britain.",
+          "explanationTa": "இலங்கையிலும் சிங்கப்பூரிலும் தமிழ் ஆட்சிமொழிகளுள் ஒன்று; மலேசியாவில் தமிழ்வழிப் பள்ளிகள் அரசு அங்கீகாரத்துடன் இயங்குகின்றன — பாடநூல் இம்மூன்று நாடுகளையும் குறிப்பிடுகிறது. அந்தமான் இந்தியாவின் பகுதி; கனடா, பிரிட்டனில் தமிழ் ஆட்சிமொழி அல்ல.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-091)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Sangam Literature & Ancient Polity.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Sangam Literature & Ancient Polity)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1530",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "sangam_literature",
+          "topicName": "Sangam Literature & Ancient Polity",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "Arrange the following languages by the year they received classical language status. 1. Sanskrit 2. Telugu 3. Malayalam 4. Tamil",
+          "questionTa": "கீழ்க்கண்ட மொழிகளை செம்மொழி தகுதிபெற்ற ஆண்டுகளின் அடிப்படையில் வரிசைப்படுத்துக. 1. சமஸ்கிருதம் 2. தெலுங்கு 3. மலையாளம் 4. தமிழ்",
+          "options": [
+            "2, 3, 4, 1",
+            "3, 1, 4, 2",
+            "4, 2, 3, 1",
+            "4, 1, 2, 3"
+          ],
+          "optionsTa": [
+            "2, 3, 4, 1",
+            "3, 1, 4, 2",
+            "4, 2, 3, 1",
+            "4, 1, 2, 3"
+          ],
+          "correct_answer": 3,
+          "explanation": "Tamil (2004) → Sanskrit (2005) → Telugu (with Kannada, 2008) → Malayalam (2013). Hence 4, 1, 2, 3.",
+          "explanationTa": "தமிழ் (2004) → சமஸ்கிருதம் (2005) → தெலுங்கு (கன்னடத்துடன், 2008) → மலையாளம் (2013). எனவே 4, 1, 2, 3.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-190)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Sangam Literature & Ancient Polity.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Sangam Literature & Ancient Polity)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1646",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "sangam_literature",
+          "topicName": "Sangam Literature & Ancient Polity",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "In which year did the Government of India declare Tamil as the first classical language?",
+          "questionTa": "எந்த ஆண்டு இந்திய அரசால் முதல் செம்மொழியாக தமிழ் மொழி அறிவிக்கப்பட்டது?",
+          "options": [
+            "2008",
+            "2010",
+            "2004",
+            "2002"
+          ],
+          "optionsTa": [
+            "2008",
+            "2010",
+            "2004",
+            "2002"
+          ],
+          "correct_answer": 2,
+          "explanation": "In October 2004 the Government of India declared Tamil the country's first classical language. Later Sanskrit (2005), Telugu and Kannada (2008), Malayalam (2013) and Odia (2014) received classical status.",
+          "explanationTa": "2004 அக்டோபரில் இந்திய அரசு தமிழை நாட்டின் முதல் செம்மொழியாக அறிவித்தது. அதன்பின் சமஸ்கிருதம் (2005), தெலுங்கு, கன்னடம் (2008), மலையாளம் (2013), ஒடியா (2014) ஆகியவை செம்மொழித் தகுதி பெற்றன.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-114)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Sangam Literature & Ancient Polity.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Sangam Literature & Ancient Polity)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1821",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "sangam_literature",
+          "topicName": "Sangam Literature & Ancient Polity",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Match the following: (a) Karaikkal Ammaiyar – 1. Thiruvanthathi (b) Andal – 2. Kachikalambagam (c) Aranganatha Mudaliyar – 3. Paavai songs (d) Cheraman Perumal Nayanar – 4. Mootha Thiruppathigangal",
+          "questionTa": "கீழ்க்கண்டவற்றைப் பொருத்துக: (a) காரைக்கால் அம்மையார் – 1. திருவந்தாதி (b) ஆண்டாள் – 2. கச்சிக்கலம்பகம் (c) அரங்கநாத முதலியார் – 3. பாவைப்பாட்டு (d) சேரமான் பெருமாள் நாயனார் – 4. மூத்ததிருப்பதிகங்கள்",
+          "options": [
+            "(a)-2, (b)-3, (c)-1, (d)-4",
+            "(a)-3, (b)-1, (c)-2, (d)-4",
+            "(a)-4, (b)-3, (c)-2, (d)-1",
+            "(a)-1, (b)-2, (c)-3, (d)-4"
+          ],
+          "optionsTa": [
+            "(a)-2, (b)-3, (c)-1, (d)-4",
+            "(a)-3, (b)-1, (c)-2, (d)-4",
+            "(a)-4, (b)-3, (c)-2, (d)-1",
+            "(a)-1, (b)-2, (c)-3, (d)-4"
+          ],
+          "correct_answer": 2,
+          "explanation": "Karaikkal Ammaiyar – Thiruvalangattu Mootha Thiruppathigangal (4); Andal – Thiruppavai (Paavai songs) (3); Aranganatha Mudaliyar – Kachikalambagam (2); Cheraman Perumal Nayanar – Andhathis such as Ponvannathu Andhathi (1). Hence 4, 3, 2, 1.",
+          "explanationTa": "காரைக்கால் அம்மையார் – திருவாலங்காட்டு மூத்த திருப்பதிகங்கள் (4); ஆண்டாள் – திருப்பாவை (பாவைப்பாட்டு) (3); அரங்கநாத முதலியார் – கச்சிக்கலம்பகம் (2); சேரமான் பெருமாள் நாயனார் – பொன்வண்ணத்து அந்தாதி முதலிய அந்தாதிகள் (1). எனவே 4, 3, 2, 1.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-120)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Sangam Literature & Ancient Polity.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Sangam Literature & Ancient Polity)."
+          }
         }
-      ],
-      "syllabus_unit": "UNIT_VIII"
+      ]
     },
     {
       "id": "archaeological_keeladi",
-      "name": "Archaeological Sites: Keeladi, Korkai & Kodumanal",
+      "name": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
       "questions": [
         {
-          "id": "q_0371",
+          "id": "q_0369",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
           "year": 2022,
           "group": "Group 1",
           "question": "The Keeladi archaeological excavations along the Vaigai river basin have proven that the Sangam Age dates back to",
+          "questionTa": "வைகை ஆற்றுப்படுகையில் உள்ள கீழடி தொல்லியல் அகழ்வாராய்ச்சி சங்க காலம் தொன்மையானது என்பதை நிரூபித்துள்ளது.",
           "options": [
             "6th Century BCE",
             "1st Century CE",
             "3rd Century BCE",
             "10th Century BCE"
           ],
+          "optionsTa": [
+            "6 ஆம் நூற்றாண்டு கி.மு",
+            "1 ஆம் நூற்றாண்டு CE",
+            "3ஆம் நூற்றாண்டு கி.மு",
+            "10ஆம் நூற்றாண்டு கி.மு"
+          ],
           "correct_answer": 0,
           "explanation": "Carbon-dating results from Beta Analytic (USA) pushed the antiquity of Keeladi urban settlement to 6th Century BCE (580 BCE).",
+          "explanationTa": "பீட்டா அனலிட்டிக் (அமெரிக்கா) இன் கார்பன்-டேட்டிங் முடிவுகள் கீழடி நகர்ப்புற குடியேற்றத்தின் தொன்மையை கிமு 6 ஆம் நூற்றாண்டுக்கு (கிமு 580) தள்ளியது.",
           "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
           "source": "PYQ_2022_G1",
-          "is_pyq": true,
-          "syllabus_unit": "UNIT_VIII"
+          "is_pyq": false,
+          "error_analysis": {
+            "1": "The figure 1st Century CE is a distractor resulting from omitting intermediate simplification steps required in Carbon-dating results from Beta Analytic (USA) pushed the antiquity of Keel.",
+            "2": "The figure 3rd Century BCE is a distractor resulting from omitting intermediate simplification steps required in Carbon-dating results from Beta Analytic (USA) pushed the antiquity of Keel.",
+            "3": "The figure 10th Century BCE is a distractor resulting from omitting intermediate simplification steps required in Carbon-dating results from Beta Analytic (USA) pushed the antiquity of Keel."
+          },
+          "error_analysisTa": {
+            "1": "1st Century CE என்ற எண்ணிக்கையானது, பீட்டா அனலிட்டிக் (USA) இன் கார்பன்-டேட்டிங் முடிவுகளில் தேவைப்படும் இடைநிலை எளிமைப்படுத்தல் படிகளைத் தவிர்ப்பதன் விளைவாக கீலின் பழங்காலத்தைத் தள்ளியது.",
+            "2": "3ஆம் நூற்றாண்டு BCE என்பது, பீட்டா அனலிட்டிக் (USA) இன் கார்பன்-டேட்டிங் முடிவுகளில் தேவைப்படும் இடைநிலை எளிமைப்படுத்தல் படிகளைத் தவிர்ப்பதன் விளைவாக கீலின் பழங்காலத்தைத் தள்ளியது.",
+            "3": "10 ஆம் நூற்றாண்டு BCE என்பது பீட்டா அனலிட்டிக் (அமெரிக்கா) இன் கார்பன்-டேட்டிங் முடிவுகளில் தேவைப்படும் இடைநிலை எளிமைப்படுத்தல் படிகளைத் தவிர்ப்பதன் விளைவாக கீலின் பழங்காலத்தைத் தள்ளியது."
+          }
+        },
+        {
+          "id": "q_tam_g1_02",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1"
+          ],
+          "year": 2024,
+          "group": "Group 1",
+          "question": "Match List-I (Archaeological Sites in Tamil Nadu) with List-II (Major Findings / Significance):\nList-I:\n(a) Keeladi (Sivagangai)\n(b) Kodumanal (Erode)\n(c) Korkai (Thoothukudi)\n(d) Mayiladumparai (Krishnagiri)\nList-II:\n1. Ancient pearl fishery port of the Early Pandyas mentioned in Sangam literature and Greco-Roman records\n2. Industrial gem-cutting center, quartz beads, and iron smelting workshops\n3. Advanced brick structures, drainage channels, Tamil-Brahmi potsherds dated to 6th century BCE\n4. Iron Age artifacts carbon-dated to 2172 BCE establishing early iron usage in Tamil Nadu\nSelect the correct answer using the codes given below:\n(a) - (b) - (c) - (d)",
+          "questionTa": "பட்டியல்-Iஐ (தமிழகத்தில் உள்ள தொல்லியல் தளங்கள்) பட்டியல்-II உடன் பொருத்தவும் (முக்கிய கண்டுபிடிப்புகள் / முக்கியத்துவம்):\nபட்டியல்-I:\n(அ) கீழடி (சிவகங்கை)\n(ஆ) கொடுமணல் (ஈரோடு)\n(இ) கொற்கை (தூத்துக்குடி)\n(ஈ) மயிலாடும்பாறை (கிருஷ்ணகிரி)\nபட்டியல்-II:\n1. சங்க இலக்கியம் மற்றும் கிரேக்க-ரோமன் பதிவுகளில் குறிப்பிடப்பட்டுள்ள ஆரம்பகால பாண்டியர்களின் பண்டைய முத்து மீன்பிடி துறைமுகம்\n2. தொழில்துறை ரத்தின வெட்டு மையம், குவார்ட்ஸ் மணிகள் மற்றும் இரும்பு உருக்கும் பட்டறைகள்\n3. மேம்பட்ட செங்கல் கட்டமைப்புகள், வடிகால் வழிகள், கிமு 6 ஆம் நூற்றாண்டு தேதியிட்ட தமிழ்-பிராமி பானை ஓடுகள்\n4. இரும்பு வயது கலைப்பொருட்கள் கார்பன் தேதியிட்ட 2172 BCE தமிழ்நாட்டில் ஆரம்பகால இரும்பு பயன்பாட்டை நிறுவியது\nகீழே கொடுக்கப்பட்டுள்ள குறியீடுகளைப் பயன்படுத்தி சரியான பதிலைத் தேர்ந்தெடுக்கவும்:\n(a) - (b) - (c) - (d)",
+          "options": [
+            "3 - 2 - 1 - 4",
+            "2 - 3 - 4 - 1",
+            "3 - 1 - 4 - 2",
+            "4 - 2 - 1 - 3"
+          ],
+          "optionsTa": [
+            "3 - 2 - 1 - 4",
+            "2 - 3 - 4 - 1",
+            "3 - 1 - 4 - 2",
+            "4 - 2 - 1 - 3"
+          ],
+          "correct_answer": 0,
+          "explanation": "Keeladi (Vaigai urban culture 6th c. BCE), Kodumanal (gem cutting/smelting), Korkai (Pandya pearl port), Mayiladumparai (earliest Iron Age date 2172 BCE).",
+          "explanationTa": "கீழடி (வைகை நகர்ப்புற கலாச்சாரம் கி.மு. 6வது சி. கி.மு.), கொடுமணல் (மாணிக்கம் வெட்டுதல்/உருகுதல்), கொற்கை (பாண்டிய முத்து துறைமுகம்), மயிலாடும்பாறை (ஆரம்ப இரும்புக் காலம் கி.மு. 2172).",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "PYQ_2024_G1",
+          "is_pyq": false,
+          "error_analysis": {
+            "1": "The figure 2 - 3 - 4 - 1 is a distractor resulting from omitting intermediate simplification steps required in Keeladi (Vaigai urban culture 6th c. BCE), Kodumanal (gem cutting/smelting).",
+            "2": "The figure 3 - 1 - 4 - 2 is a distractor resulting from omitting intermediate simplification steps required in Keeladi (Vaigai urban culture 6th c. BCE), Kodumanal (gem cutting/smelting).",
+            "3": "The figure 4 - 2 - 1 - 3 is a distractor resulting from omitting intermediate simplification steps required in Keeladi (Vaigai urban culture 6th c. BCE), Kodumanal (gem cutting/smelting)."
+          },
+          "error_analysisTa": {
+            "1": "உருவம் 2 - 3 - 4 - 1 என்பது கீழடியில் (வைகை நகர்ப்புற கலாச்சாரம் 6வது சி. கி.மு.), கொடுமணல் (மாணிக்கம் வெட்டுதல்/உருகுதல்) ஆகியவற்றில் தேவைப்படும் இடைநிலை எளிமைப்படுத்தல் படிகளைத் தவிர்ப்பதன் விளைவாக ஏற்படும் ஒரு திசைதிருப்பல் ஆகும்.",
+            "2": "உருவம் 3 - 1 - 4 - 2 என்பது கீழடியில் (வைகை நகர்ப்புற கலாச்சாரம் 6வது சி. கி.மு.), கொடுமணல் (மாணிக்கம் வெட்டுதல்/உருக்குதல்) ஆகியவற்றில் தேவைப்படும் இடைநிலை எளிமைப்படுத்தல் படிகளைத் தவிர்ப்பதன் விளைவாக ஏற்படும் திசைதிருப்பல் ஆகும்.",
+            "3": "படம் 4 - 2 - 1 - 3 என்பது கீழடியில் (வைகை நகர்ப்புற கலாச்சாரம் 6 ஆம் சி. கி.மு.), கொடுமணல் (மாணிக்கம் வெட்டுதல்/உருகுதல்) ஆகியவற்றில் தேவைப்படும் இடைநிலை எளிமைப்படுத்தல் படிகளைத் தவிர்ப்பதன் விளைவாக ஏற்படும் ஒரு திசைதிருப்பல் ஆகும்."
+          }
+        },
+        {
+          "id": "prac_tam_01",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Along the banks of which river is the Sangam-era archaeological site of Adichanallur (famous for urn burials) located?",
+          "questionTa": "முதுமக்கள் தாழிகளுக்குப் புகழ்பெற்ற ஆதிச்சநல்லூர் தொல்லியல் தளம் எந்த ஆற்றங்கரையில் அமைந்துள்ளது?",
+          "options": [
+            "Vaigai",
+            "Cauvery",
+            "Thamirabarani",
+            "Noyyal"
+          ],
+          "optionsTa": [
+            "வைகை",
+            "காவிரி",
+            "தாமிரபரணி",
+            "நொய்யல்"
+          ],
+          "correct_answer": 2,
+          "explanation": "Adichanallur in Thoothukudi district lies on the Thamirabarani river basin and is renowned for Iron Age megalithic urn burials.",
+          "explanationTa": "தூத்துக்குடி மாவட்டத்தில் உள்ள ஆதிச்சநல்லூர் தாமிரபரணி ஆற்றங்கரையில் அமைந்துள்ளது.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'Vaigai' does not satisfy the concept tested here. Adichanallur in Thoothukudi district lies on the Thamirabarani river basin and is renowned for Iron Age megalithic urn burials.",
+            "1": "Option 'Cauvery' does not satisfy the concept tested here. Adichanallur in Thoothukudi district lies on the Thamirabarani river basin and is renowned for Iron Age megalithic urn burials.",
+            "3": "Option 'Noyyal' does not satisfy the concept tested here. Adichanallur in Thoothukudi district lies on the Thamirabarani river basin and is renowned for Iron Age megalithic urn burials."
+          }
+        },
+        {
+          "id": "prac_tam_02",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Which ancient Sangam industrial and gem-bead manufacturing site lies in Erode district on the banks of the Noyyal river?",
+          "questionTa": "நொய்யல் ஆற்றங்கரையில் மணிகள் மற்றும் இரும்புத் தொழிலுக்குப் புகழ்பெற்ற சங்ககாலத் தொல்லியல் தளம் எது?",
+          "options": [
+            "Korkai",
+            "Kodumanal",
+            "Arikamedu",
+            "Alagankulam"
+          ],
+          "optionsTa": [
+            "கொற்கை",
+            "கொடுமணல்",
+            "அரிக்கமேடு",
+            "அழகன்குளம்"
+          ],
+          "correct_answer": 1,
+          "explanation": "Kodumanal (ancient Kodumanam mentioned in Pathitruppathu) was a major Chera bead-making and iron-smelting center on the Noyyal river.",
+          "explanationTa": "ஈரோடு மாவட்டம் நொய்யல் ஆற்றங்கரையிலுள்ள கொடுமணல் சங்ககாலத் தொழில் மையமாகும்.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'Korkai' does not satisfy the concept tested here. Kodumanal (ancient Kodumanam mentioned in Pathitruppathu) was a major Chera bead-making and iron-smelting center on the Noyyal river.",
+            "2": "Option 'Arikamedu' does not satisfy the concept tested here. Kodumanal (ancient Kodumanam mentioned in Pathitruppathu) was a major Chera bead-making and iron-smelting center on the Noyyal river.",
+            "3": "Option 'Alagankulam' does not satisfy the concept tested here. Kodumanal (ancient Kodumanam mentioned in Pathitruppathu) was a major Chera bead-making and iron-smelting center on the Noyyal river."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1319",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "The Adichanallur archaeological site is on the banks of which river?",
+          "questionTa": "ஆதிச்சநல்லூர் தொல்லியல் களம் எந்த ஆற்றின் கரையில் அமைந்துள்ளது?",
+          "options": [
+            "Vaigai",
+            "Thamirabarani",
+            "Kaveri",
+            "Palar"
+          ],
+          "optionsTa": [
+            "வைகை",
+            "தாமிரபரணி",
+            "காவிரி",
+            "பாலாறு"
+          ],
+          "correct_answer": 1,
+          "explanation": "Adichanallur is in Thoothukudi district on the banks of the Thamirabarani; burial urns (mudhumakkal thazhi) were found there. Keezhadi (Sivagangai district) is on the Vaigai.",
+          "explanationTa": "ஆதிச்சநல்லூர் தூத்துக்குடி மாவட்டத்தில் தாமிரபரணி ஆற்றின் கரையில் உள்ளது; இங்கு முதுமக்கள் தாழிகள் கண்டெடுக்கப்பட்டன. வைகைக் கரையில் உள்ளது கீழடி (சிவகங்கை மாவட்டம்).",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1527)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1320",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "Which archaeological site near Puducherry has yielded evidence of trade with the Romans?",
+          "questionTa": "ரோமானியர்களுடன் வணிகம் நடைபெற்றதற்கான சான்றுகள் கிடைத்த, புதுச்சேரி அருகே உள்ள தொல்லியல் களம்",
+          "options": [
+            "Arikamedu",
+            "Kodumanal",
+            "Uraiyur",
+            "Keezhadi"
+          ],
+          "optionsTa": [
+            "அரிக்கமேடு",
+            "கொடுமணல்",
+            "உறையூர்",
+            "கீழடி"
+          ],
+          "correct_answer": 0,
+          "explanation": "Arikamedu near Puducherry was an Indo-Roman trading port; Mortimer Wheeler excavated it in 1945 and found Roman (Arretine) pottery, beads and more. Kodumanal is in Erode district, Uraiyur in Tiruchirappalli and Keezhadi in Sivagangai district.",
+          "explanationTa": "புதுச்சேரி அருகே உள்ள அரிக்கமேடு ஒரு இந்தோ-ரோமானிய வணிகத் துறைமுகம்; 1945-இல் மார்டிமர் வீலர் இங்கு அகழாய்வு செய்து ரோமானிய மட்பாண்டங்கள் (அரிட்டைன்), மணிகள் முதலியவற்றைக் கண்டறிந்தார். கொடுமணல் ஈரோடு மாவட்டத்திலும், உறையூர் திருச்சியிலும், கீழடி சிவகங்கை மாவட்டத்திலும் உள்ளன.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1528)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1321",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "The famous port of the Sangam-age Cholas was",
+          "questionTa": "சங்க காலச் சோழர்களின் புகழ்பெற்ற துறைமுகம்",
+          "options": [
+            "Korkai",
+            "Musiri",
+            "Kaveripoompattinam (Puhar)",
+            "Thondi"
+          ],
+          "optionsTa": [
+            "கொற்கை",
+            "முசிறி",
+            "காவிரிப்பூம்பட்டினம் (புகார்)",
+            "தொண்டி"
+          ],
+          "correct_answer": 2,
+          "explanation": "The Chola port was Kaveripoompattinam (Puhar); their capital was Uraiyur. Korkai was the Pandya port; Musiri and Thondi were Chera ports.",
+          "explanationTa": "சோழர்களின் துறைமுகம் காவிரிப்பூம்பட்டினம் (புகார்); தலைநகர் உறையூர். கொற்கை – பாண்டியர் துறைமுகம்; முசிறியும் தொண்டியும் – சேரர் துறைமுகங்கள்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1529)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1322",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "The capital of the Sangam-age Cheras was",
+          "questionTa": "சங்க காலச் சேரர்களின் தலைநகர்",
+          "options": [
+            "Vanji",
+            "Madurai",
+            "Uraiyur",
+            "Kanchi"
+          ],
+          "optionsTa": [
+            "வஞ்சி",
+            "மதுரை",
+            "உறையூர்",
+            "காஞ்சி"
+          ],
+          "correct_answer": 0,
+          "explanation": "The Chera capital was Vanji (identified with present-day Karur). Madurai – Pandyas; Uraiyur – Cholas; Kanchi – the later Pallava capital.",
+          "explanationTa": "சேரர்களின் தலைநகர் வஞ்சி (இன்றைய கரூர் எனக் கருதப்படுகிறது). மதுரை – பாண்டியர்; உறையூர் – சோழர்; காஞ்சி – பின்னாளைய பல்லவர் தலைநகர்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1530)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1323",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "A stone erected in memory of a warrior who died in battle is called",
+          "questionTa": "போரில் வீரமரணம் அடைந்தவர் நினைவாக நடப்படும் கல்",
+          "options": [
+            "Milestone",
+            "Nadukal (hero stone)",
+            "Grinding stone",
+            "Boundary stone"
+          ],
+          "optionsTa": [
+            "மைல்கல்",
+            "நடுகல்",
+            "அம்மிக்கல்",
+            "எல்லைக்கல்"
+          ],
+          "correct_answer": 1,
+          "explanation": "A stone set up in memory of a warrior killed in battle is a nadukal (hero stone); Tolkappiyam and Sangam literature describe hero-stone worship.",
+          "explanationTa": "போரில் உயிர்நீத்த வீரர்களின் நினைவாக நடப்படும் கல் நடுகல் (வீரக்கல்) எனப்படும்; தொல்காப்பியமும் சங்க இலக்கியங்களும் நடுகல் வழிபாட்டைக் குறிப்பிடுகின்றன.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1531)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1324",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "'Neithal' land refers to",
+          "questionTa": "'நெய்தல்' நிலம் என்பது",
+          "options": [
+            "Mountains and the land around them",
+            "Forests and the land around them",
+            "Fields and the land around them",
+            "The sea and the land around it"
+          ],
+          "optionsTa": [
+            "மலையும் மலை சார்ந்த இடமும்",
+            "காடும் காடு சார்ந்த இடமும்",
+            "வயலும் வயல் சார்ந்த இடமும்",
+            "கடலும் கடல் சார்ந்த இடமும்"
+          ],
+          "correct_answer": 3,
+          "explanation": "Neithal – the sea and the coastal land around it. Kurinji – mountains; Mullai – forest; Marutham – fields; Palai – parched, sandy land.",
+          "explanationTa": "நெய்தல் – கடலும் கடல் சார்ந்த இடமும். குறிஞ்சி – மலை; முல்லை – காடு; மருதம் – வயல்; பாலை – மணலும் மணல் சார்ந்த இடமும்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1532)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1455",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "Find the odd one out.",
+          "questionTa": "பொருந்தாததை கண்டுபிடி.",
+          "options": [
+            "Ilanchetchenni",
+            "Kochenganan",
+            "Perumcheral Irumporai",
+            "Perunarkilli"
+          ],
+          "optionsTa": [
+            "இளஞ்சேட்சென்னி",
+            "கோச்செங்கணான்",
+            "பெருஞ்சேரல் இரும்பொறை",
+            "பெருநற்கிள்ளி"
+          ],
+          "correct_answer": 2,
+          "explanation": "Ilanchetchenni, Kochenganan and Perunarkilli were all Sangam-age Chola kings. Perumcheral Irumporai was a Chera king (Pathitruppathu); so he is the odd one out.",
+          "explanationTa": "இளஞ்சேட்சென்னி, கோச்செங்கணான், பெருநற்கிள்ளி — மூவரும் சங்ககாலச் சோழ மன்னர்கள். பெருஞ்சேரல் இரும்பொறை சேர மன்னன் (பதிற்றுப்பத்து); எனவே பொருந்தாதவர்.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-108)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1532",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "Match the excavation sites with their districts. (a) Keezhadi – 1. Thoothukudi (b) Korkai – 2. Ariyalur (c) Gangaikonda Cholapuram – 3. Thanjavur (d) Kurumbanmedu – 4. Sivagangai",
+          "questionTa": "அகழ்வாராய்ச்சி இடங்களை அதன் மாவட்டத்துடன் பொருத்துக. (a) கீழடி – 1. தூத்துக்குடி (b) கொற்கை – 2. அரியலூர் (c) கங்கை கொண்ட சோழபுரம் – 3. தஞ்சாவூர் (d) குரும்பன்மேடு – 4. சிவகங்கை",
+          "options": [
+            "(a)-4, (b)-3, (c)-2, (d)-1",
+            "(a)-3, (b)-2, (c)-1, (d)-4",
+            "(a)-4, (b)-1, (c)-2, (d)-3",
+            "(a)-1, (b)-4, (c)-3, (d)-2"
+          ],
+          "optionsTa": [
+            "(a)-4, (b)-3, (c)-2, (d)-1",
+            "(a)-3, (b)-2, (c)-1, (d)-4",
+            "(a)-4, (b)-1, (c)-2, (d)-3",
+            "(a)-1, (b)-4, (c)-3, (d)-2"
+          ],
+          "correct_answer": 2,
+          "explanation": "Keezhadi – Sivagangai (4); Korkai (Pandya port) – Thoothukudi (1); Gangaikonda Cholapuram – Ariyalur (2); Kurumbanmedu – Thanjavur (3). Hence 4, 1, 2, 3.",
+          "explanationTa": "கீழடி – சிவகங்கை (4); கொற்கை (பாண்டியர் துறைமுகம்) – தூத்துக்குடி (1); கங்கைகொண்ட சோழபுரம் – அரியலூர் (2); குரும்பன்மேடு – தஞ்சாவூர் (3). எனவே 4, 1, 2, 3.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-192)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1659",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "Pliny the Elder of Rome, in his Natural History, referred to ________ as 'the first emporium of India'.",
+          "questionTa": "ரோம் நாட்டைச் சேர்ந்த மூத்த பிளினி தன்னுடைய இயற்கை வரலாறு எனும் நூலில் ________ இந்தியாவின் முதல் பேரங்காடி எனக் குறிப்பிட்டுள்ளார்.",
+          "options": [
+            "Kaveripoompattinam",
+            "Nagapattinam",
+            "Muziris (Musiri)",
+            "Korkai"
+          ],
+          "optionsTa": [
+            "காவிரிப்பூம்பட்டினம்",
+            "நாகப்பட்டினம்",
+            "முசிறி",
+            "கொற்கை"
+          ],
+          "correct_answer": 2,
+          "explanation": "In his 'Natural History', Pliny the Elder called the Chera port of Muziris (Musiri) 'the first emporium of India' (primum emporium Indiae).",
+          "explanationTa": "மூத்த பிளினி தமது 'இயற்கை வரலாறு' (Natural History) நூலில் சேரர் துறைமுகமான முசிறியை 'இந்தியாவின் முதல் பேரங்காடி' (primum emporium Indiae) என்று குறிப்பிட்டுள்ளார்.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-127)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1709",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "The 'Satyaputras' mentioned in Ashoka's inscription are",
+          "questionTa": "அசோகர் கல்வெட்டில் குறிப்பிடப்படும் 'சத்யபுத்ரர்'",
+          "options": [
+            "Athiyaman",
+            "Karikalan",
+            "Paari",
+            "Nedumcheralathan"
+          ],
+          "optionsTa": [
+            "அதியமான்",
+            "கரிகாலன்",
+            "பாரி",
+            "நெடுஞ்சேரலாதன்"
+          ],
+          "correct_answer": 0,
+          "explanation": "Ashoka's Rock Edict II mentions the 'Satyaputras' along with the Chola, Pandya and Keralaputra (Chera) kingdoms. The Jambai inscription reads 'ஸதியபுதோ அதியந் நெடுமாந் அஞ்சி', confirming that the Satyaputras were the Athiyaman line.",
+          "explanationTa": "அசோகரின் இரண்டாம் பாறைக் கல்வெட்டில் சோழ, பாண்டிய, கேரளபுத்ர (சேர) அரசுகளுடன் 'சத்யபுத்ரர்' குறிப்பிடப்படுகின்றனர். ஜம்பைக் கல்வெட்டில் 'ஸதியபுதோ அதியந் நெடுமாந் அஞ்சி' என வருவதால் சத்யபுத்ரர் = அதியமான் மரபினர் என உறுதியானது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-179)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1827",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Assertion [A]: The Pallavas created rock-cut cave temples without building materials such as wood, mortar, metal and brick. Reason [R]: Buildings made by placing granite stones one over another without lime are called 'Karrali' (structural stone temples).",
+          "questionTa": "கூற்று [A]: பல்லவர்கள், மரம், சுதை, உலோகம், செங்கல் போன்ற கட்டுமானப் பொருள்கள் இன்றிக் குடைவரைக் கோவில்களை உருவாக்கினர். காரணம் [R]: கருங்கற்களை ஒன்றின்மேல் ஒன்றாக அடுக்கிச் சுண்ணம் சேர்க்காமல் கட்டப்படும் கட்டடங்களுக்குக் 'கற்றளிகள்' என்று பெயர்.",
+          "options": [
+            "[A] is true but [R] is false",
+            "[A] is false but [R] is true",
+            "Both [A] and [R] are true",
+            "Both [A] and [R] are false"
+          ],
+          "optionsTa": [
+            "[A] சரி ஆனால் [R] தவறு",
+            "[A] தவறு ஆனால் [R] சரி",
+            "[A] மற்றும் [R] இரண்டும் சரி",
+            "[A] மற்றும் [R] இரண்டும் தவறு"
+          ],
+          "correct_answer": 2,
+          "explanation": "Mahendravarman's Mandagapattu inscription says the temple was cut out of rock without brick, timber, metal or mortar (Assertion true). Structural temples built by stacking stones without lime are called 'Karrali' (e.g. Kailasanatha temple, Kanchi) — the Reason is also true.",
+          "explanationTa": "மகேந்திரவர்மனின் மண்டகப்பட்டுக் கல்வெட்டு, செங்கல், மரம், உலோகம், சுதை இன்றிப் பாறையைக் குடைந்து கோயில் அமைத்ததைக் கூறுகிறது (கூற்று சரி). கற்களை அடுக்கிச் சுண்ணாம்பு இன்றிக் கட்டப்படும் கட்டுமானக் கோயில்கள் 'கற்றளிகள்' (எ.கா. காஞ்சி கைலாசநாதர்) — காரணமும் சரி.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-128)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1828",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Find the incorrect pair. (1) South Dravidian language – Malayalam (2) East Dravidian language – Munda (3) Central Dravidian language – Telugu (4) North Dravidian language – Kurukh",
+          "questionTa": "தவறான இணையைக் கண்டுபிடி. (1) தென்திராவிட மொழி – மலையாளம் (2) கிழக்கு திராவிட மொழி – முண்டா (3) நடுத்திராவிட மொழி – தெலுங்கு (4) வடதிராவிட மொழி – குருக்",
+          "options": [
+            "(1)",
+            "(2)",
+            "(3)",
+            "(4)"
+          ],
+          "optionsTa": [
+            "(1)",
+            "(2)",
+            "(3)",
+            "(4)"
+          ],
+          "correct_answer": 1,
+          "explanation": "Dravidian languages fall into only three groups: South (Tamil, Malayalam, Kannada), Central (Telugu, Gondi) and North (Kurukh, Malto, Brahui); there is no 'East Dravidian' group. Also, Munda belongs to the Austro-Asiatic family, not Dravidian. So (2) is the incorrect pair.",
+          "explanationTa": "திராவிட மொழிகள் தென் (தமிழ், மலையாளம், கன்னடம்), நடு (தெலுங்கு, கோண்டி), வட (குருக், மால்டோ, பிராகுய்) என மூன்று பிரிவுகள் மட்டுமே; 'கிழக்கு திராவிடம்' என்ற பிரிவு இல்லை. மேலும் முண்டா ஆஸ்திரோ-ஆசிய மொழிக் குடும்பத்தைச் சேர்ந்தது, திராவிட மொழி அல்ல. எனவே (2) தவறான இணை.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-129)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1861",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "archaeological_keeladi",
+          "topicName": "Archaeological Sites: Keeladi, Adichanallur & Korkai",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Match the excavation sites with the districts in which they are located. (a) Alagankulam – 1. Sivagangai (b) Vasavasamudram – 2. Erode (c) Kodumanal – 3. Kancheepuram (d) Keezhadi – 4. Ramanathapuram",
+          "questionTa": "பின்வருவனவற்றுள் அகழ்வாராய்ச்சி நடைபெற்ற ஊர்களை அவ்வூர் அமைந்துள்ள மாவட்டத்துடன் பொருத்திக் காட்டுக. (a) அழகன்குளம் – 1. சிவகங்கை (b) வசவசமுத்திரம் – 2. ஈரோடு (c) கொடுமணல் – 3. காஞ்சிபுரம் (d) கீழடி – 4. இராமநாதபுரம்",
+          "options": [
+            "(a)-1, (b)-4, (c)-3, (d)-2",
+            "(a)-4, (b)-2, (c)-3, (d)-1",
+            "(a)-3, (b)-1, (c)-2, (d)-4",
+            "(a)-4, (b)-3, (c)-2, (d)-1"
+          ],
+          "optionsTa": [
+            "(a)-1, (b)-4, (c)-3, (d)-2",
+            "(a)-4, (b)-2, (c)-3, (d)-1",
+            "(a)-3, (b)-1, (c)-2, (d)-4",
+            "(a)-4, (b)-3, (c)-2, (d)-1"
+          ],
+          "correct_answer": 3,
+          "explanation": "Alagankulam – Ramanathapuram (port at the Vaigai mouth) (4); Vasavasamudram – Kancheepuram (Palar bank; Roman pottery) (3); Kodumanal – Erode (Noyyal bank; beads, iron smelting) (2); Keezhadi – Sivagangai (urban settlement on the Vaigai) (1). Hence 4, 3, 2, 1.",
+          "explanationTa": "அழகன்குளம் – இராமநாதபுரம் (வைகை முகத்துவாரத் துறைமுகம்) (4); வசவசமுத்திரம் – காஞ்சிபுரம் (பாலாற்றுக் கரை; ரோமானிய மட்பாண்டங்கள்) (3); கொடுமணல் – ஈரோடு (நொய்யல் கரை; மணி, இரும்பு உருக்கு) (2); கீழடி – சிவகங்கை (வைகைக் கரை நகர நாகரிகம்) (1). எனவே 4, 3, 2, 1.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-171)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Archaeological Sites: Keeladi, Adichanallur & Korkai.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Archaeological Sites: Keeladi, Adichanallur & Korkai)."
+          }
         }
-      ],
-      "syllabus_unit": "UNIT_VIII"
+      ]
     },
     {
       "id": "thirukkural_teachings",
-      "name": "Thirukkural & Ethical Philosophy",
+      "name": "Thirukkural & Secular Ethics",
       "questions": [
         {
-          "id": "q_0372",
+          "id": "q_0370",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
           "year": 2024,
           "group": "Group 2",
           "question": "Thirukkural is structured into three main divisions (Paal). What are they?",
+          "questionTa": "திருக்குறள் மூன்று முக்கிய பிரிவுகளாக (பால்) கட்டமைக்கப்பட்டுள்ளது. அவை என்ன?",
           "options": [
             "Aram (Virtue), Porul (Wealth), Inbam (Love)",
             "Aram (Virtue), Veedu (Salvation), Porul (Wealth)",
             "Neethi (Justice), Kodai (Charity), Veeram (Valour)",
             "Thavam (Penance), Inbam (Love), Ozhukkam (Conduct)"
           ],
+          "optionsTa": [
+            "அறம் (அறம்), பொருள் (செல்வம்), இன்பம் (அன்பு)",
+            "அறம் (அறம்), வீடு (முக்தி), பொருள் (செல்வம்)",
+            "நீதி (நீதி), கொடை (தொண்டு), வீரம் (வீரம்)",
+            "தவம் (தவம்), இன்பம் (காதல்), ஒழுக்கம் (நடத்துதல்)"
+          ],
           "correct_answer": 0,
           "explanation": "Thiruvalluvar organized Thirukkural into 1330 couplets across Aram (38 chapters), Porul (70 chapters), and Inbam (25 chapters).",
+          "explanationTa": "திருவள்ளுவர் திருக்குறளை அறம் (38 அதிகாரங்கள்), பொருள் (70 அதிகாரங்கள்), இன்பம் (25 அதிகாரங்கள்) முழுவதும் 1330 ஜோடிகளாக அமைத்தார்.",
           "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
           "source": "PYQ_2024_G2",
-          "is_pyq": true,
-          "syllabus_unit": "UNIT_VIII"
+          "is_pyq": false,
+          "error_analysis": {
+            "1": "Selecting 'Aram (Virtue), Veedu (Salvation), Porul (Wealth)' confuses related syllabus terminology with 'Aram (Virtue), Porul (Wealth), Inbam (Love)'; the decisive distinction is that Thiruvalluvar organized Thirukkural into 1330 couplets across Aram (38 chapters), Porul (70 cha.",
+            "2": "Selecting 'Neethi (Justice), Kodai (Charity), Veeram (Valour)' confuses related syllabus terminology with 'Aram (Virtue), Porul (Wealth), Inbam (Love)'; the decisive distinction is that Thiruvalluvar organized Thirukkural into 1330 couplets across Aram (38 chapters), Porul (70 cha.",
+            "3": "Selecting 'Thavam (Penance), Inbam (Love), Ozhukkam (Conduct)' confuses related syllabus terminology with 'Aram (Virtue), Porul (Wealth), Inbam (Love)'; the decisive distinction is that Thiruvalluvar organized Thirukkural into 1330 couplets across Aram (38 chapters), Porul (70 cha."
+          },
+          "error_analysisTa": {
+            "1": "'அறம் (அறம்), வீடு (முக்தி), பொருள் (செல்வம்)' என்பதைத் தேர்ந்தெடுப்பது, 'அறம் (அறம்), பொருள் (செல்வம்), இன்பம் (அன்பு)' என்று தொடர்புடைய பாடத்திட்டச் சொற்களைக் குழப்புகிறது; திருவள்ளுவர் திருக்குறளை அறம் (38 அத்தியாயங்கள்), பொருள் (70 அத்தியாயங்கள்) முழுவதும் 1330 ஜோடிகளாக அமைத்தார் என்பது தீர்க்கமான வேறுபாடு.",
+            "2": "'நீதி (நீதி), கொடை (தொண்டு), வீரம் (வீரம்)' என்பதைத் தேர்ந்தெடுப்பது, 'அறம் (அறம்), பொருள் (செல்வம்), இன்பம் (காதல்)' உடன் தொடர்புடைய பாடத்திட்ட சொற்களை குழப்புகிறது; திருவள்ளுவர் திருக்குறளை அறம் (38 அத்தியாயங்கள்), பொருள் (70 அத்தியாயங்கள்) முழுவதும் 1330 ஜோடிகளாக அமைத்தார் என்பது தீர்க்கமான வேறுபாடு.",
+            "3": "'தவம் (தவம்), இன்பம் (காதல்), ஒழுக்கம் (நடத்துதல்)' என்பதைத் தேர்ந்தெடுப்பது, 'அறம் (அறம்), பொருள் (செல்வம்), இன்பம் (காதல்)' உடன் தொடர்புடைய பாடத்திட்ட சொற்களை குழப்புகிறது; திருவள்ளுவர் திருக்குறளை அறம் (38 அத்தியாயங்கள்), பொருள் (70 அத்தியாயங்கள்) முழுவதும் 1330 ஜோடிகளாக அமைத்தார் என்பது தீர்க்கமான வேறுபாடு."
+          }
+        },
+        {
+          "id": "q_tam_g1_03",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1"
+          ],
+          "year": 2021,
+          "group": "Group 1",
+          "question": "Assertion [A]: Thiruvalluvar in Thirukkural asserts that righteousness in governance (Sengonmai) requires an unbiased ruler who delivers justice without fear or favour.\nReason [R]: Thirukkural explicitly posits that the king's sceptre, rather than his royal spear or army, is the ultimate guardian of the realm's welfare.\nSelect the correct answer:",
+          "questionTa": "கூற்று [A]: திருக்குறளில் உள்ள திருவள்ளுவர், ஆட்சியில் (செங்கோன்மை) நேர்மைக்கு பயமோ தயவோ இல்லாமல் நீதி வழங்கும் ஒரு நடுநிலையான ஆட்சியாளர் தேவை என்று வலியுறுத்துகிறார்.\nகாரணம் [R]: திருக்குறள் வெளிப்படையாக அரசரின் செங்கோல், அவரது அரச ஈட்டி அல்லது படையை விட, சாம்ராஜ்யத்தின் நலனின் இறுதிக் காவலர் என்று கூறுகிறது.\nசரியான பதிலைத் தேர்ந்தெடுக்கவும்:",
+          "options": [
+            "Both [A] and [R] are true, and [R] is the correct explanation of [A]",
+            "Both [A] and [R] are true, but [R] is NOT the correct explanation of [A]",
+            "[A] is true, but [R] is false",
+            "[A] is false, but [R] is true"
+          ],
+          "optionsTa": [
+            "[A] மற்றும் [R] இரண்டும் உண்மை, மேலும் [R] என்பது [A] இன் சரியான விளக்கம்",
+            "[A] மற்றும் [R] இரண்டும் உண்மை, ஆனால் [R] என்பது [A] இன் சரியான விளக்கம் அல்ல.",
+            "[A] உண்மை, ஆனால் [R] தவறானது",
+            "[A] தவறானது, ஆனால் [R] உண்மை"
+          ],
+          "correct_answer": 0,
+          "explanation": "Kural 546: 'Not spear gives king the victory, but sceptre swaying right.' Both assertion and reason correctly articulate Valluvar's doctrine of righteous governance.",
+          "explanationTa": "குறள் 546: 'அரசனுக்கு வெற்றியைத் தருவது ஈட்டி அல்ல, செங்கோல் வலப்புறம் ஆடும்.' வலியுறுத்தல் மற்றும் காரணம் இரண்டும் வள்ளுவரின் நீதியான ஆட்சிக் கோட்பாட்டை சரியாக வெளிப்படுத்துகின்றன.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "PYQ_2021_G1",
+          "is_pyq": false,
+          "error_analysis": {
+            "1": "The Reason directly provides the causal mechanism for the Assertion; denying the logical connection ignores: Kural 546: 'Not spear gives king the victory, but sceptre swaying right.' Both a.",
+            "2": "This pairing incorrectly diagnoses the causal link between the premises: Kural 546: 'Not spear gives king the victory, but sceptre swaying right.' Both assert.",
+            "3": "This pairing incorrectly diagnoses the causal link between the premises: Kural 546: 'Not spear gives king the victory, but sceptre swaying right.' Both assert."
+          },
+          "error_analysisTa": {
+            "1": "காரணம் நேரடியாக வலியுறுத்தலுக்கான காரண பொறிமுறையை வழங்குகிறது; தர்க்கரீதியான தொடர்பை மறுப்பது புறக்கணிக்கிறது: குறள் 546: 'ராஜாவுக்கு வெற்றியை ஈட்டி அல்ல, ஆனால் செங்கோல் வலதுபுறமாக அசைகிறது.' இருவரும் ஏ.",
+            "2": "இந்த இணைத்தல் வளாகத்திற்கு இடையே உள்ள காரணத் தொடர்பைத் தவறாகக் கண்டறியிறது: குறள் 546: 'ராஜாவுக்கு வெற்றியை ஈட்டி வழங்குவதில்லை, ஆனால் செங்கோல் சரியாக அசைகிறது.' இருவரும் வலியுறுத்துகின்றனர்.",
+            "3": "இந்த இணைத்தல் வளாகத்திற்கு இடையே உள்ள காரணத் தொடர்பைத் தவறாகக் கண்டறியிறது: குறள் 546: 'ராஜாவுக்கு வெற்றியை ஈட்டி வழங்குவதில்லை, ஆனால் செங்கோல் சரியாக அசைகிறது.' இருவரும் வலியுறுத்துகின்றனர்."
+          }
+        },
+        {
+          "id": "prac_tam_03",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Which Thirukkural couplet declares the universal equality of all human beings at birth ('Pirappokkum ella uyirkkum')?",
+          "questionTa": "'பிறப்பொக்கும் எல்லா உயிர்க்கும் சிறப்பொவ்வா செய்தொழில் வேற்றுமை யான்' என்ற குறள் எந்த அதிகாரத்தில் இடம்பெற்றுள்ளது?",
+          "options": [
+            "Kural 1 (Kadavul Vazhthu)",
+            "Kural 391 (Kalvi)",
+            "Kural 972 (Perumai)",
+            "Kural 731 (Naadu)"
+          ],
+          "optionsTa": [
+            "கடவுள் வாழ்த்து",
+            "கல்வி",
+            "பெருமை (குறள் 972)",
+            "நாடு"
+          ],
+          "correct_answer": 2,
+          "explanation": "Kural 972 in 'Perumai' states: 'Pirappokkum ella uyirkkum sirappovva seithozhil vetrumai yaan' (All humans are equal by birth; distinction arises only by deeds).",
+          "explanationTa": "பெருமை அதிகாரத்தில் உள்ள குறள் 972 பிறப்பால் அனைவரும் சமம் என்ற சமத்துவத்தைக் கூறுகிறது.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'Kural 1 (Kadavul Vazhthu)' does not satisfy the concept tested here. Kural 972 in 'Perumai' states: 'Pirappokkum ella uyirkkum sirappovva seithozhil vetrumai yaan' (All humans are equal by birth; distinction arises only by deeds).",
+            "1": "Option 'Kural 391 (Kalvi)' does not satisfy the concept tested here. Kural 972 in 'Perumai' states: 'Pirappokkum ella uyirkkum sirappovva seithozhil vetrumai yaan' (All humans are equal by birth; distinction arises only by deeds).",
+            "3": "Option 'Kural 731 (Naadu)' does not satisfy the concept tested here. Kural 972 in 'Perumai' states: 'Pirappokkum ella uyirkkum sirappovva seithozhil vetrumai yaan' (All humans are equal by birth; distinction arises only by deeds)."
+          }
+        },
+        {
+          "id": "prac_tam_04",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "How many chapters (Adhikarams) are there in 'Porutpal' (Book of Wealth and Polity) of the Thirukkural?",
+          "questionTa": "திருக்குறளின் பொருட்பாலில் உள்ள மொத்த அதிகாரங்களின் எண்ணிக்கை எவ்வளவு?",
+          "options": [
+            "38",
+            "70",
+            "25",
+            "133"
+          ],
+          "optionsTa": [
+            "38",
+            "70",
+            "25",
+            "133"
+          ],
+          "correct_answer": 1,
+          "explanation": "Thirukkural has 133 chapters divided into Aram (38 chapters), Porul (70 chapters), and Inbam (25 chapters).",
+          "explanationTa": "அறத்துப்பால் 38, பொருட்பால் 70, இன்பத்துப்பால் 25 என மொத்தம் 133 அதிகாரங்கள் உள்ளன.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option '38' does not satisfy the concept tested here. Thirukkural has 133 chapters divided into Aram (38 chapters), Porul (70 chapters), and Inbam (25 chapters).",
+            "2": "Option '25' does not satisfy the concept tested here. Thirukkural has 133 chapters divided into Aram (38 chapters), Porul (70 chapters), and Inbam (25 chapters).",
+            "3": "Option '133' does not satisfy the concept tested here. Thirukkural has 133 chapters divided into Aram (38 chapters), Porul (70 chapters), and Inbam (25 chapters)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1329",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "How many chapters (adhikarams) are there in the Porutpal of the Thirukkural?",
+          "questionTa": "திருக்குறளின் பொருட்பாலில் உள்ள அதிகாரங்களின் எண்ணிக்கை",
+          "options": [
+            "38",
+            "70",
+            "25",
+            "133"
+          ],
+          "optionsTa": [
+            "38",
+            "70",
+            "25",
+            "133"
+          ],
+          "correct_answer": 1,
+          "explanation": "Thirukkural has 133 chapters and 1330 couplets: Arathuppal 38, Porutpal 70 and Kamathuppal (Inbathuppal) 25 chapters (38 + 70 + 25 = 133).",
+          "explanationTa": "திருக்குறள் – 133 அதிகாரங்கள், 1330 குறள்கள். அறத்துப்பால் 38, பொருட்பால் 70, காமத்துப்பால் (இன்பத்துப்பால்) 25 அதிகாரங்கள் (38 + 70 + 25 = 133).",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1537)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1330",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "Who translated the Arathuppal and Porutpal of the Thirukkural into Latin?",
+          "questionTa": "திருக்குறளின் அறத்துப்பால், பொருட்பால் ஆகியவற்றை இலத்தீன் மொழியில் மொழிபெயர்த்தவர்",
+          "options": [
+            "G.U. Pope",
+            "Veeramamunivar",
+            "Caldwell",
+            "Ziegenbalg"
+          ],
+          "optionsTa": [
+            "ஜி.யு. போப்",
+            "வீரமாமுனிவர்",
+            "கால்டுவெல்",
+            "சீகன்பால்கு"
+          ],
+          "correct_answer": 1,
+          "explanation": "Veeramamunivar (Constantine Joseph Beschi) translated the first two parts of the Kural into Latin. G.U. Pope translated it into English; Caldwell wrote 'A Comparative Grammar of the Dravidian Languages'; Ziegenbalg set up a printing press at Tharangambadi.",
+          "explanationTa": "வீரமாமுனிவர் (கான்ஸ்டன்டைன் ஜோசப் பெஸ்கி) திருக்குறளின் அறம், பொருள் ஆகிய இரு பால்களையும் இலத்தீனில் மொழிபெயர்த்தார். ஜி.யு. போப் திருக்குறளை ஆங்கிலத்தில் மொழிபெயர்த்தார்; கால்டுவெல் – 'திராவிட மொழிகளின் ஒப்பிலக்கணம்'; சீகன்பால்கு – தரங்கம்பாடியில் அச்சகம் நிறுவியவர்.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1539)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1481",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "According to the Thirukkural couplet 'தந்தை மகற்காற்றும் நன்றி' (the good a father does for his son), what is that good?",
+          "questionTa": "'தந்தை மகற்காற்றும் நன்றி' என்னும் திருக்குறளின் படி தந்தை மகனுக்குச் செய்யும் நன்றி எது?",
+          "options": [
+            "Making him stand first in the assembly of the learned",
+            "Making him first in wealth",
+            "Making him first in family pride",
+            "Making him first in honesty"
+          ],
+          "optionsTa": [
+            "அவையில் முந்தியிருக்கச் செய்தல்",
+            "செல்வத்தில் முந்தியிருக்கச் செய்தல்",
+            "குடிப்பெருமையில் முந்தியிருக்கச் செய்தல்",
+            "நேர்மையில் முந்தியிருக்கச் செய்தல்"
+          ],
+          "correct_answer": 0,
+          "explanation": "'தந்தை மகற்காற்று நன்றி அவையத்து முந்தி இருப்பச் செயல்' (Kural 67, Makkatperu – 'The good a father can do for his son is to make him stand first in the assembly of the learned'). A father's duty is to educate his son so that he excels among learned people.",
+          "explanationTa": "'தந்தை மகற்காற்று நன்றி அவையத்து முந்தி இருப்பச் செயல்' (குறள் 67, மக்கட்பேறு). கற்றோர் அவையில் முதன்மையாக விளங்கும்படி மகனைக் கல்வியில் சிறந்தவனாக்குவதே தந்தையின் கடமை.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-138)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1491",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "'இழுக்கா இயன்றது அறம்' (Virtue is living free of these) — which are 'these'?",
+          "questionTa": "'இழுக்கா இயன்றது அறம்' – எவை?",
+          "options": [
+            "Envy, greed, anger and harsh words",
+            "Virtue, wealth, pleasure and salvation",
+            "Joy, shouting, laughter and calm",
+            "Lust, anger, delusion and deeds"
+          ],
+          "optionsTa": [
+            "அழுக்காறு, அவா, வெகுளி, இன்னாச்சொல்",
+            "அறம், பொருள், இன்பம், வீடு",
+            "மகிழ்ச்சி, சத்தமிடுதல், சிரித்தல், அமைதி",
+            "காமம், வெகுளி, மயக்கம், வினை"
+          ],
+          "correct_answer": 0,
+          "explanation": "'அழுக்காறு அவாவெகுளி இன்னாச்சொல் நான்கும் இழுக்கா இயன்றது அறம்' (Kural 35) — Virtue is living free of these four: envy, greed, anger and harsh words.",
+          "explanationTa": "'அழுக்காறு அவாவெகுளி இன்னாச்சொல் நான்கும் இழுக்கா இயன்றது அறம்' (குறள் 35). பொறாமை, பேராசை, சினம், கடுஞ்சொல் — இந்நான்கையும் விலக்கி வாழ்வதே அறம்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-149)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1493",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "To what does Valluvar compare the wealth of a wise and generous man (பேரறிவாளன்) that benefits society?",
+          "questionTa": "ஒருவனுடைய செல்வம் சமுதாயத்திற்குப் பயன்படுவதை (பேரறிவாளனின் செல்வத்தை) வள்ளுவர் எதனோடு ஒப்பிடுகிறார்?",
+          "options": [
+            "A village tank (ஊருணி)",
+            "The sea",
+            "A river",
+            "A lake"
+          ],
+          "optionsTa": [
+            "ஊருணி",
+            "கடல்",
+            "ஆறு",
+            "ஏரி"
+          ],
+          "correct_answer": 0,
+          "explanation": "'ஊருணி நீர்நிறைந் தற்றே உலகவாம் பேரறி வாளன் திரு' (Kural 215, Oppuravarithal). Just as a full village tank from which everyone draws water, the wealth of a wise man who loves the world benefits all.",
+          "explanationTa": "'ஊருணி நீர்நிறைந் தற்றே உலகவாம் பேரறி வாளன் திரு' (குறள் 215, ஒப்புரவறிதல்). ஊர் மக்கள் அனைவரும் நீர் எடுக்கும் ஊருணி நிறைந்திருப்பது போல, உலகை விரும்பும் அறிவாளனின் செல்வம் அனைவருக்கும் பயன்படும்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-151)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1537",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "In what order does Valluvar list the ornaments of a country? (1) Wealth (2) Happiness (3) Security (4) Freedom from disease (5) Produce",
+          "questionTa": "நாட்டிற்கு அணிகலனானவற்றை வள்ளுவர் எந்த வரிசையில் தந்துள்ளார்? (1) செல்வம் (2) இன்பம் (3) ஏமம் (4) பிணியின்மை (5) விளைவு",
+          "options": [
+            "(4), (1), (5), (2), (3)",
+            "(1), (2), (3), (4), (5)",
+            "(4), (3), (5), (2), (1)",
+            "(1), (4), (3), (5), (2)"
+          ],
+          "optionsTa": [
+            "(4), (1), (5), (2), (3)",
+            "(1), (2), (3), (4), (5)",
+            "(4), (3), (5), (2), (1)",
+            "(1), (4), (3), (5), (2)"
+          ],
+          "correct_answer": 0,
+          "explanation": "'பிணியின்மை செல்வம் விளைவின்பம் ஏமம் அணியென்ப நாட்டிற்கிவ் வைந்து' (Kural 738, Naadu). Order: freedom from disease, wealth, produce, happiness, security = 4, 1, 5, 2, 3.",
+          "explanationTa": "'பிணியின்மை செல்வம் விளைவின்பம் ஏமம் அணியென்ப நாட்டிற்கிவ் வைந்து' (குறள் 738, நாடு). வரிசை: பிணியின்மை, செல்வம், விளைவு, இன்பம், ஏமம் (பாதுகாப்பு) = 4, 1, 5, 2, 3.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-199)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1538",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "What does Valluvar say are the best ornaments of a person?",
+          "questionTa": "ஒருவருக்குச் சிறந்த அணிகலன்களாக இருப்பவை என வள்ளுவர் எவற்றைக் குறிப்பிடுகின்றார்?",
+          "options": [
+            "Love and virtue",
+            "Humility and sweet speech",
+            "Knowledge and ability",
+            "Family life and renunciation"
+          ],
+          "optionsTa": [
+            "அன்பும் அறனும்",
+            "பணிவும் இன்சொல்லும்",
+            "அறிவும் ஆற்றலும்",
+            "இல்லறமும் துறவறமும்"
+          ],
+          "correct_answer": 1,
+          "explanation": "'பணிவுடையன் இன்சொலன் ஆதல் ஒருவற்கு அணியல்ல மற்றுப் பிற' (Kural 95, Iniyavaikooral). Humility and sweet speech are a person's true ornaments; nothing else is.",
+          "explanationTa": "'பணிவுடையன் இன்சொலன் ஆதல் ஒருவற்கு அணியல்ல மற்றுப் பிற' (குறள் 95, இனியவைகூறல்). பணிவும் இனிய சொல்லுமே ஒருவருக்கு உண்மையான அணிகலன்கள்; மற்றவை அணிகலன்கள் அல்ல.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-200)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1657",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "What does Valluvar call the lamp that removes inner darkness?",
+          "questionTa": "அகத்தின் இருளைப் போக்கும் விளக்காக வள்ளுவர் எதனைக் கூறுகின்றார்?",
+          "options": [
+            "Lamp of penance",
+            "Lamp of grace",
+            "Lamp of the family",
+            "Lamp of truthfulness (பொய்யா விளக்கு)"
+          ],
+          "optionsTa": [
+            "தவ விளக்கு",
+            "அருள் விளக்கு",
+            "குடும்ப விளக்கு",
+            "பொய்யா விளக்கு"
+          ],
+          "correct_answer": 3,
+          "explanation": "'எல்லா விளக்கும் விளக்கல்ல சான்றோர்க்குப் பொய்யா விளக்கே விளக்கு' (Kural 299, Vaaimai). For the wise, the true lamp is not one that removes outer darkness but truthfulness, which removes inner darkness.",
+          "explanationTa": "'எல்லா விளக்கும் விளக்கல்ல சான்றோர்க்குப் பொய்யா விளக்கே விளக்கு' (குறள் 299, வாய்மை). புற இருளை நீக்கும் விளக்குகளைவிட, அக இருளை நீக்கும் வாய்மை (பொய்யாமை) என்ற விளக்கே சான்றோருக்கு விளக்கு.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-125)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1661",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "Who praised the Thirukkural saying that those who have learnt it well would not think of the Manu and other codes ('வள்ளுவன் செய்த திருக்குறளை நன்கு கற்றுணர்ந்தோர் உள்ளுவரோ மனுவாதி')?",
+          "questionTa": "'வள்ளுவன் செய்த திருக்குறளை நன்கு கற்றுணர்ந்தோர் உள்ளுவரோ மனுவாதி' – நூல்களை என்று திருக்குறளைப் புகழ்ந்துரைத்தவர் யார்?",
+          "options": [
+            "Avvaiyar",
+            "Prof. Sundaram Pillai",
+            "Bharathiyar",
+            "Suddhananda Bharathiyar"
+          ],
+          "optionsTa": [
+            "ஔவையார்",
+            "பேரா. சுந்தரம் பிள்ளை",
+            "பாரதியார்",
+            "சுத்தானந்த பாரதியார்"
+          ],
+          "correct_answer": 1,
+          "explanation": "Manonmaniyam P. Sundaram Pillai praised the Thirukkural: 'வள்ளுவர் செய்திருக்குறளை மறுவற நன்குணர்ந்தோர் உள்ளுவரோ மனுவாதி ஒருகுலத்துக் கொருநீதி'. It means those who know the Thirukkural well will not seek other codes like the Manu Neethi (which prescribe a different justice for each caste).",
+          "explanationTa": "'வள்ளுவர் செய்திருக்குறளை மறுவற நன்குணர்ந்தோர் உள்ளுவரோ மனுவாதி ஒருகுலத்துக் கொருநீதி' என்று மனோன்மணீயம் பெ. சுந்தரம் பிள்ளை திருக்குறளைப் போற்றினார். திருக்குறளை அறிந்தோர் மனுநீதி போன்ற வேறு நூல்களை நாடமாட்டார்கள் என்பது பொருள்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-129)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1662",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "'ஞாலம் கருதினும் கைகூடும்' — according to this Kural, even if a person aims to conquer the whole world, which two must he know and act upon?",
+          "questionTa": "'ஞாலம் கருதினும் கைகூடும்' – மேற்கூறிய திருக்குறளின்படி ஒருவர் உலகம் முழுவதையும் கைப்பற்றக் கருதினாலும் அவர் எந்த இரண்டை அறிந்து செயல்பட வேண்டும்?",
+          "options": [
+            "Wealth and valour",
+            "Time and place",
+            "Help of brothers and sisters",
+            "Help of mother and father"
+          ],
+          "optionsTa": [
+            "செல்வமும், வீரமும்",
+            "காலமும், இடமும்",
+            "சகோதர – சகோதரி உதவி",
+            "தாய், தந்தை உதவி"
+          ],
+          "correct_answer": 1,
+          "explanation": "'ஞாலம் கருதினுங் கைகூடுங் காலங் கருதி இடத்தாற் செயின்' (Kural 484). If one acts knowing the right time and the right place, even the aim of conquering the world will succeed.",
+          "explanationTa": "'ஞாலம் கருதினுங் கைகூடுங் காலங் கருதி இடத்தாற் செயின்' (குறள் 484). உரிய காலத்தையும் இடத்தையும் அறிந்து செயல்பட்டால் உலகையே வெல்ல நினைத்தாலும் கைகூடும்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-130)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1710",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "In the Kural 'நெய்யால் எரிநுதுப்பேம் என்றற்றால் கௌவையால் காமம் நுதுப்பேம் எனல்', what does 'நுதுப்பேம்' mean?",
+          "questionTa": "'நெய்யால் எரிநுதுப்பேம் என்றற்றால் கௌவையால் காமம் நுதுப்பேம் எனல்' என்னும் குறளில் 'நுதுப்பேம்' என்பதன் பொருள் என்ன?",
+          "options": [
+            "To put out (extinguish)",
+            "Order",
+            "Lifespan",
+            "Practice"
+          ],
+          "optionsTa": [
+            "அவித்தல்",
+            "முறைமை",
+            "ஆயுள்",
+            "பயில்வுடைமை"
+          ],
+          "correct_answer": 0,
+          "explanation": "'நுதுப்பேம்' = we will put out (extinguish). Trying to quench love with the town's gossip is like trying to put out a fire by pouring ghee on it — it only grows (Kural 1148, Alararivuruththal).",
+          "explanationTa": "'நுதுப்பேம்' = அவிப்போம் (அணைப்போம்). ஊரார் பழிச்சொல்லால் காதலைத் தணிப்போம் என்பது, நெய்யை ஊற்றித் தீயை அணைப்போம் என்பதைப் போன்றது — அது மேலும் பெருகும் (குறள் 1148, அலரறிவுறுத்தல்).",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-180)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1711",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "Valluvar holds that all beings are equal by birth. By what does he distinguish them?",
+          "questionTa": "பிறப்பினால் எல்லா உயிர்களும் சமம் எனக் கருதும் வள்ளுவர் எதன் வழி அவற்றை வேறுபடுத்துகிறார்?",
+          "options": [
+            "Their work (deeds)",
+            "Food",
+            "Clothing",
+            "Place"
+          ],
+          "optionsTa": [
+            "தொழில்",
+            "உணவு",
+            "உடை",
+            "இடம்"
+          ],
+          "correct_answer": 0,
+          "explanation": "'பிறப்பொக்கும் எல்லா உயிர்க்கும் சிறப்பொவ்வா செய்தொழில் வேற்றுமை யான்' (Kural 972). All are equal by birth; greatness differs only by the nature of the work (deeds) each one does.",
+          "explanationTa": "'பிறப்பொக்கும் எல்லா உயிர்க்கும் சிறப்பொவ்வா செய்தொழில் வேற்றுமை யான்' (குறள் 972). பிறப்பால் அனைவரும் சமம்; அவரவர் செய்யும் தொழிலின் (செயலின்) தன்மையாலேயே சிறப்பு வேறுபடுகிறது.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-181)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1817",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Assertion: Thiruvalluvar has given only a few ideas in his couplets about the greatness and governance of the three crowned kings (Moovendhar) of Tamil Nadu. Reason: He felt he should express ideas on the governing ability of kings.",
+          "questionTa": "கூற்று: தமிழகத்தில் வாழ்ந்த மூவேந்தர்களின் பெருமை ஆட்சித் திறம் பற்றி ஒரு சில கருத்துக்களை மட்டுமே திருவள்ளுவர் தமது குறட்பாக்களில் தந்துள்ளார். காரணம்: மன்னர்களின் ஆட்சித் திறம் பற்றிய கருத்துக்களைக் கூற வேண்டும் எனக் கருதினார்.",
+          "options": [
+            "Both Assertion and Reason are true",
+            "Reason is false but Assertion is true",
+            "Both Assertion and Reason are false",
+            "Assertion is false but Reason is true"
+          ],
+          "optionsTa": [
+            "கூற்று காரணம் இரண்டும் சரி",
+            "காரணம் தவறு ஆனால் கூற்று சரி",
+            "கூற்று காரணம் இரண்டும் தவறு",
+            "கூற்று தவறு ஆனால் காரணம் சரி"
+          ],
+          "correct_answer": 3,
+          "explanation": "The Thirukkural does not name or praise any king, the Moovendhar dynasties or any country; it is a universal scripture applicable to all lands and times — so the Assertion is false. But in chapters such as Iraimatchi and Sengonmai, Valluvar gives general ideas on a king's governance — the Reason is true.",
+          "explanationTa": "திருக்குறள் எந்த ஒரு மன்னரையோ, மூவேந்தர் மரபையோ, நாட்டையோ பெயர் சுட்டிப் புகழவில்லை; அது எல்லா நாட்டுக்கும் காலத்துக்கும் பொருந்தும் பொதுமறை — எனவே கூற்று தவறு. ஆனால் இறைமாட்சி, செங்கோன்மை முதலிய அதிகாரங்களில் மன்னரின் ஆட்சித் திறம் பற்றிய கருத்துகளை வள்ளுவர் பொதுவாகக் கூறியுள்ளார் — காரணம் சரி.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-111)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1818",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "The author of the book 'Valluvarum Kuralum' is",
+          "questionTa": "'வள்ளுவரும் குறளும்' என்ற நூலின் ஆசிரியர்",
+          "options": [
+            "Tamilannal",
+            "Ki.Aa.Pe. Viswanatham",
+            "Ra.Pi. Sethu Pillai",
+            "Thiru.Vi. Kalyanasundaranar"
+          ],
+          "optionsTa": [
+            "தமிழண்ணல்",
+            "கி.ஆ.பெ. விசுவநாதம்",
+            "ரா.பி. சேதுப்பிள்ளை",
+            "திரு.வி. கலியாண சுந்தரனார்"
+          ],
+          "correct_answer": 1,
+          "explanation": "'Muthamizh Kaavalar' Ki.Aa.Pe. Viswanatham wrote the book 'Valluvarum Kuralum' (textbook).",
+          "explanationTa": "'முத்தமிழ்க் காவலர்' கி.ஆ.பெ. விசுவநாதம் 'வள்ளுவரும் குறளும்' என்ற நூலை எழுதினார் (பாடநூல்).",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-113)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1819",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Who first painted the portrait of Thiruvalluvar?",
+          "questionTa": "திருவள்ளுவர் உருவத்தினை முதன் முதலில் ஓவியமாக வரைந்தவர்",
+          "options": [
+            "Venkata Krishna Pandithar",
+            "Venugopal Sharma",
+            "Saminatha Sharma",
+            "Vannacharaba Dheekshithar"
+          ],
+          "optionsTa": [
+            "வேங்கட கிருஷ்ணபண்டிதர்",
+            "வேணுகோபால சர்மா",
+            "சாமிநாத சர்மா",
+            "வண்ணச்சரப தீட்சிதர்"
+          ],
+          "correct_answer": 1,
+          "explanation": "The portrait of Thiruvalluvar painted by artist K.R. Venugopal Sharma was adopted as the official image by the Tamil Nadu Government in 1960 and by the Government of India in 1964; it was also unveiled in Parliament.",
+          "explanationTa": "ஓவியர் கே.ஆர். வேணுகோபால சர்மா வரைந்த திருவள்ளுவர் ஓவியம் 1960-இல் தமிழக அரசாலும், 1964-இல் இந்திய அரசாலும் அதிகாரப்பூர்வ உருவமாக ஏற்கப்பட்டது; நாடாளுமன்றத்திலும் இது திறந்து வைக்கப்பட்டது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-114)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1855",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "'கொக்கொக்க கூம்பும் பருவத்து மற்றதன் குத்தொக்க சீர்த்த இடத்து' The idea of this Kural: (1) It is wrong to act like a crane. (2) One must wait for the right time to come. (3) This Kural is in the chapter 'Therinthu Thelithal'. (4) The line 'வாடியிருக்குமாம் கொக்கு' (the crane waits patiently) gives a fitting explanation of this Kural.",
+          "questionTa": "'கொக்கொக்க கூம்பும் பருவத்து மற்றதன் குத்தொக்க சீர்த்த இடத்து' இக்குறட்பாவின் கருத்து: (1) கொக்கைப் போன்று செயல்படுவது தவறு. (2) காலம் கைகூடுவதற்குக் காத்திருக்க வேண்டும். (3) இக்குறள் தெரிந்துதெளிதல் என்னும் அதிகாரத்தில் இடம் பெற்றுள்ளது. (4) 'வாடியிருக்குமாம் கொக்கு' என்ற சொல் இக்குறட்பாவிற்குப் பொருத்தமான விளக்கம் தரும்.",
+          "options": [
+            "(1) – true (2) – false (3) – false (4) – false",
+            "(1) – false (2) – true (3) – true (4) – false",
+            "(1) – false (2) – true (3) – false (4) – true",
+            "(1) – true (2) – false (3) – true (4) – true"
+          ],
+          "optionsTa": [
+            "(1) – சரி (2) – தவறு (3) – தவறு (4) – தவறு",
+            "(1) – தவறு (2) – சரி (3) – சரி (4) – தவறு",
+            "(1) – தவறு (2) – சரி (3) – தவறு (4) – சரி",
+            "(1) – சரி (2) – தவறு (3) – சரி (4) – சரி"
+          ],
+          "correct_answer": 2,
+          "explanation": "Kural 490 is in the chapter 'Kaalamarithal' (knowing the time) (3 false). Like a crane, one should wait quietly until the chance comes and then strike swiftly, as a crane strikes a fish — so acting like a crane is the advice (1 false); one must wait for the right time (2 true); Avvaiyar's line 'ஓடுமீன் ஓட உறுமீன் வருமளவும் வாடியிருக்குமாம் கொக்கு' is a fitting explanation (4 true).",
+          "explanationTa": "குறள் 490 'காலமறிதல்' அதிகாரத்தில் உள்ளது (3 தவறு). வாய்ப்பு வரும்வரை கொக்கைப் போல அடங்கிக் காத்திருந்து, வாய்ப்பு வந்தவுடன் கொக்கு மீனைக் குத்துவதுபோல் விரைந்து செயல்பட வேண்டும் — எனவே கொக்கைப் போல் நடப்பதே அறிவுரை (1 தவறு), காலம் கைகூடக் காத்திருக்க வேண்டும் (2 சரி), 'ஓடுமீன் ஓட உறுமீன் வருமளவும் வாடியிருக்குமாம் கொக்கு' என்ற ஔவையின் வரி பொருத்தமான விளக்கம் (4 சரி).",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-163)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1856",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "thirukkural_teachings",
+          "topicName": "Thirukkural & Secular Ethics",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "'மனத்தொடு வாய்மை மொழியின் தவத்தொடு தானஞ்செய் வாரின் தலை'. Statement 1: Those who speak the truth are greater than those who do charity and penance. Statement 2: Even if one speaks only the truth, those who do charity and penance are greater.",
+          "questionTa": "'மனத்தொடு வாய்மை மொழியின் தவத்தொடு தானஞ்செய் வாரின் தலை'. கூற்று 1: வாய்மை பேசுபவர்கள் தானம், தவம் செய்பவர்களை விட சிறந்தவர்கள். கூற்று 2: வாய்மையையே பேசினாலும் தானம், தவம் செய்பவரே சிறந்தவர்.",
+          "options": [
+            "Statement 1 – true",
+            "Statement 2 – true",
+            "Statements 1, 2 – true",
+            "Statements 1, 2 – false"
+          ],
+          "optionsTa": [
+            "கூற்று 1 – சரி",
+            "கூற்று 2 – சரி",
+            "கூற்று 1, 2 – சரி",
+            "கூற்று 1, 2 – தவறு"
+          ],
+          "correct_answer": 0,
+          "explanation": "Kural 295 (Vaaimai): one who speaks the truth in harmony with the heart is greater (தலை) than one who does both penance and charity. So Statement 1 is true; Statement 2, which says the opposite, is false.",
+          "explanationTa": "குறள் 295 (வாய்மை): மனத்தோடு பொருந்த வாய்மை பேசுபவர், தவமும் தானமும் ஒருசேரச் செய்பவரைவிடச் சிறந்தவர் (தலை). எனவே கூற்று 1 சரி; அதற்கு நேர்மாறான கூற்று 2 தவறு.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-164)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Thirukkural & Secular Ethics.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Thirukkural & Secular Ethics)."
+          }
         }
-      ],
-      "syllabus_unit": "UNIT_VIII"
+      ]
+    },
+    {
+      "id": "social_reform_tn",
+      "name": "Social Reform & Dravidian Movement in TN",
+      "questions": [
+        {
+          "id": "q_tam_g1_04",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1"
+          ],
+          "year": 2022,
+          "group": "Group 1",
+          "question": "Consider the following statements regarding the Justice Party (South Indian Liberal Federation):\nI. It was established in 1916 by Dr. C. Natesa Mudaliar, Sir P. Theagaraya Chetty, and Dr. T.M. Nair.\nII. It published the English daily 'Justice' to champion the cause of the non-Brahmin majority.\nIII. The Justice Ministry passed the historic 1921 Communal Government Order introducing reservations in government services.\nIV. It established the Hindu Religious Endowments Board in 1926 to democratize temple administration.\nWhich of the statements given above are correct?",
+          "questionTa": "நீதிக்கட்சி (தென்னிந்திய லிபரல் ஃபெடரேஷன்) தொடர்பான பின்வரும் அறிக்கைகளைக் கவனியுங்கள்:\nI. இது 1916 இல் டாக்டர் சி.நடேச முதலியார், சர் பி. தியாகராய செட்டி மற்றும் டாக்டர் டி.எம். நாயர்\nII. அது பிராமணரல்லாத பெரும்பான்மைக்கான காரணத்திற்காக 'Justice' என்ற ஆங்கில நாளிதழை வெளியிட்டது.\nIII. நீதி அமைச்சகம், அரசுப் பணிகளில் இடஒதுக்கீட்டை அறிமுகப்படுத்தும் வரலாற்றுச் சிறப்புமிக்க 1921 வகுப்புவாத அரசு ஆணையை நிறைவேற்றியது.\nIV. இது கோவில் நிர்வாகத்தை ஜனநாயகப்படுத்த 1926 இல் இந்து சமய அறநிலைய வாரியத்தை நிறுவியது.\nமேலே கொடுக்கப்பட்ட கூற்றுகளில் எது சரியானது?",
+          "options": [
+            "I and II only",
+            "II and III only",
+            "I, III and IV only",
+            "I, II, III and IV"
+          ],
+          "optionsTa": [
+            "I மற்றும் II மட்டுமே",
+            "II மற்றும் III மட்டுமே",
+            "I, III மற்றும் IV மட்டுமே",
+            "I, II, III மற்றும் IV"
+          ],
+          "correct_answer": 3,
+          "explanation": "All four statements represent verified foundational milestones of the Justice Party in colonial Madras Presidency.",
+          "explanationTa": "நான்கு அறிக்கைகளும் காலனித்துவ மெட்ராஸ் பிரசிடென்சியில் நீதிக்கட்சியின் சரிபார்க்கப்பட்ட அடிப்படை மைல்கற்களைப் பிரதிபலிக்கின்றன.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "PYQ_2022_G1",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Selecting 'I and II only' is partially incomplete; it fails to account for the validated statement confirmed in: All four statements represent verified foundational milestones of the Justice Pa.",
+            "1": "Selecting 'II and III only' is partially incomplete; it fails to account for the validated statement confirmed in: All four statements represent verified foundational milestones of the Justice Pa.",
+            "2": "Selecting 'I, III and IV only' is partially incomplete; it fails to account for the validated statement confirmed in: All four statements represent verified foundational milestones of the Justice Pa."
+          },
+          "error_analysisTa": {
+            "0": "'I மற்றும் II மட்டும்' என்பதைத் தேர்ந்தெடுப்பது பகுதி முழுமையடையாது; உறுதிப்படுத்தப்பட்ட சரிபார்க்கப்பட்ட அறிக்கையை கணக்கில் கொள்ளத் தவறிவிட்டது: நான்கு அறிக்கைகளும் நீதியரசர் பா.வின் சரிபார்க்கப்பட்ட அடிப்படை மைல்கற்களைப் பிரதிநிதித்துவப்படுத்துகின்றன.",
+            "1": "'II மற்றும் III மட்டும்' என்பதைத் தேர்ந்தெடுப்பது பகுதி முழுமையடையாது; உறுதிப்படுத்தப்பட்ட சரிபார்க்கப்பட்ட அறிக்கையை கணக்கில் கொள்ளத் தவறிவிட்டது: நான்கு அறிக்கைகளும் நீதியரசர் பா.வின் சரிபார்க்கப்பட்ட அடிப்படை மைல்கற்களைப் பிரதிநிதித்துவப்படுத்துகின்றன.",
+            "2": "'I, III மற்றும் IV மட்டும்' என்பதைத் தேர்ந்தெடுப்பது பகுதி முழுமையடையாது; உறுதிப்படுத்தப்பட்ட சரிபார்க்கப்பட்ட அறிக்கையை கணக்கில் கொள்ளத் தவறிவிட்டது: நான்கு அறிக்கைகளும் நீதியரசர் பா.வின் சரிபார்க்கப்பட்ட அடிப்படை மைல்கற்களைப் பிரதிநிதித்துவப்படுத்துகின்றன."
+          }
+        },
+        {
+          "id": "pyq_g2_2024_periyar",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A"
+          ],
+          "year": 2024,
+          "group": "Group 2",
+          "questionNumber": 65,
+          "question": "In which year did Thanthai Periyar launch the weekly journal 'Kudi Arasu'?",
+          "questionTa": "தந்தை பெரியார் 'குடியரசு' வார இதழை எந்த ஆண்டு தொடங்கினார்?",
+          "options": [
+            "1923",
+            "1925",
+            "1928",
+            "1930"
+          ],
+          "optionsTa": [
+            "1923",
+            "1925",
+            "1928",
+            "1930"
+          ],
+          "correct_answer": 1,
+          "explanation": "On 2 May 1925, Periyar founded 'Kudi Arasu', followed by the formal launch of the Self-Respect Movement.",
+          "explanationTa": "1925 மே 2 அன்று பெரியார் 'குடியரசு' இதழைத் தொடங்கி சுயமரியாதை இயக்கத்தை முன்னெடுத்தார்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "VERIFIED_PYQ",
+          "verificationStatus": "VERIFIED",
+          "source": "TNPSC Group 2/2A 2024 • Q65",
+          "is_pyq": true,
+          "error_analysis": {
+            "0": "Option '1923' is incorrect. On 2 May 1925, Periyar founded 'Kudi Arasu', followed by the formal launch of the Self-Respect Movement.",
+            "2": "Option '1928' is incorrect. On 2 May 1925, Periyar founded 'Kudi Arasu', followed by the formal launch of the Self-Respect Movement.",
+            "3": "Option '1930' is incorrect. On 2 May 1925, Periyar founded 'Kudi Arasu', followed by the formal launch of the Self-Respect Movement."
+          }
+        },
+        {
+          "id": "prac_tam_05",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Who established the 'Samarasa Suddha Sanmarga Sangam' at Vadalur in 1865 and built the Sathya Gnana Sabai?",
+          "questionTa": "1865-இல் வடலூரில் 'சமரச சுத்த சன்மார்க்க சத்திய சங்கத்தை' நிறுவியவர் யார்?",
+          "options": [
+            "Ayothidasar",
+            "Ramalinga Adigalar (Vallalar)",
+            "Vaikunda Swamigal",
+            "Periyar E.V.R."
+          ],
+          "optionsTa": [
+            "அயோத்திதாசப் பண்டிதர்",
+            "இராமலிங்க அடிகளார் (வள்ளலார்)",
+            "வைகுண்ட சுவாமிகள்",
+            "பெரியார்"
+          ],
+          "correct_answer": 1,
+          "explanation": "Saint Ramalinga Adigalar (Vallalar) founded Samarasa Suddha Sanmarga Sangam in 1865 and Dharmasalai in 1867 to eradicate hunger.",
+          "explanationTa": "வள்ளலார் 1865-இல் சமரச சுத்த சன்மார்க்க சத்திய சங்கத்தையும் 1867-இல் சத்திய தர்மசாலையையும் நிறுவினார்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'Ayothidasar' does not satisfy the concept tested here. Saint Ramalinga Adigalar (Vallalar) founded Samarasa Suddha Sanmarga Sangam in 1865 and Dharmasalai in 1867 to eradicate hunger.",
+            "2": "Option 'Vaikunda Swamigal' does not satisfy the concept tested here. Saint Ramalinga Adigalar (Vallalar) founded Samarasa Suddha Sanmarga Sangam in 1865 and Dharmasalai in 1867 to eradicate hunger.",
+            "3": "Option 'Periyar E.V.R.' does not satisfy the concept tested here. Saint Ramalinga Adigalar (Vallalar) founded Samarasa Suddha Sanmarga Sangam in 1865 and Dharmasalai in 1867 to eradicate hunger."
+          }
+        },
+        {
+          "id": "prac_tam_06",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO"
+          ],
+          "year": 2025,
+          "group": "Group 4",
+          "question": "Which pioneering Tamil social reformer started the weekly journal 'Oru Paisa Tamizhan' in 1907?",
+          "questionTa": "1907-இல் 'ஒரு பைசா தமிழன்' என்ற வார இதழைத் தொடங்கிய சமூக சீர்திருத்தவாதி யார்?",
+          "options": [
+            "Rettamalai Srinivasan",
+            "Iyothee Thass Pandithar",
+            "M.C. Rajah",
+            "Maraimalai Adigal"
+          ],
+          "optionsTa": [
+            "இரட்டைமலை சீனிவாசன்",
+            "அயோத்திதாசப் பண்டிதர்",
+            "எம்.சி. ராஜா",
+            "மறைமலையடிகள்"
+          ],
+          "correct_answer": 1,
+          "explanation": "Pandit Iyothee Thass launched 'Oru Paisa Tamizhan' (later 'Tamizhan') in Madras in 1907 advocating social justice and rationalism.",
+          "explanationTa": "அயோத்திதாசப் பண்டிதர் 1907-இல் 'ஒரு பைசா தமிழன்' இதழைத் தொடங்கினார்.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "VERIFIED",
+          "source": "Samacheer Kalvi Standard Curriculum",
+          "is_pyq": false,
+          "error_analysis": {
+            "0": "Option 'Rettamalai Srinivasan' does not satisfy the concept tested here. Pandit Iyothee Thass launched 'Oru Paisa Tamizhan' (later 'Tamizhan') in Madras in 1907 advocating social justice and rationalism.",
+            "2": "Option 'M.C. Rajah' does not satisfy the concept tested here. Pandit Iyothee Thass launched 'Oru Paisa Tamizhan' (later 'Tamizhan') in Madras in 1907 advocating social justice and rationalism.",
+            "3": "Option 'Maraimalai Adigal' does not satisfy the concept tested here. Pandit Iyothee Thass launched 'Oru Paisa Tamizhan' (later 'Tamizhan') in Madras in 1907 advocating social justice and rationalism."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1281",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "Which of the following about reservation in Tamil Nadu are correct? (i) The Justice Party government issued the first Communal G.O. in 1921. (ii) Tamil Nadu's 69% reservation law was placed in the 9th Schedule by the 76th Amendment (1994). (iii) The 9th Schedule was added by the 42nd Amendment in 1976.",
+          "questionTa": "தமிழ்நாட்டில் இடஒதுக்கீடு குறித்துச் சரியானவை எவை? (i) நீதிக்கட்சி அரசு 1921-இல் முதல் வகுப்புவாரி அரசாணையை (Communal G.O.) வெளியிட்டது. (ii) தமிழ்நாட்டின் 69% இடஒதுக்கீட்டுச் சட்டம், 76-வது திருத்தம் (1994) மூலம் 9-வது அட்டவணையில் சேர்க்கப்பட்டது. (iii) 9-வது அட்டவணை 1976-இல் 42-வது திருத்தம் மூலம் சேர்க்கப்பட்டது.",
+          "options": [
+            "(i) only",
+            "(i) and (ii) only",
+            "(ii) and (iii) only",
+            "All of (i), (ii), (iii)"
+          ],
+          "optionsTa": [
+            "(i) மட்டும்",
+            "(i) மற்றும் (ii) மட்டும்",
+            "(ii) மற்றும் (iii) மட்டும்",
+            "(i), (ii), (iii) அனைத்தும்"
+          ],
+          "correct_answer": 1,
+          "explanation": "(i) Correct – the Justice Party government headed by the Raja of Panagal issued the first Communal G.O. in 1921. (ii) Correct – the 1994 Act was placed in the 9th Schedule by the 76th Amendment. (iii) Wrong – the 9th Schedule was added in 1951 by the First Constitutional Amendment (along with Article 31B).",
+          "explanationTa": "(i) சரி – பனகல் அரசர் தலைமையிலான நீதிக்கட்சி அரசு 1921-இல் முதல் வகுப்புவாரி அரசாணையை வெளியிட்டது. (ii) சரி – 1994 சட்டம், 76-வது திருத்தம் மூலம் 9-வது அட்டவணையில் சேர்க்கப்பட்டது. (iii) தவறு – 9-வது அட்டவணை 1951-இல் முதலாவது அரசியலமைப்புத் திருத்தம் மூலம் (உறுப்பு 31B உடன்) சேர்க்கப்பட்டது.",
+          "difficulty": "G1",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1419)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1336",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "The South Indian Liberal Federation (Justice Party) was founded in",
+          "questionTa": "தென்னிந்திய நலவுரிமைச் சங்கம் (நீதிக்கட்சி) தோற்றுவிக்கப்பட்ட ஆண்டு",
+          "options": [
+            "1909",
+            "1916",
+            "1920",
+            "1925"
+          ],
+          "optionsTa": [
+            "1909",
+            "1916",
+            "1920",
+            "1925"
+          ],
+          "correct_answer": 1,
+          "explanation": "Dr T.M. Nair, P. Theagaraya Chetty, C. Natesanar and others founded the South Indian Liberal Federation in 1916; it was called the Justice Party after its paper 'Justice'. 1920 – the Justice Party formed its first ministry; 1925 – the Self-Respect Movement.",
+          "explanationTa": "டாக்டர் டி.எம். நாயர், பி. தியாகராயர், சி. நடேசனார் முதலியோர் 1916-இல் தென்னிந்திய நலவுரிமைச் சங்கத்தைத் தோற்றுவித்தனர்; அதன் 'ஜஸ்டிஸ்' இதழின் பெயரால் அது நீதிக்கட்சி எனப்பட்டது. 1920 – நீதிக்கட்சி முதல் அமைச்சரவை அமைத்தது; 1925 – சுயமரியாதை இயக்கம்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1545)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1337",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "Who is called 'Vaikom Veerar' (Hero of Vaikom)?",
+          "questionTa": "'வைக்கம் வீரர்' என்று அழைக்கப்படுபவர்",
+          "options": [
+            "E.V. Ramasamy (Periyar)",
+            "Rettaimalai Srinivasan",
+            "Iyothee Thass",
+            "Thiru. Vi. Kalyanasundaranar"
+          ],
+          "optionsTa": [
+            "ஈ.வெ. இராமசாமி (பெரியார்)",
+            "இரட்டைமலை சீனிவாசன்",
+            "அயோத்திதாசர்",
+            "திரு.வி. கலியாணசுந்தரனார்"
+          ],
+          "correct_answer": 0,
+          "explanation": "Periyar is called 'Vaikom Veerar' for joining, and being jailed in, the 1924–25 Vaikom struggle in Kerala for the right of oppressed castes to use the temple streets.",
+          "explanationTa": "கேரளத்தின் வைக்கம் கோயில் தெருக்களில் ஒடுக்கப்பட்டோர் நடக்கும் உரிமைக்காக 1924–25-இல் நடந்த வைக்கம் போராட்டத்தில் பங்கேற்றுச் சிறை சென்றதால் பெரியார் 'வைக்கம் வீரர்' எனப்படுகிறார்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1546)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1338",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "G4",
+          "question": "Where did Ramalinga Adigal (Vallalar) set up the 'Sathya Dharma Salai' to feed the hungry?",
+          "questionTa": "இராமலிங்க அடிகள் (வள்ளலார்) பசித்தோர்க்கு உணவளிக்கச் 'சத்திய தருமச்சாலை'யை நிறுவிய இடம்",
+          "options": [
+            "Chidambaram",
+            "Vadalur",
+            "Marudur",
+            "Karunguzhi"
+          ],
+          "optionsTa": [
+            "சிதம்பரம்",
+            "வடலூர்",
+            "மருதூர்",
+            "கருங்குழி"
+          ],
+          "correct_answer": 1,
+          "explanation": "Vallalar founded the Sathya Dharma Salai at Vadalur in 1867; the hearth he lit is said to be burning still. He was born at Marudur; the Sathya Gnana Sabha is also at Vadalur.",
+          "explanationTa": "வள்ளலார் 1867-இல் வடலூரில் சத்திய தருமச்சாலையை நிறுவினார்; அங்கு அவர் ஏற்றிய அடுப்பு இன்றும் அணையாமல் உள்ளது எனப்படுகிறது. அவர் பிறந்த ஊர் மருதூர்; சத்திய ஞானசபையும் வடலூரில் உள்ளது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ORIGINAL_PRACTICE",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_new.json (NEW-GS-U6-1547)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1457",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "Who was the first woman doctor of Tamil Nadu?",
+          "questionTa": "தமிழ்நாட்டின் முதல் பெண் மருத்துவர் யார்?",
+          "options": [
+            "Moovalur Ramamirtham",
+            "Muthulakshmi Reddy",
+            "Dharmambal",
+            "Pandita Ramabai"
+          ],
+          "optionsTa": [
+            "மூவலூர் ராமாமிர்தம்",
+            "முத்துலெட்சுமி ரெட்டி",
+            "தர்மாம்பாள்",
+            "பண்டிதர் ராமாபாய்"
+          ],
+          "correct_answer": 1,
+          "explanation": "Dr. Muthulakshmi Reddy (1886–1968) was Tamil Nadu's first woman doctor and India's first woman legislator (1927); she founded the Adyar Cancer Institute.",
+          "explanationTa": "டாக்டர் முத்துலட்சுமி ரெட்டி (1886–1968) தமிழ்நாட்டின் முதல் பெண் மருத்துவர்; இந்தியாவின் முதல் பெண் சட்டமன்ற உறுப்பினர் (1927); அடையாறு புற்றுநோய் மருத்துவமனையை நிறுவியவர்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-111)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1458",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "Which of the following organisations was started by Rettaimalai Srinivasan?",
+          "questionTa": "பின்வருவனவற்றுள் எந்த சபை இரட்டைமலை சீனிவாசனால் துவக்கப்பட்டது?",
+          "options": [
+            "Sakya Buddhist Society",
+            "Advaitananda Sabha",
+            "All India Depressed Classes Association",
+            "Adi Dravida Mahajana Sabha"
+          ],
+          "optionsTa": [
+            "சாக்கிய பௌத்த சங்கம்",
+            "அத்வைதானந்த சபா",
+            "அகில இந்திய ஒடுக்கப்பட்டோர் சங்கம்",
+            "ஆதி திராவிட மகாஜன சபை"
+          ],
+          "correct_answer": 3,
+          "explanation": "Rettaimalai Srinivasan started the 'Paraiyar Mahajana Sabha' in 1892, later renamed the 'Adi Dravida Mahajana Sabha'. The Sakya Buddhist Society was Iyothee Thass's; the All India Depressed Classes Association is associated with M.C. Rajah.",
+          "explanationTa": "இரட்டைமலை சீனிவாசன் 1892-இல் 'பறையர் மகாஜன சபை'யைத் தொடங்கினார்; அது பின்னர் 'ஆதி திராவிட மகாஜன சபை' எனப் பெயர் மாற்றம் பெற்றது. சாக்கிய பௌத்த சங்கம் அயோத்திதாசருடையது; அகில இந்திய ஒடுக்கப்பட்டோர் சங்கம் எம்.சி. ராஜாவுடன் தொடர்புடையது.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-112)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1461",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2022,
+          "group": "Group IV 2022",
+          "question": "Arrange the newspapers and journals of Thanthai Periyar in chronological order. 1. Pagutharivu 2. Viduthalai 3. Kudi Arasu 4. Puratchi",
+          "questionTa": "கீழ்க்கண்டவற்றுள் தந்தை பெரியாரின் செய்தித்தாள்களையும், இதழ்களையும் கால முறைப்படி வரிசைப்படுத்துக. 1. பகுத்தறிவு 2. விடுதலை 3. குடியரசு 4. புரட்சி",
+          "options": [
+            "4, 2, 3, 1",
+            "3, 4, 1, 2",
+            "3, 2, 4, 1",
+            "2, 3, 1, 4"
+          ],
+          "optionsTa": [
+            "4, 2, 3, 1",
+            "3, 4, 1, 2",
+            "3, 2, 4, 1",
+            "2, 3, 1, 4"
+          ],
+          "correct_answer": 1,
+          "explanation": "Journals run by Periyar: Kudi Arasu (1925) → Puratchi (1933) → Pagutharivu (1934) → Viduthalai (1935). Hence 3, 4, 1, 2.",
+          "explanationTa": "பெரியார் நடத்திய இதழ்கள்: குடியரசு (1925) → புரட்சி (1933) → பகுத்தறிவு (1934) → விடுதலை (1935). எனவே 3, 4, 1, 2.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2022.json (PYQ-2022-GS-115)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1656",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "Who received the titles Rao Sahib (1926), Rao Bahadur (1930) and Dewan Bahadur (1936) for selfless service?",
+          "questionTa": "தன்னலமற்ற சேவைக்காக ராவ் சாகிப் (1926), ராவ் பகதூர் (1930), திவான் பகதூர் (1936) ஆகிய பட்டங்களைப் பெற்றவர் யார்?",
+          "options": [
+            "Rettaimalai Srinivasan",
+            "Mylai Chinnathambi Raja",
+            "M. Singaravelar",
+            "Dr. C. Natesanar"
+          ],
+          "optionsTa": [
+            "இரட்டைமலை சீனிவாசன்",
+            "மயிலை சின்னதம்பி ராஜா",
+            "ம. சிங்கார வேலர்",
+            "டாக்டர். சி. நடேசனார்"
+          ],
+          "correct_answer": 0,
+          "explanation": "Rettaimalai Srinivasan, who fought for the rights of the depressed classes, received the titles Rao Sahib (1926), Rao Bahadur (1930) and Dewan Bahadur (1936) from the British government. He also attended the Round Table Conferences.",
+          "explanationTa": "தாழ்த்தப்பட்ட மக்களின் உரிமைகளுக்காகப் போராடிய இரட்டைமலை சீனிவாசன் ஆங்கில அரசிடமிருந்து ராவ் சாகிப் (1926), ராவ் பகதூர் (1930), திவான் பகதூர் (1936) பட்டங்களைப் பெற்றார். அவர் வட்டமேசை மாநாடுகளிலும் கலந்து கொண்டார்.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-124)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1660",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "The first conference of the Dravida Mahajana Sabha, founded by Iyothee Thass in 1891, was held at",
+          "questionTa": "1891 இல் அயோத்தி தாசரால் நிறுவப்பட்ட திராவிட மகாஜனசபையின் முதல் மாநாடு நடைபெற்ற இடம்",
+          "options": [
+            "Salem",
+            "Tiruchi",
+            "Nilgiris",
+            "Madurai"
+          ],
+          "optionsTa": [
+            "சேலம்",
+            "திருச்சி",
+            "நீலகிரி",
+            "மதுரை"
+          ],
+          "correct_answer": 2,
+          "explanation": "Iyothee Thass Pandithar founded the Dravida Mahajana Sabha in 1891 and held its first conference in the Nilgiris (Udhagamandalam) (textbook).",
+          "explanationTa": "அயோத்திதாசப் பண்டிதர் 1891-இல் திராவிட மகாஜன சபையை நிறுவி, அதன் முதல் மாநாட்டை நீலகிரியில் (உதகமண்டலம்) நடத்தினார் (பாடநூல்).",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-128)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1701",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "Which woman reformer was the backbone of Dr. Muthulakshmi's effort to bring the Devadasi Abolition Act?",
+          "questionTa": "தேவதாசி முறை ஒழிப்பு சட்டம் கொண்டு வர டாக்டர். முத்துலட்சுமி அம்மையாருக்கு ஆணிவேராக இருந்த பெண் சீர்திருத்தவாதி",
+          "options": [
+            "Moovalur Ramamirtham Ammaiyar",
+            "Annie Besant",
+            "Dr. Dharmambal Ammaiyar",
+            "Nagammaiyar"
+          ],
+          "optionsTa": [
+            "மூவலூர் இராமாமிர்தம் அம்மையார்",
+            "அன்னிபெசன்ட் அம்மையார்",
+            "டாக்டர். தர்மாம்பாள் அம்மையார்",
+            "நாகம்மையார்"
+          ],
+          "correct_answer": 0,
+          "explanation": "Moovalur Ramamirtham Ammaiyar, born into the Devadasi tradition and a campaigner against it, strongly supported Muthulakshmi Reddy's effort to abolish the Devadasi system. The Tamil Nadu government's 'Moovalur Ramamirtham Ammaiyar Memorial Marriage Assistance Scheme' is named after her.",
+          "explanationTa": "தேவதாசி மரபில் பிறந்து அம்முறையை ஒழிக்கப் போராடிய மூவலூர் இராமாமிர்தம் அம்மையார், முத்துலட்சுமி ரெட்டியின் தேவதாசி ஒழிப்பு முயற்சிக்கு உறுதுணையாக இருந்தார். தமிழக அரசின் 'மூவலூர் இராமாமிர்தம் அம்மையார் நினைவுத் திருமண உதவித் திட்டம்' அவர் பெயரால் உள்ளது.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-171)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1705",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2024,
+          "group": "Group IV 2024",
+          "question": "Who published the Tamil journal 'Thozhilalan' (Worker)?",
+          "questionTa": "தொழிலாளன் (worker) என்ற தமிழ் பத்திரிக்கையை வெளியிட்டவர் யார்?",
+          "options": [
+            "M. Singaravelar",
+            "M.C. Rajah",
+            "Rettaimalai Srinivasan",
+            "Moovalur Ramamirtham"
+          ],
+          "optionsTa": [
+            "ம. சிங்காரவேலர்",
+            "எம்.சி. ராஜா",
+            "இரட்டைமலை சீனிவாசன்",
+            "மூவலூர் இராமாமிர்தம்"
+          ],
+          "correct_answer": 0,
+          "explanation": "'Sinthanai Sirpi' M. Singaravelar ran the journals 'Thozhilalan' (Tamil) and 'Labour Kisan Gazette' (English); in 1923 he celebrated India's first May Day in Chennai.",
+          "explanationTa": "'சிந்தனைச் சிற்பி' ம. சிங்காரவேலர் 'தொழிலாளன்' (தமிழ்), 'Labour Kisan Gazette' (ஆங்கிலம்) இதழ்களை நடத்தினார்; 1923-இல் சென்னையில் இந்தியாவின் முதல் மே தினத்தைக் கொண்டாடினார்.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2024.json (PYQ-2024-GS-175)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1820",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Assertion [A]: In 1925 E.V.R. Periyar started the Self-Respect Movement. Reason [R]: The official newspaper of the Self-Respect Movement was New India.",
+          "questionTa": "கூற்று [A]: 1925-இல் ஈ.வே.ரா பெரியார் சுயமரியாதை இயக்கத்தைத் தொடங்கினார். காரணம் [R]: சுயமரியாதை இயக்கத்தின் அதிகாரபூர்வ செய்தித்தாள் நியூ இந்தியா ஆகும்.",
+          "options": [
+            "[A] is true but [R] is false",
+            "Both [A] and [R] are true, and [R] is the correct explanation of [A]",
+            "[A] is false, [R] is true",
+            "Both [A] and [R] are true, but [R] is not the correct explanation of [A]"
+          ],
+          "optionsTa": [
+            "[A] சரி ஆனால் [R] தவறு",
+            "[A] மற்றும் [R] இரண்டும் சரி, மற்றும் [R] என்பது [A] யினுடைய சரியான விளக்கம்",
+            "[A] தவறு, [R] சரி",
+            "[A] மற்றும் [R] இரண்டும் சரி, ஆனால் [R] என்பது [A] யினுடைய சரியான விளக்கமல்ல"
+          ],
+          "correct_answer": 0,
+          "explanation": "Periyar started the Self-Respect Movement in 1925 (Assertion true). Its journals included 'Kudi Arasu', 'Puratchi' and 'Viduthalai'; 'New India' was Annie Besant's Home Rule movement paper — so the Reason is false.",
+          "explanationTa": "பெரியார் 1925-இல் சுயமரியாதை இயக்கத்தைத் தொடங்கினார் (கூற்று சரி). அதன் இதழ்கள் 'குடியரசு', 'புரட்சி', 'விடுதலை' போன்றவை; 'நியூ இந்தியா' அன்னிபெசன்ட் நடத்திய ஹோம் ரூல் இயக்க இதழ் — எனவே காரணம் தவறு.",
+          "difficulty": "G4",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-117)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1857",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Match: (a) Iyothee Thass Pandithar – 1. Tahdhib-ul-Akhlaq (b) Ramalinga Adigal – 2. Gulamgiri (c) Jyotiba Phule – 3. Thiruvarutpa (d) Syed Ahmed Khan – 4. Oru Paisa Tamilan",
+          "questionTa": "பொருத்துக: (a) அயோத்திதாசப் பண்டிதர் – 1. தத்கிப்-உல்-அக்லுக் (b) இராமலிங்க அடிகள் – 2. குலாம்கிரி (c) ஜோதிபா பூலே – 3. திருவருட்பா (d) சையது அகமது கான் – 4. ஒரு பைசாத் தமிழன்",
+          "options": [
+            "(a)-1, (b)-2, (c)-3, (d)-4",
+            "(a)-4, (b)-3, (c)-2, (d)-1",
+            "(a)-4, (b)-3, (c)-1, (d)-2",
+            "(a)-1, (b)-2, (c)-4, (d)-3"
+          ],
+          "optionsTa": [
+            "(a)-1, (b)-2, (c)-3, (d)-4",
+            "(a)-4, (b)-3, (c)-2, (d)-1",
+            "(a)-4, (b)-3, (c)-1, (d)-2",
+            "(a)-1, (b)-2, (c)-4, (d)-3"
+          ],
+          "correct_answer": 1,
+          "explanation": "Iyothee Thass Pandithar – the weekly 'Oru Paisa Tamilan' (1907) (4); Ramalinga Adigal – Thiruvarutpa (3); Jyotiba Phule – Gulamgiri (Slavery, 1873) (2); Sir Syed Ahmed Khan – the journal Tahdhib-ul-Akhlaq (1). Hence 4, 3, 2, 1.",
+          "explanationTa": "அயோத்திதாசப் பண்டிதர் – 'ஒரு பைசாத் தமிழன்' வார இதழ் (1907) (4); இராமலிங்க அடிகள் – திருவருட்பா (3); ஜோதிபா பூலே – குலாம்கிரி (அடிமைத்தனம், 1873) (2); சர் சையது அகமது கான் – தஹ்தீப்-உல்-அக்லாக் இதழ் (1). எனவே 4, 3, 2, 1.",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-165)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        },
+        {
+          "id": "ACQ_TAMI_1858",
+          "subjectId": "tamil_nadu_heritage",
+          "subjectName": "Tamil Nadu History, Culture & Heritage",
+          "topicId": "social_reform_tn",
+          "topicName": "Social Reform & Dravidian Movement in TN",
+          "syllabus_unit": "UNIT_VIII",
+          "examGroups": [
+            "GROUP_1",
+            "GROUP_2_2A",
+            "GROUP_4_VAO",
+            "CTSE"
+          ],
+          "year": 2025,
+          "group": "Group IV 2025",
+          "question": "Assertion [A]: In 1930, in the Madras Legislative Council, Muthulakshmi Ammaiyar introduced a bill for the 'prevention of dedication' of women to Hindu temples in the Madras Presidency. Reason [R]: This bill, which later became the Devadasi Abolition Act, declared the 'pottukattu' ceremony illegal.",
+          "questionTa": "கூற்று [A]: 1930-ல் சென்னை சட்டமன்றத்தில் முத்துலட்சுமி அம்மையார் சென்னை மாகாணத்தில் இந்து கோவில்களுக்குப் பெண்கள் 'அர்ப்பணிக்கப்படுவதை தடுப்பது' எனும் மசோதாவை அறிமுகப்படுத்தினார். காரணம் [R]: பின்னர் தேவதாசி ஒழிப்புச் சட்டமாக மாறிய இம்மசோதா 'பொட்டுக் கட்டும் சடங்கு' நடத்துவது சட்டத்திற்குப் புறம்பானது என அறிவித்தது.",
+          "options": [
+            "[A] is true but [R] is false",
+            "[A] is false but [R] is true",
+            "Both [A] and [R] are true, and [R] is the correct explanation of [A]",
+            "Both [A] and [R] are true, but [R] is not the correct explanation of [A]"
+          ],
+          "optionsTa": [
+            "[A] சரி ஆனால் [R] தவறு",
+            "[A] தவறு ஆனால் [R] சரி",
+            "[A] மற்றும் [R] சரி மேலும் [R], [A] யின் சரியான விளக்கம்",
+            "[A] மற்றும் [R] சரி ஆனால் [R], [A] யின் சரியான விளக்கமல்ல"
+          ],
+          "correct_answer": 2,
+          "explanation": "In 1930 Dr. Muthulakshmi Reddy moved a bill in the Madras Legislative Council to prevent the dedication of women to temples; it later became the Madras Devadasis (Prevention of Dedication) Act, 1947, which made the pottukattu ceremony illegal. Both are true; the Reason explains the Assertion (answer key).",
+          "explanationTa": "டாக்டர் முத்துலட்சுமி ரெட்டி 1930-இல் சென்னைச் சட்டமன்றத்தில் கோயில்களுக்குப் பெண்களைப் பொட்டுக்கட்டி அர்ப்பணிப்பதைத் தடுக்கும் மசோதாவைக் கொண்டுவந்தார்; அதுவே பின்னர் 1947 சென்னை தேவதாசி (அர்ப்பணிப்புத் தடுப்பு) சட்டமாகி பொட்டுக்கட்டும் சடங்கைச் சட்டவிரோதமாக்கியது. இரண்டும் சரி; காரணம் கூற்றை விளக்குகிறது (விடைக்குறிப்பு).",
+          "difficulty": "G2",
+          "language": "BILINGUAL",
+          "provenanceType": "ADAPTED_PYQ",
+          "verificationStatus": "NEEDS_REVIEW",
+          "source": "SRC-GH-001: prophecy10_tnpsc_group4/data/gen_pyq_2025.json (PYQ-2025-GS-168)",
+          "is_pyq": false,
+          "error_analysis": {
+            "common_trap": "Avoid confusing concepts around Social Reform & Dravidian Movement in TN.",
+            "elimination_tip": "Check core facts in Tamil Nadu History, Culture & Heritage (Social Reform & Dravidian Movement in TN)."
+          }
+        }
+      ]
     }
-  ],
-  "syllabus_unit": "UNIT_VIII"
+  ]
 }

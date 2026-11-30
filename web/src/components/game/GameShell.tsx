@@ -20,6 +20,7 @@ import {
   X,
   ChevronRight,
   Shield,
+  Layers,
 } from "lucide-react";
 import { useLearning } from "../../context/LearningContext";
 import { useLanguage } from "../../context/LanguageContext";
@@ -59,12 +60,29 @@ export const GameShell: React.FC<GameShellProps> = ({
     }
   }, [companionSnippet]);
 
+  const [todayStr, setTodayStr] = useState<string>("");
+
+  useEffect(() => {
+    setTodayStr(new Date().toISOString().split("T")[0]);
+  }, []);
+
+  const dueFlashcardCount = todayStr
+    ? (state.flashcards || []).filter((c) => c.dueDate <= todayStr || c.isOverdue).length
+    : 0;
+  const dueQuestionCount = todayStr
+    ? Object.values(state.questionHistory || {}).filter(
+        (rec) => rec.lastOutcome === "INCORRECT" || (rec.nextReviewDate && rec.nextReviewDate <= todayStr)
+      ).length
+    : 0;
+  const dueRevisionCount = dueFlashcardCount + dueQuestionCount;
+
   const navItems = [
     { href: "/", labelTa: "Sanctuary", labelEn: "Sanctuary", icon: Compass, id: "home" },
+    { href: "/practice", labelTa: "12 Subjects", labelEn: "Subject Tests", icon: Layers, id: "practice" },
     { href: "/realms", labelTa: "World Atlas", labelEn: "World Atlas", icon: Map, id: "realms" },
     { href: "/lesson/node_hist_3", labelTa: "Chamber", labelEn: "Chamber", icon: BookOpen, id: "lesson" },
     { href: "/quiz", labelTa: "Boss Trials", labelEn: "Boss Trials", icon: Sword, id: "quiz" },
-    { href: "/revision", labelTa: "Memory Sanctum", labelEn: "Memory Sanctum", icon: Scroll, id: "revision", badge: state.flashcards.length },
+    { href: "/revision", labelTa: "Memory Sanctum", labelEn: "Memory Sanctum", icon: Scroll, id: "revision", badge: dueRevisionCount },
     { href: "/pyq", labelTa: "Royal Archives", labelEn: "Royal Archives", icon: Archive, id: "pyq" },
     { href: "/progress", labelTa: "Reliquary", labelEn: "Reliquary", icon: Award, id: "progress" },
     { href: "/exam", labelTa: "Commission Exam", labelEn: "Commission Exam", icon: FileText, id: "exam" },
@@ -86,20 +104,20 @@ export const GameShell: React.FC<GameShellProps> = ({
         role="banner"
         className="sticky top-0 z-40 bg-[#1C053A]/90 backdrop-blur-md border-b-2 border-[#FFD700]/40 shadow-2xl transition-all"
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
           {/* Left: Game Title & Realm Compass */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/"
-              className="flex items-center gap-2.5 group focus:outline-hidden focus:ring-2 focus:ring-[#FFD700] rounded-xl p-1"
+              className="flex items-center gap-2 sm:gap-2.5 group focus:outline-hidden focus:ring-2 focus:ring-[#FFD700] rounded-xl p-0.5 sm:p-1"
               aria-label="Return to Sanctuary Campfire"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FFD700] to-[#B8860B] p-0.5 shadow-lg shadow-[#FFD700]/25 group-hover:scale-105 transition-transform shrink-0 flex items-center justify-center">
-                <span className="text-xl">🧙‍♀️</span>
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#FFD700] to-[#B8860B] p-0.5 shadow-lg shadow-[#FFD700]/25 group-hover:scale-105 transition-transform shrink-0 flex items-center justify-center">
+                <span className="text-lg sm:text-xl">🧙‍♀️</span>
               </div>
               <div className="hidden sm:block leading-tight">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-fantasy-header text-[#FFD700] text-sm tracking-wider uppercase">
+                  <span className="font-fantasy-header text-[#FFD700] text-sm tracking-wider uppercase whitespace-nowrap">
                     TNPSC Wizard
                   </span>
                   <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#6A0DAD]/40 text-[#FFD700] border border-[#FFD700]/40">
@@ -113,8 +131,8 @@ export const GameShell: React.FC<GameShellProps> = ({
             </Link>
           </div>
 
-          {/* Center: Velan Lore Whispers (Hidden on small mobile) */}
-          <div className="hidden md:flex items-center gap-2.5 max-w-md bg-[#0F0320]/80 border border-[#FFD700]/40 rounded-full px-3.5 py-1.5 shadow-inner">
+          {/* Center: Velan Lore Whispers (Hidden below lg to preserve mobile/tablet spacing) */}
+          <div className="hidden lg:flex items-center gap-2.5 max-w-md bg-[#0F0320]/80 border border-[#FFD700]/40 rounded-full px-3.5 py-1.5 shadow-inner min-w-0">
             <div className="w-7 h-7 shrink-0 rounded-full overflow-hidden border border-[#2ECC71] bg-[#0F0320] flex items-center justify-center">
               <img src="/assets/velan_wizard_companion.png" alt="Velan" width={28} height={28} className="w-full h-full object-contain" />
             </div>
@@ -124,30 +142,30 @@ export const GameShell: React.FC<GameShellProps> = ({
             </div>
           </div>
 
-          {/* Right: Explorer Stats & Quick Controls */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Right: Explorer Stats & Quick Controls (Guaranteed < 360px fit with visible menu button) */}
+          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
             {/* Daily Habit Flame */}
             <div
-              className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0F0320] border border-orange-500/60 text-orange-300 shadow-xs"
+              className="flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#0F0320] border border-orange-500/60 text-orange-300 shadow-xs shrink-0"
               title={`${state.user.streakDays}-Day Momentum Shield Active`}
             >
-              <Flame className="w-4 h-4 text-orange-400 fill-orange-400 animate-pulse" />
-              <span className="text-xs font-black">{state.user.streakDays}d</span>
+              <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-400 fill-orange-400" />
+              <span className="text-[11px] sm:text-xs font-black tabular-nums">{state.user.streakDays}d</span>
             </div>
 
             {/* Knowledge Essence (XP) */}
             <div
-              className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0F0320] border border-[#FFD700]/50 text-[#FFD700]"
+              className="flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#0F0320] border border-[#FFD700]/50 text-[#FFD700] shrink-0"
               title={`Level ${state.user.level}: ${state.user.levelTitle} (${state.user.currentXp} XP)`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#FFD700]" />
-              <span className="text-xs font-bold">{state.user.currentXp} XP</span>
+              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FFD700]" />
+              <span className="text-[11px] sm:text-xs font-bold tabular-nums">{state.user.currentXp}<span className="hidden sm:inline"> XP</span></span>
             </div>
 
             {/* Audio Narration Toggle */}
             <button
               onClick={toggleAudioNarration}
-              className={`p-2 rounded-xl border transition-all text-xs font-bold flex items-center gap-1.5 ${
+              className={`p-1.5 sm:p-2 rounded-xl border transition-all text-xs font-bold flex items-center gap-1.5 shrink-0 ${
                 state.settings.audioNarrationEnabled
                   ? "bg-[#6A0DAD]/40 border-[#FFD700] text-[#FFD700] shadow-inner"
                   : "bg-[#0F0320] border-[#3F0569] text-slate-400 hover:text-slate-200"
@@ -156,9 +174,9 @@ export const GameShell: React.FC<GameShellProps> = ({
               aria-label="Toggle Voice Narration"
             >
               {state.settings.audioNarrationEnabled ? (
-                <Volume2 className="w-4 h-4 text-[#FFD700]" />
+                <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFD700]" />
               ) : (
-                <VolumeX className="w-4 h-4" />
+                <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               )}
             </button>
 
@@ -166,13 +184,14 @@ export const GameShell: React.FC<GameShellProps> = ({
             <VelanCodexButton />
             <GlobalLanguageToggle />
 
-            {/* Mobile Navigation Drawer Trigger */}
+            {/* Mobile Navigation Drawer Trigger (Always inside mobile header bounds >= 360px) */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl bg-[#0F0320] border border-[#FFD700]/40 text-[#FFD700] hover:bg-[#1C053A] transition-colors"
+              data-testid="mobile-travel-menu-btn"
+              className="lg:hidden p-1.5 sm:p-2 rounded-xl bg-[#0F0320] border-2 border-[#FFD700]/60 text-[#FFD700] hover:bg-[#1C053A] transition-colors shrink-0"
               aria-label="Open Game Travel Menu"
             >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
           </div>
         </div>
@@ -180,7 +199,10 @@ export const GameShell: React.FC<GameShellProps> = ({
 
       {/* 3. MOBILE GAME TRAVEL DRAWER OVERLAY */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex flex-col p-6 animate-in fade-in duration-200">
+        <div
+          data-testid="mobile-travel-drawer"
+          className="lg:hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex flex-col p-6 animate-in fade-in duration-200"
+        >
           <div className="flex items-center justify-between pb-4 border-b border-amber-900/40">
             <div className="flex items-center gap-2">
               <span className="text-xl">🗺️</span>
@@ -228,11 +250,11 @@ export const GameShell: React.FC<GameShellProps> = ({
         {children}
       </main>
 
-      {/* 5. CINEMATIC RPG COMMAND DOCK (Desktop & Tablet Persistent Bottom Travel Bar) */}
+      {/* 5. CINEMATIC RPG COMMAND DOCK (Desktop Persistent Bottom Travel Bar; Mobile uses Header Travel Drawer) */}
       <nav
         role="navigation"
         aria-label="Adventure World Command Dock"
-        className="fixed bottom-0 left-0 right-0 z-30 bg-slate-950/95 backdrop-blur-xl border-t border-amber-900/50 shadow-2xl py-2 px-3 transition-transform"
+        className="hidden lg:block fixed bottom-0 left-0 right-0 z-30 bg-slate-950/95 backdrop-blur-xl border-t border-amber-900/50 shadow-2xl py-2 px-3 transition-transform"
       >
         <div className="max-w-4xl mx-auto flex items-center justify-around gap-1 sm:gap-2">
           {navItems.map((item) => {

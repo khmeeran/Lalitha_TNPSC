@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import {
   Compass,
@@ -20,19 +20,92 @@ import { LalithaAvatar } from "../../components/mascot/LalithaAvatar";
 import { useLearning } from "../../context/LearningContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { TranslationToggle } from "../../components/translation/TranslationToggle";
-import { REALM_PROGRESSION_CHAIN, SYLLABUS_MAPPING, getNodeStoryHook } from "../../data/syllabusMapping";
+import {
+  REALM_PROGRESSION_CHAIN,
+  SYLLABUS_MAPPING,
+  getNodeStoryHook,
+  REALM_TO_SUBJECT_MAP,
+} from "../../data/syllabusMapping";
 import { mockAdventureRealms } from "../../data/mockAdventureMapData";
 import { AdventureRealm, MapNode, RealmId, LalithaMood } from "../../types/adventureMap";
+import { loadMasterTNPSCQuestions, flattenQuestions, QuestionItem } from "../../utils/tnpscDataLoader";
 
 export default function LivingAtlasWorldMapPage() {
   const router = useRouter();
   const { state } = useLearning();
   const { isTamil } = useLanguage();
 
-  const [realms, setRealms] = useState<AdventureRealm[]>(mockAdventureRealms);
+  const [masterQuestions, setMasterQuestions] = useState<QuestionItem[]>([]);
   const [activeRealmId, setActiveRealmId] = useState<RealmId>("realm_4_ancient");
   const [selectedNode, setSelectedNode] = useState<MapNode | null>(null);
   const [lalithaMood, setLalithaMood] = useState<LalithaMood>("CURIOUS_EXPLORER");
+
+  useEffect(() => {
+    loadMasterTNPSCQuestions()
+      .then(({ data }) => setMasterQuestions(flattenQuestions(data)))
+      .catch(() => {});
+  }, []);
+
+  const realms = useMemo<AdventureRealm[]>(() => {
+    const historyValues = Object.values(state.questionHistory || {});
+    return mockAdventureRealms.map((realm) => {
+      const subjectId = REALM_TO_SUBJECT_MAP[realm.id];
+      const subjectQuestions = subjectId
+        ? masterQuestions.filter((q) => q.subjectId === subjectId)
+        : [];
+      const correctHistoryIds = new Set(
+        historyValues
+          .filter((rec) => rec.subjectId === subjectId && rec.lastOutcome === "CORRECT")
+          .map((rec) => rec.questionId)
+      );
+      const correctQuestionCount =
+        subjectQuestions.length > 0
+          ? subjectQuestions.filter((q) => correctHistoryIds.has(q.id)).length
+          : correctHistoryIds.size;
+
+      const bossDefeated = state.bossDefeatedRealms.includes(realm.id);
+      const nonBossNodes = realm.nodes.filter(
+        (n) => n.nodeType !== "CHAPTER_BOSS" && n.status !== "CHAPTER_BOSS"
+      );
+      const completedLessonsCount = nonBossNodes.filter((n) =>
+        state.completedNodeIds.includes(n.id)
+      ).length;
+
+      const hasRealActivity =
+        completedLessonsCount > 0 || correctQuestionCount > 0 || bossDefeated;
+
+      let masteryPercentage = 0;
+      if (hasRealActivity) {
+        const lessonPct =
+          nonBossNodes.length > 0 ? (completedLessonsCount / nonBossNodes.length) * 40 : 0;
+        const questionPct =
+          subjectQuestions.length > 0
+            ? (correctQuestionCount / subjectQuestions.length) * 50
+            : correctQuestionCount > 0
+            ? Math.min(50, correctQuestionCount * 5)
+            : 0;
+        const bossPct = bossDefeated ? 10 : 0;
+        masteryPercentage = Math.min(100, Math.max(1, Math.round(lessonPct + questionPct + bossPct)));
+      }
+
+      const nodes: MapNode[] = realm.nodes.map((node) => {
+        const isBossNode = node.nodeType === "CHAPTER_BOSS" || node.status === "CHAPTER_BOSS";
+        const isDone = isBossNode
+          ? bossDefeated
+          : state.completedNodeIds.includes(node.id);
+        return {
+          ...node,
+          status: isDone ? "COMPLETED" : isBossNode ? "CHAPTER_BOSS" : "UNLOCKED",
+        };
+      });
+
+      return {
+        ...realm,
+        masteryPercentage,
+        nodes,
+      };
+    });
+  }, [masterQuestions, state.completedNodeIds, state.questionHistory, state.bossDefeatedRealms]);
 
   const currentRealm = realms.find((r) => r.id === activeRealmId) || realms[0];
   const syllabusUnit = SYLLABUS_MAPPING.units.find((u) => u.unitNumber === currentRealm.unitNumber);
@@ -42,9 +115,10 @@ export default function LivingAtlasWorldMapPage() {
     : currentRealm.nameEn;
 
   useEffect(() => {
-    const inProgress = currentRealm.nodes.find((n) => n.status === "IN_PROGRESS") || currentRealm.nodes[0];
-    setSelectedNode(inProgress);
-  }, [activeRealmId]);
+    const firstPending =
+      currentRealm.nodes.find((n) => n.status !== "COMPLETED") || currentRealm.nodes[0];
+    setSelectedNode(firstPending);
+  }, [activeRealmId, currentRealm]);
 
   const handleNodeClick = (node: MapNode) => {
     setSelectedNode(node);
@@ -60,21 +134,44 @@ export default function LivingAtlasWorldMapPage() {
   };
 
   const handleLaunchNode = (node: MapNode) => {
-    if (node.status === "LOCKED") return;
-    if (node.status === "CHAPTER_BOSS") {
-      router.push("/quiz");
+    if (node.status === "CHAPTER_BOSS" || node.nodeType === "CHAPTER_BOSS") {
+      const subjId = REALM_TO_SUBJECT_MAP[currentRealm.id];
+      router.push(subjId ? `/?subject=${subjId}&difficulty=G1` : "/quiz");
     } else {
       router.push(`/lesson/${node.id}`);
     }
+  };
+
+  const handlePracticeRealmQuestions = () => {
+    const subjId = REALM_TO_SUBJECT_MAP[currentRealm.id];
+    router.push(subjId ? `/?subject=${subjId}` : "/");
   };
 
   return (
     <GameShell
       activeRealmTitleTa={`உலகம்: ${syllabusUnit?.realmNameTa || realmChainEntry?.nameTa || currentRealm.nameEn}`}
       activeRealmTitleEn={`Realm: ${currentRealm.nameEn}`}
-      companionSnippet={`This realm contains ${currentRealm.nodes.length} key historical centers. Let us begin with Ashoka's Rock Edict!`}
+      companionSnippet={`This realm (${displayRealmName}) contains ${currentRealm.nodes.length} syllabus stations. ${
+        currentRealm.masteryPercentage > 0
+          ? `Current mastery: ${currentRealm.masteryPercentage}%.`
+          : "Select any open station to begin exploring!"
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        {/* Direct Unrestricted Subject Practice Banner (Includes Part A General Tamil & English) */}
+        <div className="rounded-2xl bg-gradient-to-r from-[#2D0A4E] to-[#1C053A] border border-[#FFD700]/40 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-lg">
+          <div className="text-xs text-amber-100">
+            <strong className="text-[#FFD700]">Unrestricted Exam Prep:</strong>{" "}
+            Jump straight to any of the <strong>12 TNPSC subjects</strong> (including General Tamil &amp; General English Part A) &amp; build custom topic tests without realm prerequisites.
+          </div>
+          <button
+            onClick={() => router.push("/practice")}
+            className="shrink-0 px-3.5 py-1.5 rounded-xl bg-[#FFD700] text-[#1C053A] text-xs font-black hover:brightness-110 transition-all"
+          >
+            Open 12 Subjects &amp; Test Builder →
+          </button>
+        </div>
+
         {/* 1. REALM SELECTOR STRIP (The 10 Realms Carousel) */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
           <div className="shrink-0 text-xs font-bold text-amber-400 flex items-center gap-1.5 px-2">
@@ -131,14 +228,15 @@ export default function LivingAtlasWorldMapPage() {
               </div>
             </div>
 
-            {/* Path Nodes Display (Interactive Cartography Grid) */}
+            {/* Path Nodes Display (Open Syllabus Exploration — All Nodes Accessible) */}
             <div className="py-8 grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10">
               {currentRealm.nodes.map((node, index) => {
                 const isSelected = selectedNode?.id === node.id;
-                const isCompleted = node.status === "COMPLETED";
-                const isInProgress = node.status === "IN_PROGRESS";
-                const isBoss = node.status === "CHAPTER_BOSS";
-                const isLocked = node.status === "LOCKED";
+                const isBoss = node.nodeType === "CHAPTER_BOSS" || node.status === "CHAPTER_BOSS";
+                const isCompleted = isBoss
+                  ? state.bossDefeatedRealms.includes(currentRealm.id)
+                  : state.completedNodeIds.includes(node.id);
+                const isInProgress = !isCompleted && !isBoss && state.activeNodeId === node.id;
 
                 return (
                   <div
@@ -165,7 +263,7 @@ export default function LivingAtlasWorldMapPage() {
                       {isInProgress && (
                         <span className="flex items-center gap-1 text-[11px] font-bold text-amber-400 animate-pulse">
                           <Sparkles className="w-3.5 h-3.5" />
-                          <span>Active</span>
+                          <span>Recommended</span>
                         </span>
                       )}
                       {isBoss && (
@@ -174,10 +272,10 @@ export default function LivingAtlasWorldMapPage() {
                           <span>Boss Trial</span>
                         </span>
                       )}
-                      {isLocked && (
-                        <span className="flex items-center gap-1 text-[11px] font-bold text-slate-500">
-                          <Lock className="w-3.5 h-3.5" />
-                          <span>Locked</span>
+                      {!isCompleted && !isInProgress && !isBoss && (
+                        <span className="flex items-center gap-1 text-[11px] font-bold text-sky-400">
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>Open</span>
                         </span>
                       )}
                     </div>
@@ -203,16 +301,13 @@ export default function LivingAtlasWorldMapPage() {
                           e.stopPropagation();
                           handleLaunchNode(node);
                         }}
-                        disabled={isLocked}
                         className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
-                          isLocked
-                            ? "bg-slate-800 text-slate-500 cursor-not-allowed"
-                            : isBoss
+                          isBoss
                             ? "bg-red-500 hover:bg-red-400 text-slate-950 font-black shadow-md shadow-red-500/20"
                             : "bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20"
                         }`}
                       >
-                        {isLocked ? "Locked" : isBoss ? "Boss Battle" : "Explore"}
+                        {isBoss ? "Boss Battle" : "Explore"}
                       </button>
                     </div>
                   </div>
@@ -278,21 +373,13 @@ export default function LivingAtlasWorldMapPage() {
               <div className="pt-2 space-y-2">
                 <button
                   onClick={() => handleLaunchNode(selectedNode)}
-                  disabled={selectedNode.status === "LOCKED"}
                   className={`w-full py-3 rounded-xl font-black text-sm flex items-center justify-center gap-2 transition-transform shadow-xl ${
-                    selectedNode.status === "LOCKED"
-                      ? "bg-slate-800 text-slate-500 cursor-not-allowed"
-                      : selectedNode.status === "CHAPTER_BOSS"
+                    selectedNode.status === "CHAPTER_BOSS" || selectedNode.nodeType === "CHAPTER_BOSS"
                       ? "bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white shadow-red-500/20 active:scale-95"
                       : "bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-amber-500/20 active:scale-95"
                   }`}
                 >
-                  {selectedNode.status === "LOCKED" ? (
-                    <>
-                      <Lock className="w-4 h-4" />
-                      <span>Locked</span>
-                    </>
-                  ) : selectedNode.status === "CHAPTER_BOSS" ? (
+                  {selectedNode.status === "CHAPTER_BOSS" || selectedNode.nodeType === "CHAPTER_BOSS" ? (
                     <>
                       <Sword className="w-4 h-4" />
                       <span>Start Boss Battle</span>
@@ -303,6 +390,13 @@ export default function LivingAtlasWorldMapPage() {
                       <span>Enter Chamber</span>
                     </>
                   )}
+                </button>
+                <button
+                  onClick={handlePracticeRealmQuestions}
+                  className="w-full py-2.5 rounded-xl font-bold text-xs bg-slate-950 hover:bg-slate-800 border border-amber-500/50 text-amber-300 flex items-center justify-center gap-2 transition-all"
+                >
+                  <Sparkles className="w-4 h-4 text-amber-400" />
+                  <span>Practice Subject Questions</span>
                 </button>
               </div>
             </div>
